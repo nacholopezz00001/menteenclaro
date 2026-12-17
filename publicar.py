@@ -124,14 +124,19 @@ def publicar_reel(simular):
         params["audio_configuration"] = json.dumps(
             {"audio_id": cancion["audio_id"], "audio_volume": 22, "video_volume": 100})
         print(f"Música: {cancion.get('title')} - {cancion.get('display_artist')}")
-    try:
-        cont = llamar("POST", f"{cuenta}/media", **params)["id"]
-    except SystemExit as e:
-        if not cancion:
-            raise
-        print(f"Aviso: Instagram no aceptó la música ({e}). Se publica sin ella.")
-        params.pop("audio_configuration")
-        cont = llamar("POST", f"{cuenta}/media", **params)["id"]
+    if video.with_name(f"{video.stem}_portada.jpg").exists():  # portada propia (se ve en el perfil)
+        params["cover_url"] = url.replace(video.name, f"{video.stem}_portada.jpg")
+    # si Instagram rechaza algo opcional (música o portada), se reintenta sin ello
+    while True:
+        try:
+            cont = llamar("POST", f"{cuenta}/media", **params)["id"]
+            break
+        except SystemExit as e:
+            opcional = next((k for k in ("audio_configuration", "cover_url") if k in params), None)
+            if not opcional:
+                raise
+            print(f"Aviso: Instagram no aceptó {opcional} ({e}). Se reintenta sin ello.")
+            params.pop(opcional)
     esperar_listo(cont, intentos=72)  # los vídeos tardan más en procesarse
     pub = llamar("POST", f"{cuenta}/media_publish", creation_id=cont)
     print(f"Reel publicado. Id: {pub['id']}")

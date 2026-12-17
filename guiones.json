@@ -1,63 +1,61 @@
 [
  {
   "id": "01",
-  "gancho": "Tu cerebro toma decisiones sin pedirte permiso.",
+  "estilo": 2,
+  "portada": "El truco de las rebajas",
+  "gancho": "Si compras algo porque está rebajado, te han engañado así.",
   "bloques": [
    {
+    "titulo": "El truco",
+    "voz": "Ponen un precio inventado de doscientos euros, lo tachan, y debajo escriben noventa."
+   },
+   {
+    "titulo": "Tu cerebro",
+    "voz": "Tu cerebro ya no piensa en lo que vale. Solo lo compara con el primer número que vio."
+   },
+   {
     "titulo": "Efecto ancla",
-    "voz": "Uno. El primer precio que ves manda. Por eso una rebaja de doscientos a noventa te parece una ganga."
+    "revelacion": true,
+    "voz": "Se llama efecto ancla. Y lo usan tiendas, inmobiliarias, y hasta tu jefe cuando negocia tu sueldo."
    },
    {
-    "titulo": "Confirmación",
-    "voz": "Dos. Solo te fijas en lo que te da la razón."
-   },
-   {
-    "titulo": "Efecto halo",
-    "voz": "Tres. Si alguien es guapo, crees que también es listo."
-   },
-   {
-    "titulo": "Coste hundido",
-    "voz": "Cuatro. Sigues con algo malo solo porque ya le has dedicado tiempo."
-   },
-   {
-    "titulo": "Disponibilidad",
-    "voz": "Y cinco. Te da más miedo volar que el coche, aunque el coche es mucho más peligroso."
+    "titulo": "Cómo evitarlo",
+    "voz": "Antes de mirar el precio, pregúntate: ¿cuánto pagaría yo por esto?"
    }
   ],
-  "cierre": "¿Cuál te pasa más? Te leo en comentarios.",
-  "voz": "es-MX-JorgeNeural",
+  "cierre": "Envíaselo a quien siempre cae en las rebajas.",
   "clips": [
    [
-    "brain neurons",
-    "woman thinking"
-   ],
-   [
-    "supermarket shopping",
     "shopping sale",
-    "shopping bags"
+    "woman shopping clothes"
    ],
    [
-    "scrolling phone",
-    "man phone night"
+    "discount sale store",
+    "cashier",
+    "credit card payment",
+    "shop window"
    ],
    [
-    "fashion model",
-    "handsome man"
+    "brain",
+    "woman thinking",
+    "confused man"
    ],
    [
-    "stressed laptop",
-    "clock time"
+    "shopping mall",
+    "house keys",
+    "business meeting",
+    "boss office"
    ],
    [
-    "airplane flying",
-    "highway traffic",
-    "car driving"
+    "thinking man",
+    "wallet money"
    ],
    [
-    "typing phone",
-    "smartphone hands"
+    "friends laughing phone",
+    "texting"
    ]
-  ]
+  ],
+  "voz": "es-MX-JorgeNeural"
  },
  {
   "id": "02",

@@ -77,14 +77,20 @@ def preparar_fondos():
         print("Fondo listo:", destino.name)
 
 
+# "look" común para todos los clips reales: contraste, sombras frías y luces cálidas (teal & orange),
+# bordes oscurecidos y un poco de grano, para que parezcan de la misma cuenta y no un collage
+LOOK = ("eq=brightness=-0.03:contrast=1.12:saturation=1.08,"
+        "colorbalance=rs=-0.06:gs=-0.01:bs=0.07:rh=0.07:gh=0.01:bh=-0.06,"
+        "vignette=angle=PI/4.5,noise=alls=6:allf=t")
+
+
 class Fondo:
     """Lee fotogramas de un fondo en bucle, empezando en un punto al azar.
     escena = nombre de una escena 3D, o ruta a un clip de vídeo real (se recorta a vertical)."""
     def __init__(self, escena):
         if isinstance(escena, Path):  # clip real: llenar 9:16, oscurecer un poco y dar algo de color
             entrada, inicio = escena, random.uniform(0, 1.5)
-            filtro = [f"-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},"
-                      "eq=brightness=-0.04:contrast=1.08:saturation=1.2"]
+            filtro = ["-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},{LOOK}"]
         else:
             entrada, inicio, filtro = FONDOS / f"{escena}.mp4", random.uniform(0, 7), []
         self.p = subprocess.Popen(
@@ -108,6 +114,52 @@ def clave_pixabay():
     return ruta.read_text(encoding="utf-8-sig").strip() if ruta.exists() else ""
 
 
+_clip_modelo = None
+
+
+def ordenar_por_parecido(consulta, candidatos):
+    """Ordena los clips por lo bien que su miniatura encaja con la búsqueda, usando el modelo CLIP
+    (gratis, en local). Así se descartan clips como «un ciervo con crotal» al buscar «price tag».
+    Si CLIP no está instalado, deja el orden de Pixabay."""
+    global _clip_modelo
+    try:
+        import io
+        import urllib.request
+        import open_clip
+        import torch
+    except ImportError:
+        return candidatos
+    if _clip_modelo is None:
+        modelo, _, prep = open_clip.create_model_and_transforms("ViT-B-32", pretrained="laion2b_s34b_b79k")
+        _clip_modelo = (modelo.eval(), prep, open_clip.get_tokenizer("ViT-B-32"))
+    modelo, prep, tok = _clip_modelo
+    miniaturas = CLIPS / "miniaturas"
+    miniaturas.mkdir(exist_ok=True)
+    imgs, validos = [], []
+    for h in candidatos:
+        ruta = miniaturas / f"{h['id']}.jpg"
+        try:
+            if not ruta.exists():
+                pet = urllib.request.Request(h["thumb"], headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(pet, timeout=30) as r:
+                    ruta.write_bytes(r.read())
+            imgs.append(prep(Image.open(io.BytesIO(ruta.read_bytes())).convert("RGB")))
+            validos.append(h)
+        except Exception:
+            continue
+    if not validos:
+        return candidatos
+    with torch.no_grad():
+        fi = modelo.encode_image(torch.stack(imgs))
+        ft = modelo.encode_text(tok([f"a photo of {consulta}"]))
+        fi /= fi.norm(dim=-1, keepdim=True)
+        ft /= ft.norm(dim=-1, keepdim=True)
+        notas = (fi @ ft.T).squeeze(1).tolist()
+    for h, nota in zip(validos, notas):
+        h["nota_clip"] = round(nota, 3)
+    return sorted(validos, key=lambda h: -h["nota_clip"])
+
+
 def buscar_clip(consulta, usados):
     """Devuelve la ruta a un clip de Pixabay para la búsqueda (descargado una vez y guardado en clips/)."""
     import urllib.parse
@@ -115,18 +167,19 @@ def buscar_clip(consulta, usados):
     CLIPS.mkdir(exist_ok=True)
     cache = CLIPS / "busquedas.json"
     datos = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else {}
-    if consulta not in datos:
+    if consulta not in datos or (datos[consulta] and "thumb" not in datos[consulta][0]):
         q = urllib.parse.urlencode(dict(key=clave_pixabay(), q=consulta, per_page=30, safesearch="true",
                                         video_type="film"))
         pet = urllib.request.Request(f"https://pixabay.com/api/videos/?{q}", headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(pet, timeout=30) as r:
             hits = json.load(r)["hits"]
-        datos[consulta] = [{"id": h["id"], "url": h["videos"]["medium"]["url"], "dur": h["duration"]}
+        datos[consulta] = [{"id": h["id"], "url": h["videos"]["medium"]["url"], "dur": h["duration"],
+                            "thumb": h["videos"]["medium"].get("thumbnail", "")}
                            for h in hits if h["videos"]["medium"]["url"] and h["videos"]["medium"]["height"] >= 1080]
         cache.write_text(json.dumps(datos, indent=1), encoding="utf-8")
-    for h in datos[consulta]:
-        if h["id"] in usados or h["dur"] < 4:
-            continue
+    candidatos = [h for h in datos[consulta] if h["id"] not in usados and h["dur"] >= 4]
+    candidatos = ordenar_por_parecido(consulta, candidatos[:12]) + candidatos[12:]
+    for h in candidatos:
         usados.add(h["id"])
         ruta = CLIPS / f"{h['id']}.mp4"
         if not ruta.exists():
@@ -233,6 +286,32 @@ def pop(vol=0.12):
     return [vol * math.sin(2 * math.pi * (900 - 500 * i / n) * i / TASA) * (1 - i / n) ** 3 for i in range(n)]
 
 
+def boom(vol=0.35):
+    """Golpe grave (sub) con un clic al principio."""
+    n = int(TASA * 0.55)
+    return [vol * (math.sin(2 * math.pi * (38 + 60 * math.exp(-i / (TASA * 0.04))) * i / TASA) * math.exp(-i / (TASA * 0.16))
+                   + (0.5 * random.uniform(-1, 1) if i < TASA * 0.004 else 0)) for i in range(n)]
+
+
+def ding(vol=0.10):
+    """Campanita brillante para la palabra clave / revelación."""
+    n = int(TASA * 0.7)
+    return [vol * (math.sin(2 * math.pi * 1568 * i / TASA) + 0.5 * math.sin(2 * math.pi * 3136 * i / TASA))
+            * math.exp(-i / (TASA * 0.18)) for i in range(n)]
+
+
+def riser(dur=0.75, vol=0.12):
+    """Barrido que sube de tono y de volumen hasta la revelación."""
+    random.seed(7)
+    n, out, prev, fase = int(TASA * dur), [], 0.0, 0.0
+    for i in range(n):
+        t = i / n
+        prev += (0.05 + 0.6 * t) * (random.uniform(-1, 1) - prev)
+        fase += 2 * math.pi * (200 + 1400 * t * t) / TASA
+        out.append(vol * t ** 2 * (prev * 1.5 + 0.4 * math.sin(fase)))
+    return out
+
+
 def mezclar(pista, sonido, en_seg):
     i0 = int(en_seg * TASA)
     for k, s in enumerate(sonido):
@@ -316,6 +395,46 @@ def capa_texto(texto, tam, resaltar=True, titulo="", activa=None):
     return img
 
 
+# ---------- Estilo 2: subtítulos tipo TikTok (letra gruesa, mayúsculas, sin franja) ----------
+FUENTE2 = BASE / "fuentes" / "Anton-Regular.ttf"     # Google Fonts, licencia OFL (gratis)
+AMARILLO = "#FFD60A"
+Y_TEXTO2 = 1060
+
+
+def capa_texto2(texto, activa=None, tam=128):
+    from PIL import ImageFilter, ImageFont
+    texto = texto.upper()
+    tmp = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    while True:
+        f = ImageFont.truetype(str(FUENTE2), tam)
+        lineas = partir(tmp, texto, f, ANCHO)
+        if len(lineas) <= 2 or tam <= 80:
+            break
+        tam -= 8
+    alto = int(tam * 1.12)
+    img = Image.new("RGBA", (ANCHO + 40, alto * len(lineas) + 50), (0, 0, 0, 0))
+    sombra = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d, ds = ImageDraw.Draw(img), ImageDraw.Draw(sombra)
+    idx = 0
+    for i, linea in enumerate(lineas):
+        x = 20 + (ANCHO - d.textlength(linea, font=f)) / 2
+        for palabra in linea.split(" "):
+            color = AMARILLO if idx == activa else "white"
+            ds.text((x + 5, i * alto + 9), palabra, font=f, fill=(0, 0, 0, 170))
+            d.text((x, i * alto), palabra, font=f, fill=color, stroke_width=max(6, tam // 14), stroke_fill="black")
+            x += d.textlength(palabra + " ", font=f)
+            idx += 1
+    sombra = sombra.filter(ImageFilter.GaussianBlur(7))
+    sombra.alpha_composite(img)
+    return sombra
+
+
+def arriba(d, texto):
+    """Nombre de la cuenta centrado en todo el ancho, arriba (estilo 2 y portada)."""
+    f = NEGRITA(34)
+    d.text(((W - d.textlength(texto, font=f)) / 2, 210), texto, font=f, fill="#E8E8E8", stroke_width=3, stroke_fill="black")
+
+
 def centrado(d, y, texto, f, color):
     d.text((IZQ + (ANCHO - d.textlength(texto, font=f)) / 2, y), texto, font=f, fill=color,
            stroke_width=3, stroke_fill="#050A14")
@@ -324,10 +443,14 @@ def centrado(d, y, texto, f, color):
 # ---------- Guion -> escenas ----------
 def planificar(guion, post, voz):
     """Devuelve (lista de escenas, pista de audio). Cada escena: (segmento, etiqueta, texto, dur, es_gancho)."""
-    segmentos = [(post["etiqueta"].upper(), guion["gancho"], True)]
+    estilo2 = guion.get("estilo") == 2   # estilo 2: todo en trozos de 3 palabras con karaoke, también el gancho
+    segmentos = [(post["etiqueta"].upper(), guion["gancho"], not estilo2)]
+    revelacion = [False]
     for i, b in enumerate(guion["bloques"], 1):
         segmentos.append((f"{i:02d} · {b['titulo'].upper()}", b["voz"], False))
+        revelacion.append(b.get("revelacion", False))
     segmentos.append(("SÍGUEME PARA MÁS", guion["cierre"], False))
+    revelacion.append(estilo2)   # en estilo 2 el cierre (la petición de compartir) también suena a revelación
 
     pista, lista, t = [], [], 0.0
     silencio = [0.0] * int(TASA * PAUSA)
@@ -339,10 +462,15 @@ def planificar(guion, post, voz):
         dur = (len(voz_seg) + len(silencio)) / TASA
         pista += voz_seg + silencio
         marcas.append(("whoosh", t))
+        if estilo2 and n > 0:
+            marcas.append(("boom", t))
+            if revelacion[n]:
+                marcas.append(("riser", t))
+                marcas.append(("ding", t))
         if es_gancho:
             lista.append((n, etiqueta, texto, dur, True, None))
         else:
-            trozos = trocear(texto)
+            trozos = trocear(texto, 3 if estilo2 else 4)
             n_pal = [len(x.split()) for x in trozos]
             if palabras and len(palabras) == sum(n_pal):
                 # tiempos reales de cada palabra: cada trozo empieza cuando se dice su primera palabra
@@ -369,11 +497,49 @@ def planificar(guion, post, voz):
                 marcas.append(("pop", t + ini))
         t += dur
     pista += [0.0] * int(TASA * 0.3)
+    sonidos = {  # (sonido, cuánto antes de la marca empieza)
+        "whoosh": (whoosh(0.32, 0.16), 0.30),   # termina justo cuando empieza a hablar (antes tapaba "Uno", "Dos"...)
+        "pop": (pop(0.07 if estilo2 else 0.12), 0.0),
+        "boom": (boom(), 0.0),                  # golpe grave: grave, no tapa la voz
+        "riser": (riser(), 0.75),               # sube y termina en la revelación
+        "ding": (ding(), 0.06),
+    }
     for tipo, en in marcas:
         if en > 0.05:  # el primer fotograma ya es el gancho: sin efecto delante de la voz
-            # el whoosh termina justo cuando empieza a hablar (antes tapaba "Uno", "Dos"...)
-            mezclar(pista, whoosh(0.32, 0.16) if tipo == "whoosh" else pop(), max(0, en - (0.30 if tipo == "whoosh" else 0)))
+            sonido, antes = sonidos[tipo]
+            mezclar(pista, sonido, max(0, en - antes))
     return lista, pista
+
+
+def portada(guion, clip, destino):
+    """Portada del reel (se ve en el perfil): fotograma del primer clip + título grande."""
+    from PIL import ImageFont
+    titulo = guion.get("portada")
+    if not titulo or not clip:
+        return
+    crudo = subprocess.run([FFMPEG, "-v", "error", "-ss", "1", "-i", str(clip), "-frames:v", "1", "-vf",
+                            f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{LOOK}",
+                            "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    img = Image.frombytes("RGB", (W, H), crudo)
+    img = Image.blend(img, Image.new("RGB", (W, H), "black"), 0.45)
+    d = ImageDraw.Draw(img)
+    palabras = titulo.upper().split()
+    # 2-3 líneas, la última en amarillo
+    corte = [palabras[i:i + 2] for i in range(0, len(palabras), 2)]
+    tam = 190
+    f = ImageFont.truetype(str(FUENTE2), tam)
+    while max(d.textlength(" ".join(l), font=f) for l in corte) > W - 140 and tam > 90:
+        tam -= 10
+        f = ImageFont.truetype(str(FUENTE2), tam)
+    alto = int(tam * 1.1)
+    y = (H - alto * len(corte)) // 2 - 60
+    for i, linea in enumerate(corte):
+        texto = " ".join(linea)
+        x = (W - d.textlength(texto, font=f)) / 2
+        d.text((x, y + i * alto), texto, font=f, fill=AMARILLO if i == len(corte) - 1 else "white",
+               stroke_width=10, stroke_fill="black")
+    arriba(d, CFG["usuario"])
+    img.save(destino, quality=92)
 
 
 # ---------- Render ----------
@@ -416,10 +582,15 @@ def render(guion, post, voz):
         negro = Image.new("RGB", (W, H), "#03060D")
         mascara = Image.new("L", (W, H), 0)
         dm = ImageDraw.Draw(mascara)
-        for y in range(450, 1500):
-            dist = abs(y - 950) / 520
-            # con clips reales (a veces muy claros) la franja es más opaca para que el texto se lea siempre
-            dm.line([(0, y), (W, y)], fill=int((215 if plan else 170) * max(0, 1 - dist ** 2)))
+        estilo2 = guion.get("estilo") == 2
+        if estilo2:  # sin franja: solo una sombra suave bajo el texto (el contorno negro hace el resto)
+            for y in range(700, 1500):
+                dm.line([(0, y), (W, y)], fill=int(120 * max(0, 1 - (abs(y - Y_TEXTO2) / 400) ** 2)))
+        else:
+            for y in range(450, 1500):
+                dist = abs(y - 950) / 520
+                # con clips reales (a veces muy claros) la franja es más opaca para que el texto se lea siempre
+                dm.line([(0, y), (W, y)], fill=int((215 if plan else 170) * max(0, 1 - dist ** 2)))
         n, seg_actual, fondo, k_seg = 0, None, None, 0
         for n_trozo, (seg, etiqueta, texto, dur, es_gancho, tiempos) in enumerate(lista):
             nuevo = plan.get(n_trozo)
@@ -429,9 +600,13 @@ def render(guion, post, voz):
                 fondo = Fondo(nuevo or orden[seg % len(orden)])
             if seg != seg_actual:
                 seg_actual, k_seg = seg, 0
-            capa = capa_texto(texto, 104 if es_gancho else 96, resaltar=not es_gancho,
-                              titulo=etiqueta.split("·")[-1])
-            y0 = Y_TEXTO if es_gancho else max(Y_TEXTO, 900 - capa.height // 2)
+            if estilo2:
+                capa = capa_texto2(texto, activa=0 if tiempos else None)
+                y0, x0 = Y_TEXTO2 - capa.height // 2, IZQ - 20
+            else:
+                capa = capa_texto(texto, 104 if es_gancho else 96, resaltar=not es_gancho,
+                                  titulo=etiqueta.split("·")[-1])
+                y0, x0 = (Y_TEXTO if es_gancho else max(Y_TEXTO, 900 - capa.height // 2)), IZQ - 10
             capas = {}
             for k in range(max(1, round(dur * FPS))):
                 if n >= n_total:
@@ -440,7 +615,8 @@ def render(guion, post, voz):
                     activa = max(j for j, t0 in enumerate(tiempos) if t0 <= k / FPS + 0.03) \
                         if tiempos[0] <= k / FPS + 0.03 else 0
                     if activa not in capas:
-                        capas[activa] = capa_texto(texto, 96, titulo=etiqueta.split("·")[-1], activa=activa)
+                        capas[activa] = capa_texto2(texto, activa) if estilo2 else \
+                            capa_texto(texto, 96, titulo=etiqueta.split("·")[-1], activa=activa)
                     capa = capas[activa]
                 if es_gancho and segundo_gancho and k == round(dur * FPS / 2):  # corte a mitad del gancho
                     fondo.cerrar()
@@ -464,16 +640,20 @@ def render(guion, post, voz):
                         img = Image.blend(img, Image.new("RGB", (W, H), "white"), 0.35 if k_seg == 0 else 0.15)
                 img.paste(negro, (0, 0), mascara)
                 d = ImageDraw.Draw(img)
-                centrado(d, Y_ETIQUETA, etiqueta, f_etq, CFG["acento"])
-                centrado(d, 1400, CFG["usuario"], NEGRITA(36), CFG["suave"])
+                if estilo2:  # sin etiquetas; la cuenta, discreta arriba
+                    arriba(d, CFG["usuario"])
+                else:
+                    centrado(d, Y_ETIQUETA, etiqueta, f_etq, CFG["acento"])
+                    centrado(d, 1400, CFG["usuario"], NEGRITA(36), CFG["suave"])
                 if k < POP and not es_gancho:
                     p = (k + 1) / POP
-                    esc = 0.85 + 0.15 * p
+                    # estilo 2: entra con rebote (pasa un poco de tamaño y vuelve)
+                    esc = (0.7 + 0.45 * p - 0.15 * p * p) if estilo2 else 0.85 + 0.15 * p
                     c = capa.resize((int(capa.width * esc), int(capa.height * esc)))
                     c.putalpha(c.getchannel("A").point(lambda v: int(v * min(1, p * 1.4))))
-                    img.paste(c, (IZQ - 10 + (capa.width - c.width) // 2, y0 + (capa.height - c.height) // 2), c)
+                    img.paste(c, (x0 + (capa.width - c.width) // 2, y0 + (capa.height - c.height) // 2), c)
                 else:
-                    img.paste(capa, (IZQ - 10, y0), capa)
+                    img.paste(capa, (x0, y0), capa)
                 d.rectangle([0, 0, int(W * n / n_total), 12], fill=CFG["acento"])
                 ff.stdin.write(img.tobytes())
                 n += 1
@@ -484,6 +664,7 @@ def render(guion, post, voz):
         if ff.wait() != 0:
             sys.exit(f"ffmpeg falló con el reel {guion['id']}")
 
+    portada(guion, plan.get(0), salida.with_name(f"{guion['id']}_portada.jpg"))
     texto = post["caption"].strip() + "\n\n" + " ".join(post["hashtags"] + ["#reels"])
     salida.with_suffix(".txt").write_text(texto, encoding="utf-8")
     print(f"OK reel {guion['id']}: {total:.1f} s -> {salida.name}")
