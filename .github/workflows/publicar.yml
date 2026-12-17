@@ -37,6 +37,20 @@ jobs:
             *)        python publicar.py ;;
           esac
 
+      - name: Guardar el token renovado
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -f .token_nuevo ]; then
+            if [ -n "$GH_TOKEN" ]; then
+              gh secret set IG_TOKEN --repo "$GITHUB_REPOSITORY" < .token_nuevo && echo "Secret IG_TOKEN actualizado."
+            else
+              echo "::warning::Falta el secret GH_PAT: el token de Instagram no se guarda y caducará."
+            fi
+            rm .token_nuevo
+          fi
+
       - name: Apuntar lo publicado
         if: always()
         run: |
@@ -45,4 +59,5 @@ jobs:
           touch publicados.txt publicados_reels.txt
           git add publicados.txt publicados_reels.txt
           [ -f estado.json ] && git add estado.json
+          [ -f token_renovado.txt ] && git add token_renovado.txt
           git diff --cached --quiet || (git commit -m "Publicado" && git pull --rebase && git push)

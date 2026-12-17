@@ -193,6 +193,29 @@ def automatico(simular, ahora=None):
     return estado
 
 
+def renovar_token():
+    """Los tokens IG... caducan a los 60 días: se renuevan como mucho una vez al día.
+    El workflow guarda el nuevo en el secret IG_TOKEN (necesita el secret GH_PAT).
+    Los tokens EAA de usuario del sistema no caducan y no se tocan."""
+    if not TOKEN_IG:
+        return
+    marca = BASE / "token_renovado.txt"
+    hoy = dt.date.today().isoformat()
+    if marca.exists() and marca.read_text(encoding="utf-8").strip() == hoy:
+        return
+    try:
+        nuevo = llamar("GET", "https://graph.instagram.com/refresh_access_token",
+                       grant_type="ig_refresh_token").get("access_token")
+    except SystemExit as e:  # un fallo al renovar no debe romper la publicación
+        print(f"Aviso: no se pudo renovar el token. {e}")
+        return
+    if nuevo:
+        print(f"::add-mask::{nuevo}")
+        (BASE / ".token_nuevo").write_text(nuevo, encoding="utf-8")
+        marca.write_text(hoy, encoding="utf-8")
+        print("Token renovado (caduca dentro de 60 días).")
+
+
 def main():
     simular = "--simular" in sys.argv
     if "--reel" in sys.argv:
@@ -201,6 +224,8 @@ def main():
         publicar_carrusel(simular)
     else:
         automatico(simular)
+    if not simular and os.environ.get("IG_TOKEN"):
+        renovar_token()
 
 
 if __name__ == "__main__":
