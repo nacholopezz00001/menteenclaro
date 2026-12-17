@@ -1,4 +1,4 @@
-"""Genera carruseles de Instagram (1080x1350) a partir de posts.json.
+﻿"""Genera carruseles de Instagram (1080x1350) a partir de posts.json.
 
 Uso:  python generar.py            -> genera todos los posts
       python generar.py 03         -> solo el post con id "03"
@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 BASE = Path(__file__).parent
 CFG = {
-    "usuario": "@menteenclaro",
+    "usuario": "@menteenclaro4",
     "nombre": "Mente en Claro",
     "fondo": "#0F1B2D",
     "fondo2": "#16263D",
