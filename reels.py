@@ -201,7 +201,12 @@ def plan_clips(guion, lista):
         cuenta[seg] = j + 1
         if j % 2 == 0:
             consultas = guion["clips"][seg]
-            plan[i] = buscar_clip(consultas[(j // 2) % len(consultas)], usados)
+            k = j // 2
+            # si una búsqueda no da nada, se prueban las otras del mismo segmento
+            for q in consultas[k % len(consultas):] + consultas[:k % len(consultas)]:
+                plan[i] = buscar_clip(q, usados)
+                if plan[i]:
+                    break
     gancho = guion["clips"][0]
     segundo = buscar_clip(gancho[1 % len(gancho)], usados)
     return plan, segundo
@@ -594,7 +599,8 @@ def render(guion, post, voz):
         n, seg_actual, fondo, k_seg = 0, None, None, 0
         for n_trozo, (seg, etiqueta, texto, dur, es_gancho, tiempos) in enumerate(lista):
             nuevo = plan.get(n_trozo)
-            if nuevo or (seg != seg_actual and not plan):  # clip real nuevo, o escena 3D nueva en cada bloque
+            # clip real nuevo, o escena 3D nueva en cada bloque (o si aún no hay fondo porque faltó el clip)
+            if nuevo or fondo is None or (seg != seg_actual and not plan):
                 if fondo:
                     fondo.cerrar()
                 fondo = Fondo(nuevo or orden[seg % len(orden)])
@@ -665,7 +671,8 @@ def render(guion, post, voz):
             sys.exit(f"ffmpeg falló con el reel {guion['id']}")
 
     portada(guion, plan.get(0), salida.with_name(f"{guion['id']}_portada.jpg"))
-    texto = post["caption"].strip() + "\n\n" + " ".join(post["hashtags"] + ["#reels"])
+    # el guion puede traer su propio texto (si el reel cuenta algo distinto del carrusel)
+    texto = guion.get("caption", post["caption"]).strip() + "\n\n" + " ".join(post["hashtags"] + ["#reels"])
     salida.with_suffix(".txt").write_text(texto, encoding="utf-8")
     print(f"OK reel {guion['id']}: {total:.1f} s -> {salida.name}")
 

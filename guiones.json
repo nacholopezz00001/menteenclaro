@@ -55,11 +55,12 @@
     "texting"
    ]
   ],
-  "voz": "es-MX-JorgeNeural"
+  "voz": "es-MX-JorgeNeural",
+  "caption": "Ese precio tachado no está ahí por casualidad. Se llama efecto ancla: tu cerebro compara con el primer número que ve, no con lo que vale de verdad 🧠\n\nAntes de comprar, pregúntate: ¿cuánto pagaría yo por esto? 👇\n\n📌 Guárdalo para las próximas rebajas."
  },
  {
   "id": "02",
-  "gancho": "No procrastinas por vago. Es otra cosa.",
+  "gancho": "Si lo dejas todo para mañana, no es pereza. Es otra cosa.",
   "bloques": [
    {
     "titulo": "Emociones",
@@ -67,7 +68,8 @@
    },
    {
     "titulo": "El bucle",
-    "voz": "Al dejarlo para mañana, el malestar baja al momento. Y tu cerebro aprende a repetirlo."
+    "voz": "Al dejarlo para mañana, el malestar baja al momento. Y tu cerebro aprende a repetirlo.",
+    "revelacion": true
    },
    {
     "titulo": "Truco",
@@ -78,8 +80,36 @@
     "voz": "Y perdónate la última vez. Quien se perdona, procrastina menos la siguiente."
    }
   ],
-  "cierre": "Guárdalo para cuando te bloquees.",
-  "voz": "es-MX-DaliaNeural"
+  "cierre": "Envíaselo a quien siempre lo deja para mañana.",
+  "voz": "es-MX-DaliaNeural",
+  "estilo": 2,
+  "portada": "No es pereza",
+  "clips": [
+   [
+    "procrastination",
+    "bored student"
+   ],
+   [
+    "anxious woman",
+    "stressed student"
+   ],
+   [
+    "sofa phone",
+    "lazy couch"
+   ],
+   [
+    "laptop typing",
+    "open laptop"
+   ],
+   [
+    "relief smile",
+    "woman relaxing"
+   ],
+   [
+    "friends laughing phone",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "03",
@@ -95,7 +125,8 @@
    },
    {
     "titulo": "Por qué",
-    "voz": "Tu cerebro piensa: si le he ayudado, será porque me cae bien."
+    "voz": "Tu cerebro piensa: si le he ayudado, será porque me cae bien.",
+    "revelacion": true
    },
    {
     "titulo": "Cómo usarlo",
@@ -103,7 +134,35 @@
    }
   ],
   "cierre": "Envíaselo a quien nunca pide ayuda.",
-  "voz": "es-MX-JorgeNeural"
+  "voz": "es-MX-JorgeNeural",
+  "estilo": 2,
+  "portada": "Pide un favor",
+  "clips": [
+   [
+    "two men talking",
+    "friends handshake"
+   ],
+   [
+    "old books",
+    "library book"
+   ],
+   [
+    "handshake",
+    "colleagues talking"
+   ],
+   [
+    "brain",
+    "man thinking"
+   ],
+   [
+    "asking advice",
+    "coffee conversation"
+   ],
+   [
+    "friends laughing phone",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "04",
@@ -111,7 +170,8 @@
   "bloques": [
    {
     "titulo": "Releer no sirve",
-    "voz": "Releer y subrayar te da sensación de saber. Pero reconocer no es recordar."
+    "voz": "Releer y subrayar te da sensación de saber. Pero reconocer no es recordar.",
+    "revelacion": true
    },
    {
     "titulo": "Ponte a prueba",
@@ -126,8 +186,36 @@
     "voz": "Tres. Alterna tipos de ejercicios en vez de repetir siempre el mismo."
    }
   ],
-  "cierre": "Guárdalo para los exámenes.",
-  "voz": "es-MX-DaliaNeural"
+  "cierre": "Envíaselo a quien estudia la noche antes.",
+  "voz": "es-MX-DaliaNeural",
+  "estilo": 2,
+  "portada": "Deja de releer",
+  "clips": [
+   [
+    "student exam",
+    "studying night"
+   ],
+   [
+    "highlighter book",
+    "reading notes"
+   ],
+   [
+    "closed book",
+    "student writing"
+   ],
+   [
+    "calendar",
+    "clock time"
+   ],
+   [
+    "math homework",
+    "student desk"
+   ],
+   [
+    "friends laughing phone",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "05",
@@ -143,7 +231,8 @@
    },
    {
     "titulo": "Efecto foco",
-    "voz": "Sientes un foco encima de ti. Pero cada uno está pendiente de su propio foco."
+    "voz": "Sientes un foco encima de ti. Pero cada uno está pendiente de su propio foco.",
+    "revelacion": true
    },
    {
     "titulo": "Úsalo",
@@ -151,7 +240,35 @@
    }
   ],
   "cierre": "Envíaselo a quien se agobia por todo.",
-  "voz": "es-MX-JorgeNeural"
+  "voz": "es-MX-JorgeNeural",
+  "estilo": 2,
+  "portada": "Nadie te mira",
+  "clips": [
+   [
+    "embarrassed",
+    "crowd people"
+   ],
+   [
+    "classroom students",
+    "university class"
+   ],
+   [
+    "students laughing",
+    "classroom"
+   ],
+   [
+    "spotlight stage",
+    "crowd walking"
+   ],
+   [
+    "woman thinking",
+    "man smiling"
+   ],
+   [
+    "friends laughing phone",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "06",
@@ -171,11 +288,40 @@
    },
    {
     "titulo": "Pico y final",
-    "voz": "Tu memoria guarda el peor momento y el final. La duración casi no cuenta."
+    "voz": "Tu memoria guarda el peor momento y el final. La duración casi no cuenta.",
+    "revelacion": true
    }
   ],
   "cierre": "Termina bien las cosas. Guárdalo.",
-  "voz": "es-MX-DaliaNeural"
+  "voz": "es-MX-DaliaNeural",
+  "estilo": 2,
+  "portada": "El final lo es todo",
+  "clips": [
+   [
+    "vacation beach",
+    "travel suitcase"
+   ],
+   [
+    "ice water",
+    "cold water hand"
+   ],
+   [
+    "water splash",
+    "ice"
+   ],
+   [
+    "choice",
+    "woman thinking"
+   ],
+   [
+    "sunset",
+    "memories photos"
+   ],
+   [
+    "friends laughing phone",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "07",
@@ -187,7 +333,8 @@
    },
    {
     "titulo": "Si, entonces",
-    "voz": "Di esto: si son las siete y llego a casa, entonces me pongo las zapatillas."
+    "voz": "Di esto: si son las siete y llego a casa, entonces me pongo las zapatillas.",
+    "revelacion": true
    },
    {
     "titulo": "La ciencia",
@@ -198,8 +345,36 @@
     "voz": "Le das a tu cerebro una señal. Cuando aparece, actúas sin pensarlo."
    }
   ],
-  "cierre": "Escribe tu plan en comentarios.",
-  "voz": "es-MX-JorgeNeural"
+  "cierre": "Envíaselo a quien siempre empieza el lunes.",
+  "voz": "es-MX-JorgeNeural",
+  "estilo": 2,
+  "portada": "La frase que funciona",
+  "clips": [
+   [
+    "running shoes",
+    "new year"
+   ],
+   [
+    "couch tv",
+    "lazy"
+   ],
+   [
+    "sneakers",
+    "running"
+   ],
+   [
+    "scientist",
+    "research"
+   ],
+   [
+    "runner",
+    "gym workout"
+   ],
+   [
+    "friends laughing phone",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "08",
@@ -215,15 +390,44 @@
    },
    {
     "titulo": "Por qué",
-    "voz": "Para tu cerebro, lo conocido es seguro. Y lo seguro se siente agradable."
+    "voz": "Para tu cerebro, lo conocido es seguro. Y lo seguro se siente agradable.",
+    "revelacion": true
    },
    {
     "titulo": "El límite",
     "voz": "Ojo: si algo ya te cae mal, verlo más puede empeorarlo."
    }
   ],
-  "cierre": "Sígueme para más psicología.",
-  "voz": "es-MX-DaliaNeural"
+  "cierre": "Envíaselo a quien odiaba tu canción favorita.",
+  "voz": "es-MX-DaliaNeural",
+  "estilo": 2,
+  "portada": "Por qué te acaba gustando",
+  "clips": [
+   [
+    "headphones music",
+    "listening music"
+   ],
+   [
+    "vintage letters",
+    "words"
+   ],
+   [
+    "advertising billboard",
+    "radio"
+   ],
+   [
+    "brain",
+    "cozy home"
+   ],
+   [
+    "annoyed woman",
+    "frustrated"
+   ],
+   [
+    "friends laughing phone",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "09",
@@ -239,7 +443,8 @@
    },
    {
     "titulo": "El engaño",
-    "voz": "Te sientes productivo porque estás ocupado. Pero mides esfuerzo, no resultados."
+    "voz": "Te sientes productivo porque estás ocupado. Pero mides esfuerzo, no resultados.",
+    "revelacion": true
    },
    {
     "titulo": "Solución",
@@ -247,7 +452,35 @@
    }
   ],
   "cierre": "Envíaselo a quien dice que puede con todo.",
-  "voz": "es-MX-JorgeNeural"
+  "voz": "es-MX-JorgeNeural",
+  "estilo": 2,
+  "portada": "La mentira multitarea",
+  "clips": [
+   [
+    "multitasking",
+    "busy office"
+   ],
+   [
+    "juggling",
+    "computer screens"
+   ],
+   [
+    "stressed office",
+    "mistake"
+   ],
+   [
+    "busy man",
+    "office work"
+   ],
+   [
+    "focus work",
+    "phone off"
+   ],
+   [
+    "friends laughing phone",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "10",
@@ -263,15 +496,44 @@
    },
    {
     "titulo": "Resultado",
-    "voz": "Tres de cada cuatro personas siguieron al grupo al menos una vez."
+    "voz": "Tres de cada cuatro personas siguieron al grupo al menos una vez.",
+    "revelacion": true
    },
    {
     "titulo": "La clave",
     "voz": "Pero si un solo actor decía la verdad, el efecto casi desaparecía."
    }
   ],
-  "cierre": "A veces basta con ser el primero en decir que no.",
-  "voz": "es-MX-DaliaNeural"
+  "cierre": "Envíaselo a quien nunca lleva la contraria.",
+  "voz": "es-MX-DaliaNeural",
+  "estilo": 2,
+  "portada": "Seguirías al grupo",
+  "clips": [
+   [
+    "crowd",
+    "group people"
+   ],
+   [
+    "meeting room",
+    "lines"
+   ],
+   [
+    "actors",
+    "group discussion"
+   ],
+   [
+    "peer pressure",
+    "crowd"
+   ],
+   [
+    "man alone crowd",
+    "standing out"
+   ],
+   [
+    "friends laughing phone",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "11",
@@ -283,7 +545,8 @@
    },
    {
     "titulo": "De seguimiento",
-    "voz": "Sobre todo, las de seguimiento. Las que nacen de lo que te acaban de contar."
+    "voz": "Sobre todo, las de seguimiento. Las que nacen de lo que te acaban de contar.",
+    "revelacion": true
    },
    {
     "titulo": "Ejemplo",
@@ -294,7 +557,36 @@
     "voz": "Demuestran que escuchas de verdad, no que esperas tu turno."
    }
   ],
-  "cierre": "Guárdalo para tu próxima cita."
+  "cierre": "Guárdalo para tu próxima cita.",
+  "estilo": 2,
+  "voz": "es-MX-JorgeNeural",
+  "portada": "El truco para caer bien",
+  "clips": [
+   [
+    "friends talking",
+    "conversation cafe"
+   ],
+   [
+    "university",
+    "survey"
+   ],
+   [
+    "listening",
+    "conversation"
+   ],
+   [
+    "lisbon",
+    "travel"
+   ],
+   [
+    "listening friend",
+    "smiling woman"
+   ],
+   [
+    "date restaurant",
+    "couple cafe"
+   ]
+  ]
  },
  {
   "id": "12",
@@ -306,7 +598,8 @@
    },
    {
     "titulo": "Resultado",
-    "voz": "Al ponerle nombre a la emoción, bajaba la actividad de la amígdala."
+    "voz": "Al ponerle nombre a la emoción, bajaba la actividad de la amígdala.",
+    "revelacion": true
    },
    {
     "titulo": "Sé concreto",
@@ -317,7 +610,36 @@
     "voz": "Apuntarlo en el móvil también funciona."
    }
   ],
-  "cierre": "Envíaselo a quien se lo guarda todo."
+  "cierre": "Envíaselo a quien se lo guarda todo.",
+  "estilo": 2,
+  "voz": "es-MX-DaliaNeural",
+  "portada": "Ponle nombre",
+  "clips": [
+   [
+    "sad woman",
+    "emotions"
+   ],
+   [
+    "brain scan",
+    "mri"
+   ],
+   [
+    "brain",
+    "calm"
+   ],
+   [
+    "frustrated",
+    "angry man"
+   ],
+   [
+    "writing notes phone",
+    "journal writing"
+   ],
+   [
+    "friends laughing phone",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "13",
@@ -333,14 +655,44 @@
    },
    {
     "titulo": "Por qué",
-    "voz": "Planeas el caso ideal. No cuentas con imprevistos."
+    "voz": "Planeas el caso ideal. No cuentas con imprevistos.",
+    "revelacion": true
    },
    {
     "titulo": "Antídoto",
     "voz": "Pregúntate cuánto tardaste la última vez en algo parecido."
    }
   ],
-  "cierre": "Guárdalo antes de poner tu próxima fecha."
+  "cierre": "Envíaselo a quien siempre llega tarde.",
+  "estilo": 2,
+  "voz": "es-MX-JorgeNeural",
+  "portada": "Por qué llegas tarde",
+  "clips": [
+   [
+    "late clock",
+    "deadline"
+   ],
+   [
+    "students",
+    "calendar"
+   ],
+   [
+    "stressed",
+    "running late"
+   ],
+   [
+    "planning",
+    "to do list"
+   ],
+   [
+    "thinking",
+    "clock"
+   ],
+   [
+    "friends laughing phone",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "14",
@@ -356,14 +708,44 @@
    },
    {
     "titulo": "Resultado",
-    "voz": "De media tardaron sesenta y seis días. Y algunos, más de doscientos cincuenta."
+    "voz": "De media tardaron sesenta y seis días. Y algunos, más de doscientos cincuenta.",
+    "revelacion": true
    },
    {
     "titulo": "Buena noticia",
     "voz": "Saltarse un día suelto no estropeaba nada."
    }
   ],
-  "cierre": "Si aún te cuesta, no lo dejes."
+  "cierre": "Si aún te cuesta, no lo dejes.",
+  "estilo": 2,
+  "voz": "es-MX-DaliaNeural",
+  "portada": "Los 21 días son mentira",
+  "clips": [
+   [
+    "calendar",
+    "habit"
+   ],
+   [
+    "old book",
+    "vintage books"
+   ],
+   [
+    "london",
+    "research"
+   ],
+   [
+    "calendar days",
+    "timelapse"
+   ],
+   [
+    "smile success",
+    "running"
+   ],
+   [
+    "friends laughing phone",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "15",
@@ -379,14 +761,44 @@
    },
    {
     "titulo": "Resultado",
-    "voz": "En la versión más famosa, el sesenta y cinco por ciento llegó hasta el final."
+    "voz": "En la versión más famosa, el sesenta y cinco por ciento llegó hasta el final.",
+    "revelacion": true
    },
    {
     "titulo": "Matices",
     "voz": "Hoy se discute cómo se hizo. Pero otras versiones también encontraron mucha obediencia."
    }
   ],
-  "cierre": "Sé sincero: ¿tú habrías parado?"
+  "cierre": "Sé sincero: ¿tú habrías parado?",
+  "estilo": 2,
+  "voz": "es-MX-JorgeNeural",
+  "portada": "¿Obedecerías?",
+  "clips": [
+   [
+    "laboratory",
+    "experiment"
+   ],
+   [
+    "electricity",
+    "button"
+   ],
+   [
+    "actor",
+    "scared man"
+   ],
+   [
+    "soldiers",
+    "obedience"
+   ],
+   [
+    "debate",
+    "courtroom"
+   ],
+   [
+    "thinking man",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "16",
@@ -398,7 +810,8 @@
    },
    {
     "titulo": "Resultado",
-    "voz": "Solos, ayudó el ochenta y cinco por ciento. Creyendo que había cuatro personas más, solo el treinta y uno."
+    "voz": "Solos, ayudó el ochenta y cinco por ciento. Creyendo que había cuatro personas más, solo el treinta y uno.",
+    "revelacion": true
    },
    {
     "titulo": "Por qué",
@@ -409,7 +822,36 @@
     "voz": "Señala a alguien: tú, la de la chaqueta roja, llama al uno uno dos."
    }
   ],
-  "cierre": "Compártelo. Puede salvar a alguien."
+  "cierre": "Compártelo. Puede salvar a alguien.",
+  "estilo": 2,
+  "voz": "es-MX-DaliaNeural",
+  "portada": "Nunca grites ayuda",
+  "clips": [
+   [
+    "help",
+    "emergency"
+   ],
+   [
+    "intercom",
+    "phone call"
+   ],
+   [
+    "crowd street",
+    "people walking"
+   ],
+   [
+    "crowd",
+    "bystanders"
+   ],
+   [
+    "pointing finger",
+    "emergency call"
+   ],
+   [
+    "friends laughing phone",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "17",
@@ -421,7 +863,8 @@
    },
    {
     "titulo": "Resultado",
-    "voz": "Su amígdala reaccionó alrededor de un sesenta por ciento más."
+    "voz": "Su amígdala reaccionó alrededor de un sesenta por ciento más.",
+    "revelacion": true
    },
    {
     "titulo": "En tu día",
@@ -432,7 +875,36 @@
     "voz": "No tomes decisiones importantes sin haber dormido."
    }
   ],
-  "cierre": "Guárdalo para la próxima discusión de madrugada."
+  "cierre": "Envíaselo a quien está insoportable sin dormir.",
+  "estilo": 2,
+  "voz": "es-MX-JorgeNeural",
+  "portada": "Dormir mal te cambia",
+  "clips": [
+   [
+    "insomnia",
+    "tired man"
+   ],
+   [
+    "alarm clock",
+    "night sleepless"
+   ],
+   [
+    "brain",
+    "mri"
+   ],
+   [
+    "angry",
+    "irritated"
+   ],
+   [
+    "sleeping",
+    "bed"
+   ],
+   [
+    "couple argument",
+    "night city"
+   ]
+  ]
  },
  {
   "id": "18",
@@ -448,14 +920,44 @@
    },
    {
     "titulo": "Pero",
-    "voz": "Que sea rápido no significa que acierte. Se basa en la cara, no en cómo eres."
+    "voz": "Que sea rápido no significa que acierte. Se basa en la cara, no en cómo eres.",
+    "revelacion": true
    },
    {
     "titulo": "Consejo",
     "voz": "Dale a la gente una segunda oportunidad."
    }
   ],
-  "cierre": "Sígueme para más psicología."
+  "cierre": "Envíaselo a quien juzga a la primera.",
+  "estilo": 2,
+  "voz": "es-MX-DaliaNeural",
+  "portada": "Te juzgan en 0,1 segundos",
+  "clips": [
+   [
+    "faces",
+    "portrait"
+   ],
+   [
+    "university campus",
+    "faces"
+   ],
+   [
+    "portrait woman",
+    "portrait man"
+   ],
+   [
+    "first impression",
+    "handshake"
+   ],
+   [
+    "friends",
+    "smiling people"
+   ],
+   [
+    "friends laughing phone",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "19",
@@ -463,7 +965,8 @@
   "bloques": [
    {
     "titulo": "Aversión",
-    "voz": "Kahneman y Tversky vieron que una pérdida pesa más o menos el doble que una ganancia igual."
+    "voz": "Kahneman y Tversky vieron que una pérdida pesa más o menos el doble que una ganancia igual.",
+    "revelacion": true
    },
    {
     "titulo": "Los anuncios",
@@ -478,7 +981,36 @@
     "voz": "Pregúntate: si no lo tuviera ya, ¿lo elegiría hoy?"
    }
   ],
-  "cierre": "Guárdalo para el próximo Black Friday."
+  "cierre": "Guárdalo para el próximo Black Friday.",
+  "estilo": 2,
+  "voz": "es-MX-JorgeNeural",
+  "portada": "Perder duele el doble",
+  "clips": [
+   [
+    "money",
+    "euro"
+   ],
+   [
+    "losing money",
+    "stock market"
+   ],
+   [
+    "black friday",
+    "sale"
+   ],
+   [
+    "clutter",
+    "moving boxes"
+   ],
+   [
+    "thinking",
+    "decision"
+   ],
+   [
+    "shopping",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "20",
@@ -494,18 +1026,48 @@
    },
    {
     "titulo": "La repetición",
-    "voz": "En dos mil dieciocho, con muchos más niños, la relación fue mucho más débil. Pesaba más el entorno familiar."
+    "voz": "En dos mil dieciocho, con muchos más niños, la relación fue mucho más débil. Pesaba más el entorno familiar.",
+    "revelacion": true
    },
    {
     "titulo": "La lección",
     "voz": "Si no confías en que llegará la segunda golosina, lo lógico es comerte la primera."
    }
   ],
-  "cierre": "¿Tú habrías esperado?"
+  "cierre": "¿Tú habrías esperado?",
+  "estilo": 2,
+  "voz": "es-MX-DaliaNeural",
+  "portada": "El test de la golosina",
+  "clips": [
+   [
+    "candy",
+    "marshmallow"
+   ],
+   [
+    "child",
+    "kids"
+   ],
+   [
+    "success",
+    "graduation"
+   ],
+   [
+    "children",
+    "family"
+   ],
+   [
+    "candy",
+    "child eating"
+   ],
+   [
+    "friends laughing phone",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "21",
-  "gancho": "Moverte mejora tu ánimo más de lo que crees.",
+  "gancho": "Si estás de bajón, haz esto antes que nada.",
   "bloques": [
    {
     "titulo": "Los datos",
@@ -517,14 +1079,44 @@
    },
    {
     "titulo": "Al momento",
-    "voz": "Incluso una sesión corta suele mejorar el ánimo esas horas."
+    "voz": "Incluso una sesión corta suele mejorar el ánimo esas horas.",
+    "revelacion": true
    },
    {
     "titulo": "Importante",
     "voz": "Ayuda, pero no sustituye a un profesional si llevas tiempo mal."
    }
   ],
-  "cierre": "¿Cuál es tu forma favorita de moverte?"
+  "cierre": "¿Cuál es tu forma favorita de moverte?",
+  "estilo": 2,
+  "voz": "es-MX-JorgeNeural",
+  "portada": "Muévete y verás",
+  "clips": [
+   [
+    "running",
+    "workout"
+   ],
+   [
+    "sad man",
+    "depression"
+   ],
+   [
+    "walking",
+    "bike ride"
+   ],
+   [
+    "dancing",
+    "happy woman"
+   ],
+   [
+    "therapist",
+    "therapy"
+   ],
+   [
+    "friends laughing phone",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "22",
@@ -536,7 +1128,8 @@
    },
    {
     "titulo": "Resultado",
-    "voz": "Con el pequeño desastre, caía mejor. Parecía más humano."
+    "voz": "Con el pequeño desastre, caía mejor. Parecía más humano.",
+    "revelacion": true
    },
    {
     "titulo": "La trampa",
@@ -547,7 +1140,36 @@
     "voz": "No necesitas parecer perfecto. Reírte de un error te acerca a los demás."
    }
   ],
-  "cierre": "Envíaselo a tu amigo perfeccionista."
+  "cierre": "Envíaselo a tu amigo perfeccionista.",
+  "estilo": 2,
+  "voz": "es-MX-DaliaNeural",
+  "portada": "Equivócate más",
+  "clips": [
+   [
+    "mistake",
+    "spilled coffee"
+   ],
+   [
+    "quiz show",
+    "audience"
+   ],
+   [
+    "coffee spill",
+    "laughing"
+   ],
+   [
+    "business presentation",
+    "confident man"
+   ],
+   [
+    "laughing friends",
+    "smile"
+   ],
+   [
+    "friends laughing phone",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "23",
@@ -559,7 +1181,8 @@
    },
    {
     "titulo": "El cambio",
-    "voz": "Donde eres donante salvo que digas que no, lo es casi todo el mundo."
+    "voz": "Donde eres donante salvo que digas que no, lo es casi todo el mundo.",
+    "revelacion": true
    },
    {
     "titulo": "Por qué",
@@ -570,7 +1193,36 @@
     "voz": "Pon tus buenos hábitos por defecto. Por ejemplo, ahorro automático el día que cobras."
    }
   ],
-  "cierre": "Revisa hoy tus suscripciones."
+  "cierre": "Revisa hoy tus suscripciones.",
+  "estilo": 2,
+  "voz": "es-MX-JorgeNeural",
+  "portada": "La casilla marcada",
+  "clips": [
+   [
+    "checkbox",
+    "form"
+   ],
+   [
+    "hospital",
+    "doctor"
+   ],
+   [
+    "signing document",
+    "form"
+   ],
+   [
+    "choice",
+    "options"
+   ],
+   [
+    "saving money",
+    "piggy bank"
+   ],
+   [
+    "subscriptions",
+    "laptop"
+   ]
+  ]
  },
  {
   "id": "24",
@@ -582,7 +1234,8 @@
    },
    {
     "titulo": "Lo que salió",
-    "voz": "Años después se supo que a los guardias se les animó a ser duros."
+    "voz": "Años después se supo que a los guardias se les animó a ser duros.",
+    "revelacion": true
    },
    {
     "titulo": "El problema",
@@ -593,7 +1246,36 @@
     "voz": "Que algo sea famoso no significa que sea cierto."
    }
   ],
-  "cierre": "Envíaselo a quien estudie psicología."
+  "cierre": "Envíaselo a quien estudie psicología.",
+  "estilo": 2,
+  "voz": "es-MX-DaliaNeural",
+  "portada": "El experimento falso",
+  "clips": [
+   [
+    "prison",
+    "jail"
+   ],
+   [
+    "prison bars",
+    "guard"
+   ],
+   [
+    "old documents",
+    "archive"
+   ],
+   [
+    "research",
+    "laboratory"
+   ],
+   [
+    "newspaper",
+    "news"
+   ],
+   [
+    "students university",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "25",
@@ -605,7 +1287,8 @@
    },
    {
     "titulo": "Resultado",
-    "voz": "Se quedaron muy cortos. Quien la recibía se alegraba mucho más."
+    "voz": "Se quedaron muy cortos. Quien la recibía se alegraba mucho más.",
+    "revelacion": true
    },
    {
     "titulo": "Por qué no",
@@ -616,7 +1299,36 @@
     "voz": "Escribe hoy a alguien que te ayudó. Tardas dos minutos."
    }
   ],
-  "cierre": "Cuéntame cómo reacciona."
+  "cierre": "Cuéntame cómo reacciona.",
+  "estilo": 2,
+  "voz": "es-MX-JorgeNeural",
+  "portada": "Da las gracias",
+  "clips": [
+   [
+    "thank you",
+    "gratitude"
+   ],
+   [
+    "writing letter",
+    "handwriting"
+   ],
+   [
+    "surprised happy",
+    "smiling woman"
+   ],
+   [
+    "shy",
+    "awkward"
+   ],
+   [
+    "writing message",
+    "phone message"
+   ],
+   [
+    "texting",
+    "friends phone"
+   ]
+  ]
  },
  {
   "id": "26",
@@ -632,14 +1344,44 @@
    },
    {
     "titulo": "Resultado",
-    "voz": "Sentían menos nervios y lo hacían mejor."
+    "voz": "Sentían menos nervios y lo hacían mejor.",
+    "revelacion": true
    },
    {
     "titulo": "Por qué",
     "voz": "Ganas distancia. Te ves como cuando aconsejas a un amigo."
    }
   ],
-  "cierre": "Guárdalo para tu próximo bucle mental."
+  "cierre": "Guárdalo para tu próximo bucle mental.",
+  "estilo": 2,
+  "voz": "es-MX-DaliaNeural",
+  "portada": "Háblate en tercera persona",
+  "clips": [
+   [
+    "worried",
+    "anxious man"
+   ],
+   [
+    "overthinking",
+    "stress"
+   ],
+   [
+    "public speaking",
+    "microphone"
+   ],
+   [
+    "confident speaker",
+    "presentation"
+   ],
+   [
+    "friends talking",
+    "advice"
+   ],
+   [
+    "friends laughing phone",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "27",
@@ -651,7 +1393,8 @@
    },
    {
     "titulo": "Resultado",
-    "voz": "Pagarían bastante más por lo suyo que por lo mismo ya montado."
+    "voz": "Pagarían bastante más por lo suyo que por lo mismo ya montado.",
+    "revelacion": true
    },
    {
     "titulo": "Condición",
@@ -662,7 +1405,36 @@
     "voz": "Por eso cuesta tanto aceptar críticas sobre lo que has hecho tú."
    }
   ],
-  "cierre": "Envíaselo a quien no acepta críticas de su cocina."
+  "cierre": "Envíaselo a quien no acepta críticas de su cocina.",
+  "estilo": 2,
+  "voz": "es-MX-JorgeNeural",
+  "portada": "El efecto IKEA",
+  "clips": [
+   [
+    "furniture assembly",
+    "tools"
+   ],
+   [
+    "boxes",
+    "diy"
+   ],
+   [
+    "building furniture",
+    "handmade"
+   ],
+   [
+    "woodwork",
+    "finished"
+   ],
+   [
+    "cooking",
+    "criticism"
+   ],
+   [
+    "friends dinner",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "28",
@@ -674,7 +1446,8 @@
    },
    {
     "titulo": "Sorpresa",
-    "voz": "Los de más autocontrol no resistían más. Tenían menos tentaciones."
+    "voz": "Los de más autocontrol no resistían más. Tenían menos tentaciones.",
+    "revelacion": true
    },
    {
     "titulo": "Su secreto",
@@ -685,7 +1458,36 @@
     "voz": "Lo bueno, a un paso. Lo malo, a cinco."
    }
   ],
-  "cierre": "¿Qué vas a quitar hoy de tu vista?"
+  "cierre": "¿Qué vas a quitar hoy de tu vista?",
+  "estilo": 2,
+  "voz": "es-MX-DaliaNeural",
+  "portada": "El secreto del autocontrol",
+  "clips": [
+   [
+    "temptation",
+    "dessert"
+   ],
+   [
+    "smartphone",
+    "survey phone"
+   ],
+   [
+    "cake",
+    "fast food"
+   ],
+   [
+    "organized home",
+    "clean kitchen"
+   ],
+   [
+    "fruit bowl",
+    "healthy food"
+   ],
+   [
+    "friends laughing phone",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "29",
@@ -701,14 +1503,44 @@
    },
    {
     "titulo": "Resultado",
-    "voz": "Alrededor de la mitad no lo vio. Muchos no se lo creían."
+    "voz": "Alrededor de la mitad no lo vio. Muchos no se lo creían.",
+    "revelacion": true
    },
    {
     "titulo": "Qué significa",
     "voz": "Ves lo que buscas. Por eso mirar el móvil conduciendo es tan peligroso."
    }
   ],
-  "cierre": "Envíaselo a alguien y pregúntale."
+  "cierre": "Envíaselo a alguien y pregúntale.",
+  "estilo": 2,
+  "voz": "es-MX-JorgeNeural",
+  "portada": "¿Verías al gorila?",
+  "clips": [
+   [
+    "basketball",
+    "basketball pass"
+   ],
+   [
+    "video",
+    "counting"
+   ],
+   [
+    "gorilla",
+    "monkey"
+   ],
+   [
+    "surprised",
+    "shocked"
+   ],
+   [
+    "driving phone",
+    "texting driving"
+   ],
+   [
+    "friends laughing phone",
+    "texting"
+   ]
+  ]
  },
  {
   "id": "30",
@@ -720,7 +1552,8 @@
    },
    {
     "titulo": "El truco",
-    "voz": "Lo que mejor funcionó: dejar uno, irse, volver y ofrecer otro como gesto personal."
+    "voz": "Lo que mejor funcionó: dejar uno, irse, volver y ofrecer otro como gesto personal.",
+    "revelacion": true
    },
    {
     "titulo": "Reciprocidad",
@@ -731,6 +1564,35 @@
     "voz": "Úsalo dando primero. Y desconfía de los regalos de quien quiere venderte algo."
    }
   ],
-  "cierre": "Fíjate en la próxima muestra gratis."
+  "cierre": "Envíaselo a quien siempre coge muestras gratis.",
+  "estilo": 2,
+  "voz": "es-MX-DaliaNeural",
+  "portada": "El truco del caramelo",
+  "clips": [
+   [
+    "restaurant",
+    "waiter"
+   ],
+   [
+    "candy",
+    "mints"
+   ],
+   [
+    "waiter",
+    "restaurant bill"
+   ],
+   [
+    "gift",
+    "present"
+   ],
+   [
+    "free sample",
+    "shopping"
+   ],
+   [
+    "friends laughing phone",
+    "texting"
+   ]
+  ]
  }
 ]
