@@ -41,9 +41,11 @@ IZQ, DER = 90, 160           # a la derecha van los botones de Instagram
 ANCHO = W - IZQ - DER
 Y_ETIQUETA = 600
 Y_TEXTO = 700
-PAUSA = 0.22
+PAUSA = 0.12                 # respiro entre frases (antes había ~0.8 s de silencio)
 POP = 5                      # fotogramas de entrada de cada subtítulo
 PUNCH = 8                    # fotogramas del zoom al cambiar de escena
+MINI_PUNCH = 6               # fotogramas del zoom pequeño en cada subtítulo nuevo
+LUFS = -14                   # sonoridad final, la habitual en reels
 VOZ = BASE / "voces" / "es_ES-davefx-medium.onnx"
 VELOCIDAD = 0.9
 TASA = 22050
@@ -64,8 +66,11 @@ def preparar_fondos():
         if destino.exists() or not pngs.exists():
             continue
         # la mezcla "screen" se hace en RGB (en YUV estropea los colores)
-        filtro = (f"scale={W}:{H}:flags=lanczos,format=gbrp,split[a][b];[b]gblur=sigma=22[g];"
-                  "[a][g]blend=all_mode=screen,format=yuv420p,eq=brightness=-0.03:saturation=1.1")
+        # la galaxia sale casi negra: más brillo, más halo y más color
+        sigma, ajuste = (34, "eq=brightness=-0.02:contrast=1.3:saturation=1.6:gamma=1.2") if e == "galaxia" \
+            else (22, "eq=brightness=-0.03:saturation=1.1")
+        filtro = (f"scale={W}:{H}:flags=lanczos,format=gbrp,split[a][b];[b]gblur=sigma={sigma}[g];"
+                  f"[a][g]blend=all_mode=screen,format=yuv420p,{ajuste}")
         subprocess.run([FFMPEG, "-v", "error", "-y", "-framerate", str(FPS), "-i", str(FONDOS / e / "%04d.png"),
                         "-filter_complex", filtro, "-c:v", "libx264", "-crf", "18", "-preset", "medium",
                         "-pix_fmt", "yuv420p", str(destino)], check=True)
@@ -89,7 +94,58 @@ class Fondo:
 
 
 # ---------- Audio ----------
+VOZ_EDGE = "es-MX-JorgeNeural"     # voz neuronal de Microsoft (gratis vía edge-tts, necesita internet)
+RITMO_EDGE = "+25%"
+
+
+def sintetizar_edge(texto, nombre=VOZ_EDGE):
+    """Devuelve (muestras, [inicio de cada palabra en s]). Usa el paquete edge-tts."""
+    import asyncio
+    import edge_tts
+
+    async def pedir():
+        mp3, palabras = bytearray(), []
+        com = edge_tts.Communicate(texto, nombre, rate=RITMO_EDGE, boundary="WordBoundary")
+        async for trozo in com.stream():
+            if trozo["type"] == "audio":
+                mp3 += trozo["data"]
+            elif trozo["type"] == "WordBoundary":
+                palabras.append(trozo["offset"] / 1e7)
+        return bytes(mp3), palabras
+
+    mp3, palabras = asyncio.run(pedir())
+    pcm = subprocess.run([FFMPEG, "-v", "error", "-i", "-", "-f", "s16le", "-ac", "1", "-ar", str(TASA), "-"],
+                         input=mp3, capture_output=True, check=True).stdout
+    muestras = [s / 32768 for s in array("h", pcm)]
+    # edge-tts deja silencio al principio y al final de cada frase: se recorta
+    # (con un margen mínimo) para que la voz vaya seguida, sin huecos entre frases
+    umbral, margen = 0.01, int(TASA * 0.03)
+    ini = next((i for i, s in enumerate(muestras) if abs(s) > umbral), 0)
+    fin = next((i for i in range(len(muestras) - 1, -1, -1) if abs(muestras[i]) > umbral), len(muestras) - 1)
+    ini, fin = max(0, ini - margen), min(len(muestras), fin + margen * 2)
+    desplazamiento = ini / TASA
+    return muestras[ini:fin], [max(0.0, p - desplazamiento) for p in palabras]
+
+
+def sintetizar_frases(texto, nombre):
+    """Sintetiza frase a frase y las une con un respiro corto: edge-tts deja ~0.7 s tras cada punto."""
+    frases = [f for f in re.split(r"(?<=[.?!])\s+", texto) if f]
+    muestras, palabras = [], []
+    for i, f in enumerate(frases):
+        m, p = sintetizar_edge(f, nombre)
+        base = len(muestras) / TASA
+        palabras += [base + x for x in p]
+        muestras += m + ([0.0] * int(TASA * 0.12) if i < len(frases) - 1 else [])
+    return muestras, palabras
+
+
 def sintetizar(voz, texto):
+    if isinstance(voz, str) and voz.startswith("edge"):
+        return sintetizar_frases(texto, voz.split(":", 1)[1] if ":" in voz else VOZ_EDGE)
+    return sintetizar_piper(voz, texto), None
+
+
+def sintetizar_piper(voz, texto):
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as t:
         ruta = Path(t.name)
     with wave.open(str(ruta), "wb") as w:
@@ -170,7 +226,8 @@ def clave(texto, titulo=""):
     return max(candidatas, key=len) if candidatas else None
 
 
-def capa_texto(texto, tam, resaltar=True, titulo=""):
+def capa_texto(texto, tam, resaltar=True, titulo="", activa=None):
+    """activa = índice de la palabra que se está diciendo (karaoke); si es None, resalta la palabra clave."""
     tmp = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
     while True:
         f = TITULO(tam)
@@ -181,13 +238,18 @@ def capa_texto(texto, tam, resaltar=True, titulo=""):
     alto = int(tam * 1.2)
     img = Image.new("RGBA", (ANCHO + 20, alto * len(lineas) + 30), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    k = clave(texto, titulo) if resaltar else None
+    k = clave(texto, titulo) if resaltar and activa is None else None
     borde = max(3, tam // 16)
+    idx = 0
     for i, linea in enumerate(lineas):
         x = 10 + (ANCHO - d.textlength(linea, font=f)) / 2
         for palabra in linea.split(" "):
             limpia = re.sub(r"[^\wáéíóúüñÁÉÍÓÚÜÑ]", "", palabra)
-            color = CFG["acento"] if k and limpia == k else CFG["texto"]
+            if activa is not None:
+                color = CFG["acento"] if idx == activa else CFG["texto"]
+            else:
+                color = CFG["acento"] if k and limpia == k else CFG["texto"]
+            idx += 1
             d.text((x, i * alto), palabra, font=f, fill=color, stroke_width=borde, stroke_fill="#050A14")
             x += d.textlength(palabra + " ", font=f)
     return img
@@ -210,26 +272,46 @@ def planificar(guion, post, voz):
     silencio = [0.0] * int(TASA * PAUSA)
     marcas = []
     for n, (etiqueta, texto, es_gancho) in enumerate(segmentos):
-        voz_seg = sintetizar(voz, texto)
+        # "Dos. Solo te fijas..." -> la voz lee "Dos, Solo..." para no hacer una pausa larga tras el número
+        # (mismo número de palabras, así el karaoke sigue cuadrando; el subtítulo conserva el punto)
+        voz_seg, palabras = sintetizar(voz, re.sub(r"^((?:Y )?\w+)\.\s", r"\1, ", texto))
         dur = (len(voz_seg) + len(silencio)) / TASA
         pista += voz_seg + silencio
         marcas.append(("whoosh", t))
         if es_gancho:
-            lista.append((n, etiqueta, texto, dur, True))
+            lista.append((n, etiqueta, texto, dur, True, None))
         else:
             trozos = trocear(texto)
-            pesos = [len(x) + 4 for x in trozos]
-            tt = t
-            for x, p in zip(trozos, pesos):
-                d = dur * p / sum(pesos)
-                lista.append((n, etiqueta, x, d, False))
-                marcas.append(("pop", tt))
-                tt += d
+            n_pal = [len(x.split()) for x in trozos]
+            if palabras and len(palabras) == sum(n_pal):
+                # tiempos reales de cada palabra: cada trozo empieza cuando se dice su primera palabra
+                inicios, i = [], 0
+                for c in n_pal:
+                    inicios.append(palabras[i])
+                    i += c
+                inicios[0] = 0.0
+                fines = inicios[1:] + [dur]
+                rel, i = [], 0
+                for c, ini in zip(n_pal, inicios):
+                    rel.append([palabras[i + j] - ini for j in range(c)])
+                    i += c
+            else:  # sin tiempos (Piper): reparto proporcional al largo
+                pesos = [len(x) + 4 for x in trozos]
+                inicios, acc = [], 0.0
+                for p in pesos:
+                    inicios.append(acc)
+                    acc += dur * p / sum(pesos)
+                fines = inicios[1:] + [dur]
+                rel = [None] * len(trozos)
+            for x, ini, fin, r in zip(trozos, inicios, fines, rel):
+                lista.append((n, etiqueta, x, fin - ini, False, r))
+                marcas.append(("pop", t + ini))
         t += dur
     pista += [0.0] * int(TASA * 0.3)
     for tipo, en in marcas:
         if en > 0.05:  # el primer fotograma ya es el gancho: sin efecto delante de la voz
-            mezclar(pista, whoosh() if tipo == "whoosh" else pop(), max(0, en - (0.12 if tipo == "whoosh" else 0)))
+            # el whoosh termina justo cuando empieza a hablar (antes tapaba "Uno", "Dos"...)
+            mezclar(pista, whoosh(0.32, 0.16) if tipo == "whoosh" else pop(), max(0, en - (0.30 if tipo == "whoosh" else 0)))
     return lista, pista
 
 
@@ -237,10 +319,13 @@ def planificar(guion, post, voz):
 def render(guion, post, voz):
     salida = BASE / "reels" / f"{guion['id']}.mp4"
     random.seed(int(guion["id"]))
+    if voz == "edge":  # cada reel puede llevar su voz en guiones.json (campo "voz")
+        voz = "edge:" + guion.get("voz", VOZ_EDGE)
     lista, pista = planificar(guion, post, voz)
     total = sum(e[3] for e in lista)
     n_total = int(total * FPS) + 1
-    orden = ESCENAS[:]
+    # la galaxia queda fuera: con la franja del texto encima apenas se ve y no da sensación de cambio
+    orden = [e for e in ESCENAS if e != "galaxia"]
     random.shuffle(orden)
     orden.remove("tunel")
     orden.insert(0, "tunel")   # el gancho siempre con el túnel: es el que más engancha
@@ -252,12 +337,16 @@ def render(guion, post, voz):
                "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                "-i", str(audio)]
         musica = sorted((BASE / "musica").glob("*.mp3")) if (BASE / "musica").exists() else []
+        volumen = f"loudnorm=I={LUFS}:TP=-1.5:LRA=11"
         if musica:
             cmd += ["-stream_loop", "-1", "-i", str(random.choice(musica)),
-                    "-filter_complex", "[2:a]volume=0.12[m];[1:a][m]amix=inputs=2:duration=first:normalize=0[a]",
+                    "-filter_complex",
+                    f"[2:a]volume=0.12[m];[1:a][m]amix=inputs=2:duration=first:normalize=0,{volumen}[a]",
                     "-map", "0:v", "-map", "[a]"]
+        else:
+            cmd += ["-map", "0:v", "-map", "1:a", "-af", volumen]
         cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
-                "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(salida)]
+                "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-shortest", "-movflags", "+faststart", str(salida)]
         ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
 
         f_etq = NEGRITA(42)
@@ -269,7 +358,7 @@ def render(guion, post, voz):
             dist = abs(y - 950) / 520
             dm.line([(0, y), (W, y)], fill=int(170 * max(0, 1 - dist ** 2)))
         n, seg_actual, fondo, k_seg = 0, None, None, 0
-        for seg, etiqueta, texto, dur, es_gancho in lista:
+        for n_trozo, (seg, etiqueta, texto, dur, es_gancho, tiempos) in enumerate(lista):
             if seg != seg_actual:  # nueva escena 3D en cada bloque
                 if fondo:
                     fondo.cerrar()
@@ -278,15 +367,32 @@ def render(guion, post, voz):
             capa = capa_texto(texto, 104 if es_gancho else 96, resaltar=not es_gancho,
                               titulo=etiqueta.split("·")[-1])
             y0 = Y_TEXTO if es_gancho else max(Y_TEXTO, 900 - capa.height // 2)
+            capas = {}
             for k in range(max(1, round(dur * FPS))):
                 if n >= n_total:
                     break
+                if tiempos:  # karaoke: se ilumina la palabra que se está diciendo
+                    activa = max(j for j, t0 in enumerate(tiempos) if t0 <= k / FPS + 0.03) \
+                        if tiempos[0] <= k / FPS + 0.03 else 0
+                    if activa not in capas:
+                        capas[activa] = capa_texto(texto, 96, titulo=etiqueta.split("·")[-1], activa=activa)
+                    capa = capas[activa]
                 img = fondo.siguiente()
-                if k_seg < PUNCH:  # zoom de entrada que se relaja + destello
-                    z = 1 + 0.10 * (1 - k_seg / PUNCH) ** 2
-                    cw, ch = int(W / z), int(H / z)
-                    img = img.crop(((W - cw) // 2, (H - ch) // 2, (W + cw) // 2, (H + ch) // 2)).resize((W, H))
-                    if k_seg < 2 and n > 0:
+                # zoom: lento y continuo dentro del bloque + golpe al cambiar de bloque
+                # + golpe pequeño con cada subtítulo nuevo (y a mitad del gancho)
+                z = 1 + 0.05 * min(1, k_seg / (FPS * 6))
+                if k_seg < PUNCH:
+                    z += 0.10 * (1 - k_seg / PUNCH) ** 2
+                else:
+                    k_golpe = k - round(dur * FPS / 2) if es_gancho else k
+                    if 0 <= k_golpe < MINI_PUNCH:
+                        z += 0.09 * (1 - k_golpe / MINI_PUNCH) ** 2
+                if n_trozo % 2:  # fondo en espejo en subtítulos alternos: se lee como un corte
+                    img = img.transpose(Image.FLIP_LEFT_RIGHT)
+                cw, ch = int(W / z), int(H / z)
+                img = img.crop(((W - cw) // 2, (H - ch) // 2, (W + cw) // 2, (H + ch) // 2)).resize((W, H))
+                if k_seg < PUNCH:
+                    if k_seg < 2 and seg > 0:  # destello solo en los cambios, no al empezar
                         img = Image.blend(img, Image.new("RGB", (W, H), "white"), 0.35 if k_seg == 0 else 0.15)
                 img.paste(negro, (0, 0), mascara)
                 d = ImageDraw.Draw(img)
@@ -323,7 +429,7 @@ if __name__ == "__main__":
             posts[p["id"]] = p
     guiones = json.loads((BASE / "guiones.json").read_text(encoding="utf-8-sig"))
     (BASE / "reels").mkdir(exist_ok=True)
-    voz = PiperVoice.load(str(VOZ))
+    voz = PiperVoice.load(str(VOZ)) if "--piper" in sys.argv else "edge"
     filtro = [a for a in sys.argv[1:] if a.isdigit()]
     for g in guiones:
         if not filtro or g["id"] in filtro:

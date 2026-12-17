@@ -6,3 +6,7 @@ __pycache__/
 .venv-voz/
 voces/
 fondos3d/
+revision/
+.claude/
+muestras_voz/
+subir.bat

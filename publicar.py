@@ -104,7 +104,8 @@ def publicar_reel(simular):
     registro = BASE / "publicados_reels.txt"
     hechos = set(registro.read_text(encoding="utf-8").split()) if registro.exists() else set()
     pendientes = [v for v in sorted((BASE / "reels").glob("*.mp4"))
-                  if v.stem >= CFG["reels_primer_id"] and v.stem not in hechos]
+                  if v.stem >= CFG["reels_primer_id"] and v.stem <= CFG.get("reels_ultimo_id", "99")
+                  and v.stem not in hechos]
     if not pendientes:
         print("No quedan reels pendientes. Toca generar un lote nuevo.")
         return False
