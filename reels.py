@@ -78,11 +78,17 @@ def preparar_fondos():
 
 
 class Fondo:
-    """Lee fotogramas de un fondo en bucle, empezando en un punto al azar."""
+    """Lee fotogramas de un fondo en bucle, empezando en un punto al azar.
+    escena = nombre de una escena 3D, o ruta a un clip de vídeo real (se recorta a vertical)."""
     def __init__(self, escena):
-        inicio = random.uniform(0, 7)
+        if isinstance(escena, Path):  # clip real: llenar 9:16, oscurecer un poco y dar algo de color
+            entrada, inicio = escena, random.uniform(0, 1.5)
+            filtro = [f"-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},"
+                      "eq=brightness=-0.04:contrast=1.08:saturation=1.2"]
+        else:
+            entrada, inicio, filtro = FONDOS / f"{escena}.mp4", random.uniform(0, 7), []
         self.p = subprocess.Popen(
-            [FFMPEG, "-v", "error", "-stream_loop", "-1", "-ss", f"{inicio:.2f}", "-i", str(FONDOS / f"{escena}.mp4"),
+            [FFMPEG, "-v", "error", "-stream_loop", "-1", "-ss", f"{inicio:.2f}", "-i", str(entrada), *filtro,
              "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
 
     def siguiente(self):
@@ -91,6 +97,61 @@ class Fondo:
     def cerrar(self):
         self.p.kill()
         self.p.wait()
+
+
+# ---------- Clips reales (Pixabay, gratis) ----------
+CLIPS = BASE / "clips"
+
+
+def clave_pixabay():
+    ruta = BASE / "pixabay.txt"   # la clave vive solo en este archivo, que nunca se sube a GitHub
+    return ruta.read_text(encoding="utf-8-sig").strip() if ruta.exists() else ""
+
+
+def buscar_clip(consulta, usados):
+    """Devuelve la ruta a un clip de Pixabay para la búsqueda (descargado una vez y guardado en clips/)."""
+    import urllib.parse
+    import urllib.request
+    CLIPS.mkdir(exist_ok=True)
+    cache = CLIPS / "busquedas.json"
+    datos = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else {}
+    if consulta not in datos:
+        q = urllib.parse.urlencode(dict(key=clave_pixabay(), q=consulta, per_page=30, safesearch="true",
+                                        video_type="film"))
+        pet = urllib.request.Request(f"https://pixabay.com/api/videos/?{q}", headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(pet, timeout=30) as r:
+            hits = json.load(r)["hits"]
+        datos[consulta] = [{"id": h["id"], "url": h["videos"]["medium"]["url"], "dur": h["duration"]}
+                           for h in hits if h["videos"]["medium"]["url"] and h["videos"]["medium"]["height"] >= 1080]
+        cache.write_text(json.dumps(datos, indent=1), encoding="utf-8")
+    for h in datos[consulta]:
+        if h["id"] in usados or h["dur"] < 4:
+            continue
+        usados.add(h["id"])
+        ruta = CLIPS / f"{h['id']}.mp4"
+        if not ruta.exists():
+            pet = urllib.request.Request(h["url"], headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(pet, timeout=120) as r:
+                ruta.write_bytes(r.read())
+        return ruta
+    print(f"  sin clip para «{consulta}»: uso fondo 3D")
+    return None
+
+
+def plan_clips(guion, lista):
+    """Qué clip empieza en cada subtítulo: uno nuevo cada 2 subtítulos, y dos en el gancho."""
+    if not guion.get("clips") or not clave_pixabay():
+        return {}, None
+    usados, plan, cuenta = set(), {}, {}
+    for i, (seg, *_resto) in enumerate(lista):
+        j = cuenta.get(seg, 0)
+        cuenta[seg] = j + 1
+        if j % 2 == 0:
+            consultas = guion["clips"][seg]
+            plan[i] = buscar_clip(consultas[(j // 2) % len(consultas)], usados)
+    gancho = guion["clips"][0]
+    segundo = buscar_clip(gancho[1 % len(gancho)], usados)
+    return plan, segundo
 
 
 # ---------- Audio ----------
@@ -322,6 +383,7 @@ def render(guion, post, voz):
     if voz == "edge":  # cada reel puede llevar su voz en guiones.json (campo "voz")
         voz = "edge:" + guion.get("voz", VOZ_EDGE)
     lista, pista = planificar(guion, post, voz)
+    plan, segundo_gancho = plan_clips(guion, lista)   # vacío si no hay "clips" en el guion o clave de Pixabay
     total = sum(e[3] for e in lista)
     n_total = int(total * FPS) + 1
     # la galaxia queda fuera: con la franja del texto encima apenas se ve y no da sensación de cambio
@@ -356,13 +418,16 @@ def render(guion, post, voz):
         dm = ImageDraw.Draw(mascara)
         for y in range(450, 1500):
             dist = abs(y - 950) / 520
-            dm.line([(0, y), (W, y)], fill=int(170 * max(0, 1 - dist ** 2)))
+            # con clips reales (a veces muy claros) la franja es más opaca para que el texto se lea siempre
+            dm.line([(0, y), (W, y)], fill=int((215 if plan else 170) * max(0, 1 - dist ** 2)))
         n, seg_actual, fondo, k_seg = 0, None, None, 0
         for n_trozo, (seg, etiqueta, texto, dur, es_gancho, tiempos) in enumerate(lista):
-            if seg != seg_actual:  # nueva escena 3D en cada bloque
+            nuevo = plan.get(n_trozo)
+            if nuevo or (seg != seg_actual and not plan):  # clip real nuevo, o escena 3D nueva en cada bloque
                 if fondo:
                     fondo.cerrar()
-                fondo = Fondo(orden[seg % len(orden)])
+                fondo = Fondo(nuevo or orden[seg % len(orden)])
+            if seg != seg_actual:
                 seg_actual, k_seg = seg, 0
             capa = capa_texto(texto, 104 if es_gancho else 96, resaltar=not es_gancho,
                               titulo=etiqueta.split("·")[-1])
@@ -377,6 +442,9 @@ def render(guion, post, voz):
                     if activa not in capas:
                         capas[activa] = capa_texto(texto, 96, titulo=etiqueta.split("·")[-1], activa=activa)
                     capa = capas[activa]
+                if es_gancho and segundo_gancho and k == round(dur * FPS / 2):  # corte a mitad del gancho
+                    fondo.cerrar()
+                    fondo = Fondo(segundo_gancho)
                 img = fondo.siguiente()
                 # zoom: lento y continuo dentro del bloque + golpe al cambiar de bloque
                 # + golpe pequeño con cada subtítulo nuevo (y a mitad del gancho)
@@ -387,7 +455,7 @@ def render(guion, post, voz):
                     k_golpe = k - round(dur * FPS / 2) if es_gancho else k
                     if 0 <= k_golpe < MINI_PUNCH:
                         z += 0.09 * (1 - k_golpe / MINI_PUNCH) ** 2
-                if n_trozo % 2:  # fondo en espejo en subtítulos alternos: se lee como un corte
+                if n_trozo % 2 and not plan:  # fondo 3D en espejo en subtítulos alternos: se lee como un corte
                     img = img.transpose(Image.FLIP_LEFT_RIGHT)
                 cw, ch = int(W / z), int(H / z)
                 img = img.crop(((W - cw) // 2, (H - ch) // 2, (W + cw) // 2, (H + ch) // 2)).resize((W, H))

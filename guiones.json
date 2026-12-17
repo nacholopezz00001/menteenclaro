@@ -25,7 +25,39 @@
    }
   ],
   "cierre": "¿Cuál te pasa más? Te leo en comentarios.",
-  "voz": "es-MX-JorgeNeural"
+  "voz": "es-MX-JorgeNeural",
+  "clips": [
+   [
+    "brain neurons",
+    "woman thinking"
+   ],
+   [
+    "supermarket shopping",
+    "shopping sale",
+    "shopping bags"
+   ],
+   [
+    "scrolling phone",
+    "man phone night"
+   ],
+   [
+    "fashion model",
+    "handsome man"
+   ],
+   [
+    "stressed laptop",
+    "clock time"
+   ],
+   [
+    "airplane flying",
+    "highway traffic",
+    "car driving"
+   ],
+   [
+    "typing phone",
+    "smartphone hands"
+   ]
+  ]
  },
  {
   "id": "02",
