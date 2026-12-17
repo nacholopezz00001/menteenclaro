@@ -23,7 +23,10 @@ from pathlib import Path
 
 BASE = Path(__file__).parent
 CFG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
-API = f"https://graph.instagram.com/{CFG['version_api']}"
+# Token de "inicio de sesión con Instagram" (empieza por IG) -> graph.instagram.com
+# Token de usuario del sistema de Meta (empieza por EAA, no caduca) -> graph.facebook.com
+TOKEN_IG = os.environ.get("IG_TOKEN", "").startswith("IG")
+API = f"https://graph.{'instagram' if TOKEN_IG else 'facebook'}.com/{CFG['version_api']}"
 REGISTRO = BASE / "publicados.txt"
 
 
@@ -52,6 +55,23 @@ def esperar_listo(contenedor):
             sys.exit(f"Instagram rechazó el contenedor {contenedor}: {estado}")
         time.sleep(5)
     sys.exit(f"El contenedor {contenedor} no estuvo listo a tiempo")
+
+
+def buscar_cuenta():
+    """Devuelve el id de la cuenta de Instagram a la que se publica."""
+    if os.environ.get("IG_USER_ID"):
+        cuenta = os.environ["IG_USER_ID"].strip()
+    elif TOKEN_IG:
+        cuenta = llamar("GET", "me", fields="user_id")["user_id"]
+    else:
+        paginas = llamar("GET", "me/accounts", fields="instagram_business_account").get("data", [])
+        ids = [p["instagram_business_account"]["id"] for p in paginas if "instagram_business_account" in p]
+        if not ids:
+            sys.exit("No encuentro la cuenta de Instagram: guarda su id en el secret IG_USER_ID.")
+        cuenta = ids[0]
+    nombre = llamar("GET", cuenta, fields="username").get("username")
+    print(f"Cuenta: @{nombre} ({cuenta})")
+    return cuenta
 
 
 def siguiente_post():
@@ -85,9 +105,7 @@ def main():
         print("Texto:\n" + texto)
         return
 
-    yo = llamar("GET", "me", fields="user_id,username")
-    cuenta = yo["user_id"]
-    print(f"Cuenta: @{yo.get('username')}")
+    cuenta = buscar_cuenta()
 
     hijos = []
     for im in imagenes:
@@ -105,7 +123,9 @@ def main():
     with REGISTRO.open("a", encoding="utf-8") as f:
         f.write(carpeta.name + "\n")
 
-    # Renovar el token (dura 60 días; renovándolo cada día no caduca nunca)
+    # Renovar el token de Instagram (dura 60 días). El de usuario del sistema no caduca.
+    if not TOKEN_IG:
+        return
     try:
         nuevo = llamar("GET", "https://graph.instagram.com/refresh_access_token",
                        grant_type="ig_refresh_token").get("access_token")
