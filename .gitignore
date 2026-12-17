@@ -2,3 +2,7 @@
 __pycache__/
 *.png
 !salida/perfil.png
+
+.venv-voz/
+voces/
+fondos3d/

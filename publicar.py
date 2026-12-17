@@ -84,6 +84,21 @@ def siguiente_post():
     return None
 
 
+def musica_tendencia(cuenta):
+    """Elige una canción en tendencia de la biblioteca de Instagram (API de audio oficial).
+    Solo funciona con la API de Instagram con inicio de sesión de Facebook (token EAA...)."""
+    if TOKEN_IG:
+        print("Aviso: con un token IG... Instagram no deja añadir música por API; el reel sale sin canción.")
+        return None
+    try:
+        lista = llamar("GET", "ig_audio", audio_type="music", user_id=cuenta).get("audio", [])
+    except SystemExit as e:
+        print(f"Aviso: no se pudo consultar la música en tendencia. {e}")
+        return None
+    lista = [a for a in lista if a.get("audio_id") and (a.get("duration_in_ms") or 0) >= 20000] or lista
+    return random.choice(lista[:10]) if lista else None
+
+
 def publicar_reel(simular):
     """Publica el siguiente reel pendiente. Devuelve True si había alguno."""
     registro = BASE / "publicados_reels.txt"
@@ -101,8 +116,21 @@ def publicar_reel(simular):
     if simular:
         return True
     cuenta = buscar_cuenta()
-    cont = llamar("POST", f"{cuenta}/media", media_type="REELS", video_url=url,
-                  caption=texto, share_to_feed="true")["id"]
+    params = dict(media_type="REELS", video_url=url, caption=texto, share_to_feed="true")
+    cancion = musica_tendencia(cuenta)
+    if cancion:
+        # la voz manda; la canción, bajita de fondo
+        params["audio_configuration"] = json.dumps(
+            {"audio_id": cancion["audio_id"], "audio_volume": 22, "video_volume": 100})
+        print(f"Música: {cancion.get('title')} - {cancion.get('display_artist')}")
+    try:
+        cont = llamar("POST", f"{cuenta}/media", **params)["id"]
+    except SystemExit as e:
+        if not cancion:
+            raise
+        print(f"Aviso: Instagram no aceptó la música ({e}). Se publica sin ella.")
+        params.pop("audio_configuration")
+        cont = llamar("POST", f"{cuenta}/media", **params)["id"]
     esperar_listo(cont, intentos=72)  # los vídeos tardan más en procesarse
     pub = llamar("POST", f"{cuenta}/media_publish", creation_id=cont)
     print(f"Reel publicado. Id: {pub['id']}")

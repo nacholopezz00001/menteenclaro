@@ -1,0 +1,243 @@
+[
+  {"id": "01", "gancho": "Tu cerebro toma decisiones sin pedirte permiso.",
+   "bloques": [
+     {"titulo": "Efecto ancla", "voz": "Uno. El primer precio que ves manda. Por eso una rebaja de doscientos a noventa te parece una ganga."},
+     {"titulo": "Confirmación", "voz": "Dos. Solo te fijas en lo que te da la razón."},
+     {"titulo": "Efecto halo", "voz": "Tres. Si alguien es guapo, crees que también es listo."},
+     {"titulo": "Coste hundido", "voz": "Cuatro. Sigues con algo malo solo porque ya le has dedicado tiempo."},
+     {"titulo": "Disponibilidad", "voz": "Y cinco. Te da más miedo volar que el coche, aunque el coche es mucho más peligroso."}
+   ],
+   "cierre": "¿Cuál te pasa más? Te leo en comentarios."},
+  {"id": "02", "gancho": "No procrastinas por vago. Es otra cosa.",
+   "bloques": [
+     {"titulo": "Emociones", "voz": "La ciencia dice que no huyes de la tarea. Huyes de cómo te hace sentir: aburrimiento, agobio o miedo a hacerlo mal."},
+     {"titulo": "El bucle", "voz": "Al dejarlo para mañana, el malestar baja al momento. Y tu cerebro aprende a repetirlo."},
+     {"titulo": "Truco", "voz": "Hazlo ridículamente pequeño. No es escribir el trabajo. Es abrir el documento."},
+     {"titulo": "Perdónate", "voz": "Y perdónate la última vez. Quien se perdona, procrastina menos la siguiente."}
+   ],
+   "cierre": "Guárdalo para cuando te bloquees."},
+  {"id": "03", "gancho": "Pide un favor y le caerás mejor. Parece al revés.",
+   "bloques": [
+     {"titulo": "Franklin", "voz": "Benjamin Franklin tenía un rival que le odiaba. Le pidió prestado un libro. Desde entonces, el rival le trató con amabilidad."},
+     {"titulo": "El experimento", "voz": "En mil novecientos sesenta y nueve se comprobó: quien te hace un favor acaba apreciándote más."},
+     {"titulo": "Por qué", "voz": "Tu cerebro piensa: si le he ayudado, será porque me cae bien."},
+     {"titulo": "Cómo usarlo", "voz": "Pide favores pequeños. Pedir consejo funciona genial."}
+   ],
+   "cierre": "Envíaselo a quien nunca pide ayuda."},
+  {"id": "04", "gancho": "Llevas años estudiando de la peor forma.",
+   "bloques": [
+     {"titulo": "Releer no sirve", "voz": "Releer y subrayar te da sensación de saber. Pero reconocer no es recordar."},
+     {"titulo": "Ponte a prueba", "voz": "Uno. Cierra el libro e intenta recordarlo. Ese esfuerzo es lo que fija la memoria."},
+     {"titulo": "Repaso espaciado", "voz": "Dos. Mejor cuatro ratos en días distintos que dos horas la noche antes."},
+     {"titulo": "Mezcla temas", "voz": "Tres. Alterna tipos de ejercicios en vez de repetir siempre el mismo."}
+   ],
+   "cierre": "Guárdalo para los exámenes."},
+  {"id": "05", "gancho": "Nadie se fija en ti tanto como crees. Y está demostrado.",
+   "bloques": [
+     {"titulo": "La camiseta", "voz": "Unos investigadores hicieron entrar a estudiantes en clase con una camiseta vergonzosa."},
+     {"titulo": "El resultado", "voz": "Creían que la había visto media clase. En realidad, solo una de cada cuatro personas se dio cuenta."},
+     {"titulo": "Efecto foco", "voz": "Sientes un foco encima de ti. Pero cada uno está pendiente de su propio foco."},
+     {"titulo": "Úsalo", "voz": "Pregúntate: ¿me acordaría yo si le pasara a otro? Casi siempre, no."}
+   ],
+   "cierre": "Envíaselo a quien se agobia por todo."},
+  {"id": "06", "gancho": "Por qué un mal final arruina unas vacaciones perfectas.",
+   "bloques": [
+     {"titulo": "Agua helada", "voz": "Un premio Nobel hizo meter la mano en agua helada dos veces. Una, sesenta segundos. Otra, noventa."},
+     {"titulo": "El truco", "voz": "En la de noventa, los últimos treinta el agua estaba un poco menos fría."},
+     {"titulo": "La elección", "voz": "La mayoría prefirió repetir la larga. Más sufrimiento, pero con mejor final."},
+     {"titulo": "Pico y final", "voz": "Tu memoria guarda el peor momento y el final. La duración casi no cuenta."}
+   ],
+   "cierre": "Termina bien las cosas. Guárdalo."},
+  {"id": "07", "gancho": "Esta frase hace que cumplas tus propósitos.",
+   "bloques": [
+     {"titulo": "El fallo", "voz": "Voy a hacer más deporte no funciona. Nunca llega el momento exacto."},
+     {"titulo": "Si, entonces", "voz": "Di esto: si son las siete y llego a casa, entonces me pongo las zapatillas."},
+     {"titulo": "La ciencia", "voz": "Un análisis de casi cien estudios vio que este tipo de plan mejora claramente el cumplimiento."},
+     {"titulo": "Por qué", "voz": "Le das a tu cerebro una señal. Cuando aparece, actúas sin pensarlo."}
+   ],
+   "cierre": "Escribe tu plan en comentarios."},
+  {"id": "08", "gancho": "Por qué acaba gustándote esa canción que odiabas.",
+   "bloques": [
+     {"titulo": "Mera exposición", "voz": "En mil novecientos sesenta y ocho, un psicólogo enseñó palabras inventadas varias veces. Cuanto más las veían, más gustaban."},
+     {"titulo": "En tu vida", "voz": "Pasa con canciones, con personas y con las marcas de los anuncios."},
+     {"titulo": "Por qué", "voz": "Para tu cerebro, lo conocido es seguro. Y lo seguro se siente agradable."},
+     {"titulo": "El límite", "voz": "Ojo: si algo ya te cae mal, verlo más puede empeorarlo."}
+   ],
+   "cierre": "Sígueme para más psicología."},
+  {"id": "09", "gancho": "Hacer varias cosas a la vez es mentira.",
+   "bloques": [
+     {"titulo": "Saltas", "voz": "Tu cerebro no hace dos tareas a la vez. Salta de una a otra muy rápido."},
+     {"titulo": "El coste", "voz": "Cada salto te cuesta tiempo para volver a situarte, y aumenta los errores."},
+     {"titulo": "El engaño", "voz": "Te sientes productivo porque estás ocupado. Pero mides esfuerzo, no resultados."},
+     {"titulo": "Solución", "voz": "Una sola cosa cada vez. El móvil, fuera de la vista."}
+   ],
+   "cierre": "Envíaselo a quien dice que puede con todo."},
+  {"id": "10", "gancho": "Negarías lo que ves solo por no llevar la contraria.",
+   "bloques": [
+     {"titulo": "Asch", "voz": "En los años cincuenta, un psicólogo preguntaba a un grupo qué línea medía lo mismo. Era facilísimo."},
+     {"titulo": "La trampa", "voz": "Todos menos uno eran actores, y daban a propósito la respuesta equivocada."},
+     {"titulo": "Resultado", "voz": "Tres de cada cuatro personas siguieron al grupo al menos una vez."},
+     {"titulo": "La clave", "voz": "Pero si un solo actor decía la verdad, el efecto casi desaparecía."}
+   ],
+   "cierre": "A veces basta con ser el primero en decir que no."},
+  {"id": "11", "gancho": "El truco más fácil para caer bien. Casi nadie lo usa.",
+   "bloques": [
+     {"titulo": "Preguntas", "voz": "Un estudio de Harvard vio que quien hace más preguntas cae mejor."},
+     {"titulo": "De seguimiento", "voz": "Sobre todo, las de seguimiento. Las que nacen de lo que te acaban de contar."},
+     {"titulo": "Ejemplo", "voz": "He vuelto de Lisboa. ¿Qué es lo que más te sorprendió de allí?"},
+     {"titulo": "Por qué", "voz": "Demuestran que escuchas de verdad, no que esperas tu turno."}
+   ],
+   "cierre": "Guárdalo para tu próxima cita."},
+  {"id": "12", "gancho": "Ponerle nombre a lo que sientes lo calma. Literalmente.",
+   "bloques": [
+     {"titulo": "El escáner", "voz": "Unos investigadores escanearon cerebros mientras la gente veía caras con emociones intensas."},
+     {"titulo": "Resultado", "voz": "Al ponerle nombre a la emoción, bajaba la actividad de la amígdala."},
+     {"titulo": "Sé concreto", "voz": "No digas estoy mal. Di estoy frustrado porque nadie me ha ayudado."},
+     {"titulo": "Escríbelo", "voz": "Apuntarlo en el móvil también funciona."}
+   ],
+   "cierre": "Envíaselo a quien se lo guarda todo."},
+  {"id": "13", "gancho": "Por qué todo te lleva el doble de lo que pensabas.",
+   "bloques": [
+     {"titulo": "El estudio", "voz": "Unos estudiantes calcularon que acabarían su trabajo en treinta y cuatro días. Tardaron cincuenta y cinco."},
+     {"titulo": "Lo peor", "voz": "Incluso su previsión de si todo sale mal se quedó corta."},
+     {"titulo": "Por qué", "voz": "Planeas el caso ideal. No cuentas con imprevistos."},
+     {"titulo": "Antídoto", "voz": "Pregúntate cuánto tardaste la última vez en algo parecido."}
+   ],
+   "cierre": "Guárdalo antes de poner tu próxima fecha."},
+  {"id": "14", "gancho": "Lo de los veintiún días para crear un hábito es falso.",
+   "bloques": [
+     {"titulo": "El origen", "voz": "Salió de un libro de autoayuda de los años sesenta, no de un estudio."},
+     {"titulo": "El estudio real", "voz": "En dos mil diez, en Londres, siguieron a noventa y seis personas creando un hábito."},
+     {"titulo": "Resultado", "voz": "De media tardaron sesenta y seis días. Y algunos, más de doscientos cincuenta."},
+     {"titulo": "Buena noticia", "voz": "Saltarse un día suelto no estropeaba nada."}
+   ],
+   "cierre": "Si aún te cuesta, no lo dejes."},
+  {"id": "15", "gancho": "¿Darías una descarga peligrosa solo porque te lo ordenan?",
+   "bloques": [
+     {"titulo": "Milgram", "voz": "En los años sesenta, Milgram pidió a voluntarios dar descargas cada vez más fuertes a otra persona."},
+     {"titulo": "El secreto", "voz": "Las descargas eran falsas y la víctima, un actor. Pero ellos no lo sabían."},
+     {"titulo": "Resultado", "voz": "En la versión más famosa, el sesenta y cinco por ciento llegó hasta el final."},
+     {"titulo": "Matices", "voz": "Hoy se discute cómo se hizo. Pero otras versiones también encontraron mucha obediencia."}
+   ],
+   "cierre": "Sé sincero: ¿tú habrías parado?"},
+  {"id": "16", "gancho": "Si necesitas ayuda, nunca grites que alguien me ayude.",
+   "bloques": [
+     {"titulo": "El experimento", "voz": "Unos estudiantes oían por interfono que alguien sufría un ataque."},
+     {"titulo": "Resultado", "voz": "Solos, ayudó el ochenta y cinco por ciento. Creyendo que había cuatro personas más, solo el treinta y uno."},
+     {"titulo": "Por qué", "voz": "La responsabilidad se reparte. Cada uno piensa que lo hará otro."},
+     {"titulo": "Qué hacer", "voz": "Señala a alguien: tú, la de la chaqueta roja, llama al uno uno dos."}
+   ],
+   "cierre": "Compártelo. Puede salvar a alguien."},
+  {"id": "17", "gancho": "Dormir mal te vuelve más irritable. Hay pruebas.",
+   "bloques": [
+     {"titulo": "El experimento", "voz": "Unos voluntarios pasaron una noche sin dormir y luego vieron imágenes desagradables en un escáner."},
+     {"titulo": "Resultado", "voz": "Su amígdala reaccionó alrededor de un sesenta por ciento más."},
+     {"titulo": "En tu día", "voz": "Por eso, tras una mala noche, cualquier tontería te molesta."},
+     {"titulo": "La regla", "voz": "No tomes decisiones importantes sin haber dormido."}
+   ],
+   "cierre": "Guárdalo para la próxima discusión de madrugada."},
+  {"id": "18", "gancho": "Te juzgan en una décima de segundo.",
+   "bloques": [
+     {"titulo": "Princeton", "voz": "En Princeton enseñaron caras durante solo una décima de segundo."},
+     {"titulo": "Resultado", "voz": "Las opiniones fueron casi iguales que con todo el tiempo del mundo."},
+     {"titulo": "Pero", "voz": "Que sea rápido no significa que acierte. Se basa en la cara, no en cómo eres."},
+     {"titulo": "Consejo", "voz": "Dale a la gente una segunda oportunidad."}
+   ],
+   "cierre": "Sígueme para más psicología."},
+  {"id": "19", "gancho": "Perder cincuenta euros duele el doble que ganarlos.",
+   "bloques": [
+     {"titulo": "Aversión", "voz": "Kahneman y Tversky vieron que una pérdida pesa más o menos el doble que una ganancia igual."},
+     {"titulo": "Los anuncios", "voz": "Por eso funcionan frases como solo hoy o quedan dos unidades."},
+     {"titulo": "En tu vida", "voz": "También por eso te cuesta tirar cosas o cambiar de trabajo."},
+     {"titulo": "Antídoto", "voz": "Pregúntate: si no lo tuviera ya, ¿lo elegiría hoy?"}
+   ],
+   "cierre": "Guárdalo para el próximo Black Friday."},
+  {"id": "20", "gancho": "El test de la golosina no era lo que te contaron.",
+   "bloques": [
+     {"titulo": "El original", "voz": "A unos niños les ofrecían una golosina ya, o dos si esperaban."},
+     {"titulo": "La fama", "voz": "Se dijo que los que esperaban tenían más éxito de mayores."},
+     {"titulo": "La repetición", "voz": "En dos mil dieciocho, con muchos más niños, la relación fue mucho más débil. Pesaba más el entorno familiar."},
+     {"titulo": "La lección", "voz": "Si no confías en que llegará la segunda golosina, lo lógico es comerte la primera."}
+   ],
+   "cierre": "¿Tú habrías esperado?"},
+  {"id": "21", "gancho": "Moverte mejora tu ánimo más de lo que crees.",
+   "bloques": [
+     {"titulo": "Los datos", "voz": "Grandes revisiones de estudios relacionan el ejercicio regular con menos síntomas de depresión y ansiedad."},
+     {"titulo": "Sin matarte", "voz": "Caminar rápido, bailar o ir en bici también cuentan. Importa la constancia."},
+     {"titulo": "Al momento", "voz": "Incluso una sesión corta suele mejorar el ánimo esas horas."},
+     {"titulo": "Importante", "voz": "Ayuda, pero no sustituye a un profesional si llevas tiempo mal."}
+   ],
+   "cierre": "¿Cuál es tu forma favorita de moverte?"},
+  {"id": "22", "gancho": "Equivocarte puede hacer que caigas mejor.",
+   "bloques": [
+     {"titulo": "El experimento", "voz": "Unos estudiantes escucharon a un concursante brillante. En una versión, se le caía el café encima."},
+     {"titulo": "Resultado", "voz": "Con el pequeño desastre, caía mejor. Parecía más humano."},
+     {"titulo": "La trampa", "voz": "Solo funcionaba si ya parecía competente."},
+     {"titulo": "La lección", "voz": "No necesitas parecer perfecto. Reírte de un error te acerca a los demás."}
+   ],
+   "cierre": "Envíaselo a tu amigo perfeccionista."},
+  {"id": "23", "gancho": "La casilla que viene marcada decide por ti.",
+   "bloques": [
+     {"titulo": "Donantes", "voz": "En países donde hay que apuntarse para donar órganos, se apunta una minoría."},
+     {"titulo": "El cambio", "voz": "Donde eres donante salvo que digas que no, lo es casi todo el mundo."},
+     {"titulo": "Por qué", "voz": "Cambiar cuesta. Y lo marcado parece lo recomendado."},
+     {"titulo": "Úsalo", "voz": "Pon tus buenos hábitos por defecto. Por ejemplo, ahorro automático el día que cobras."}
+   ],
+   "cierre": "Revisa hoy tus suscripciones."},
+  {"id": "24", "gancho": "El experimento más famoso de la psicología... y por qué ya no se cree.",
+   "bloques": [
+     {"titulo": "La historia", "voz": "En la cárcel de Stanford, unos estudiantes hicieron de guardias y se volvieron crueles en días."},
+     {"titulo": "Lo que salió", "voz": "Años después se supo que a los guardias se les animó a ser duros."},
+     {"titulo": "El problema", "voz": "Un grupo pequeño, sin comparación, y con el investigador dirigiendo la cárcel."},
+     {"titulo": "La lección", "voz": "Que algo sea famoso no significa que sea cierto."}
+   ],
+   "cierre": "Envíaselo a quien estudie psicología."},
+  {"id": "25", "gancho": "Ese gracias que nunca diste vale más de lo que crees.",
+   "bloques": [
+     {"titulo": "El experimento", "voz": "Unos voluntarios escribieron una carta de agradecimiento y adivinaron cómo se sentiría quien la recibiera."},
+     {"titulo": "Resultado", "voz": "Se quedaron muy cortos. Quien la recibía se alegraba mucho más."},
+     {"titulo": "Por qué no", "voz": "Creemos que será raro o incómodo. Y casi nunca lo es."},
+     {"titulo": "Reto", "voz": "Escribe hoy a alguien que te ayudó. Tardas dos minutos."}
+   ],
+   "cierre": "Cuéntame cómo reacciona."},
+  {"id": "26", "gancho": "Háblate como si fueras otra persona. Funciona.",
+   "bloques": [
+     {"titulo": "El bucle", "voz": "Cuando algo te preocupa, piensas en primera persona y entras en bucle."},
+     {"titulo": "El experimento", "voz": "Antes de hablar en público, unos voluntarios se hablaban por su propio nombre."},
+     {"titulo": "Resultado", "voz": "Sentían menos nervios y lo hacían mejor."},
+     {"titulo": "Por qué", "voz": "Ganas distancia. Te ves como cuando aconsejas a un amigo."}
+   ],
+   "cierre": "Guárdalo para tu próximo bucle mental."},
+  {"id": "27", "gancho": "Por qué quieres tanto ese mueble torcido que montaste tú.",
+   "bloques": [
+     {"titulo": "Efecto IKEA", "voz": "Unos voluntarios montaron cajas de IKEA y figuras de papel."},
+     {"titulo": "Resultado", "voz": "Pagarían bastante más por lo suyo que por lo mismo ya montado."},
+     {"titulo": "Condición", "voz": "Solo pasaba si conseguían terminarlo."},
+     {"titulo": "En tu vida", "voz": "Por eso cuesta tanto aceptar críticas sobre lo que has hecho tú."}
+   ],
+   "cierre": "Envíaselo a quien no acepta críticas de su cocina."},
+  {"id": "28", "gancho": "La gente con autocontrol no aguanta más. Hace trampa.",
+   "bloques": [
+     {"titulo": "El estudio", "voz": "Preguntaron a cientos de personas varias veces al día por sus tentaciones."},
+     {"titulo": "Sorpresa", "voz": "Los de más autocontrol no resistían más. Tenían menos tentaciones."},
+     {"titulo": "Su secreto", "voz": "Organizan su entorno para no encontrárselas."},
+     {"titulo": "La regla", "voz": "Lo bueno, a un paso. Lo malo, a cinco."}
+   ],
+   "cierre": "¿Qué vas a quitar hoy de tu vista?"},
+  {"id": "29", "gancho": "La mitad de la gente no vio al gorila. ¿Lo verías tú?",
+   "bloques": [
+     {"titulo": "El vídeo", "voz": "Pidieron contar los pases de un equipo en un vídeo."},
+     {"titulo": "El gorila", "voz": "En mitad del vídeo, alguien disfrazado de gorila cruzaba y se golpeaba el pecho."},
+     {"titulo": "Resultado", "voz": "Alrededor de la mitad no lo vio. Muchos no se lo creían."},
+     {"titulo": "Qué significa", "voz": "Ves lo que buscas. Por eso mirar el móvil conduciendo es tan peligroso."}
+   ],
+   "cierre": "Envíaselo a alguien y pregúntale."},
+  {"id": "30", "gancho": "El caramelo de la cuenta no es casualidad.",
+   "bloques": [
+     {"titulo": "El experimento", "voz": "En un restaurante dejaron caramelos con la cuenta. Con dos, las propinas subieron bastante."},
+     {"titulo": "El truco", "voz": "Lo que mejor funcionó: dejar uno, irse, volver y ofrecer otro como gesto personal."},
+     {"titulo": "Reciprocidad", "voz": "Cuando alguien te da algo, sientes la necesidad de devolverlo."},
+     {"titulo": "Cuidado", "voz": "Úsalo dando primero. Y desconfía de los regalos de quien quiere venderte algo."}
+   ],
+   "cierre": "Fíjate en la próxima muestra gratis."}
+]
