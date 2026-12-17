@@ -167,7 +167,13 @@ def automatico(simular, ahora=None):
     estado = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {}
     inicio = dt.datetime.fromisoformat(CFG["programacion"]["empezar"]).replace(tzinfo=ZONA)
     siguiente = dt.datetime.fromisoformat(estado["siguiente"]) if "siguiente" in estado else inicio
-    if ahora < siguiente:
+    espera = (siguiente - ahora).total_seconds()
+    if 0 < espera <= 21 * 60 and not simular and "--sin-esperar" not in sys.argv:
+        # toca antes de la próxima comprobación: esperar al minuto exacto (p. ej. 15:53)
+        print(f"Esperando hasta las {siguiente:%H:%M}...")
+        time.sleep(espera)
+        ahora = siguiente
+    elif ahora < siguiente:
         print(f"Aún no. Próxima publicación: {siguiente:%d/%m %H:%M}.")
         return estado
     patron = CFG["programacion"]["patron"]          # p. ej. "RRC": 2 reels por cada carrusel
