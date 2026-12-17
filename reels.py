@@ -505,9 +505,11 @@ def planificar(guion, post, voz):
     sonidos = {  # (sonido, cuánto antes de la marca empieza)
         "whoosh": (whoosh(0.32, 0.16), 0.30),   # termina justo cuando empieza a hablar (antes tapaba "Uno", "Dos"...)
         "pop": (pop(0.07 if estilo2 else 0.12), 0.0),
-        "boom": (boom(), 0.0),                  # golpe grave: grave, no tapa la voz
-        "riser": (riser(), 0.75),               # sube y termina en la revelación
-        "ding": (ding(), 0.06),
+        # el golpe y la campanita suenan justo ANTES de la voz: encima tapaban la primera sílaba
+        # (con Dalia, Whisper oía «Endiaselo» en vez de «Envíaselo»)
+        "boom": (boom(0.28), 0.10),
+        "riser": (riser(), 0.85),               # sube y termina en la revelación
+        "ding": (ding(0.06), 0.32),
     }
     for tipo, en in marcas:
         if en > 0.05:  # el primer fotograma ya es el gancho: sin efecto delante de la voz

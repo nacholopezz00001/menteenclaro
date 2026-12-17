@@ -1,7 +1,7 @@
 {
   "primer_id_automatico": "01",
   "reels_primer_id": "01",
-  "reels_ultimo_id": "10",
+  "reels_ultimo_id": "30",
   "programacion": {
     "empezar": "2026-12-18T09:13",
     "patron": "RRC",
