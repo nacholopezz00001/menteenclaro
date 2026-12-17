@@ -1,8 +1,14 @@
 ﻿{
-  "primer_id_automatico": "08",
-  "empezar_desde": "2026-12-25",
+  "primer_id_automatico": "01",
   "reels_primer_id": "01",
-  "reels_empezar_desde": "2026-12-18",
+  "programacion": {
+    "empezar": "2026-12-18T09:00",
+    "patron": "RRC",
+    "hueco_min_horas": 5,
+    "hueco_max_horas": 7.5,
+    "dia_empieza": "08:30",
+    "dia_acaba": "23:30"
+  },
   "version_api": "v22.0",
   "rama": "main"
 }

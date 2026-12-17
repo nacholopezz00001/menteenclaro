@@ -1,4 +1,4 @@
-"""Publica en Instagram el siguiente carrusel pendiente (uno por ejecución).
+﻿"""Publica en Instagram el siguiente carrusel pendiente (uno por ejecución).
 
 Usa la API oficial de Instagram (inicio de sesión con Instagram). Gratis.
 Pensado para ejecutarse cada día desde GitHub Actions (.github/workflows/publicar.yml).
@@ -14,12 +14,14 @@ Uso:
 import datetime as dt
 import json
 import os
+import random
 import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 BASE = Path(__file__).parent
 CFG = json.loads((BASE / "config.json").read_text(encoding="utf-8-sig"))
@@ -83,21 +85,21 @@ def siguiente_post():
 
 
 def publicar_reel(simular):
+    """Publica el siguiente reel pendiente. Devuelve True si había alguno."""
     registro = BASE / "publicados_reels.txt"
     hechos = set(registro.read_text(encoding="utf-8").split()) if registro.exists() else set()
     pendientes = [v for v in sorted((BASE / "reels").glob("*.mp4"))
                   if v.stem >= CFG["reels_primer_id"] and v.stem not in hechos]
     if not pendientes:
         print("No quedan reels pendientes. Toca generar un lote nuevo.")
-        return
+        return False
     video = pendientes[0]
     repo = os.environ.get("GITHUB_REPOSITORY", "USUARIO/REPOSITORIO")
     url = f"https://raw.githubusercontent.com/{repo}/{CFG['rama']}/reels/{video.name}"
     texto = video.with_suffix(".txt").read_text(encoding="utf-8")
     print(f"Reel {video.stem}: {url}")
     if simular:
-        print("Texto:\n" + texto)
-        return
+        return True
     cuenta = buscar_cuenta()
     cont = llamar("POST", f"{cuenta}/media", media_type="REELS", video_url=url,
                   caption=texto, share_to_feed="true")["id"]
@@ -106,65 +108,95 @@ def publicar_reel(simular):
     print(f"Reel publicado. Id: {pub['id']}")
     with registro.open("a", encoding="utf-8") as f:
         f.write(video.stem + "\n")
+    return True
 
 
-def main():
-    simular = "--simular" in sys.argv
-    reel = "--reel" in sys.argv
-    inicio = CFG["reels_empezar_desde"] if reel else CFG["empezar_desde"]
-    if dt.date.today() < dt.date.fromisoformat(inicio) and not simular:
-        print(f"Todavía no toca: se empieza el {inicio}.")
-        return
-    if reel:
-        return publicar_reel(simular)
+def publicar_carrusel(simular):
+    """Publica el siguiente carrusel pendiente. Devuelve True si había alguno."""
     carpeta = siguiente_post()
     if carpeta is None:
-        print("No quedan posts pendientes. Toca generar un lote nuevo.")
-        return
-
+        print("No quedan carruseles pendientes. Toca generar un lote nuevo.")
+        return False
     repo = os.environ.get("GITHUB_REPOSITORY", "USUARIO/REPOSITORIO")
     raiz = f"https://raw.githubusercontent.com/{repo}/{CFG['rama']}/salida/{carpeta.name}"
     imagenes = sorted(carpeta.glob("*.jpg"))[:10]  # Instagram admite hasta 10 por carrusel
     texto = (carpeta / "texto.txt").read_text(encoding="utf-8")
-    print(f"Post {carpeta.name}: {len(imagenes)} imágenes")
-
+    print(f"Carrusel {carpeta.name}: {len(imagenes)} imágenes")
     if simular:
-        for im in imagenes:
-            print("  ", f"{raiz}/{im.name}")
-        print("Texto:\n" + texto)
-        return
-
+        return True
     cuenta = buscar_cuenta()
-
     hijos = []
     for im in imagenes:
         r = llamar("POST", f"{cuenta}/media", image_url=f"{raiz}/{im.name}", is_carousel_item="true")
         hijos.append(r["id"])
     for h in hijos:
         esperar_listo(h)
-
     carrusel = llamar("POST", f"{cuenta}/media", media_type="CAROUSEL",
                       children=",".join(hijos), caption=texto)["id"]
     esperar_listo(carrusel)
     pub = llamar("POST", f"{cuenta}/media_publish", creation_id=carrusel)
-    print(f"Publicado. Id: {pub['id']}")
-
+    print(f"Carrusel publicado. Id: {pub['id']}")
     with REGISTRO.open("a", encoding="utf-8") as f:
         f.write(carpeta.name + "\n")
+    return True
 
-    # Renovar el token de Instagram (dura 60 días). El de usuario del sistema no caduca.
-    if not TOKEN_IG:
-        return
-    try:
-        nuevo = llamar("GET", "https://graph.instagram.com/refresh_access_token",
-                       grant_type="ig_refresh_token").get("access_token")
-    except SystemExit as e:  # que un fallo al renovar no haga repetir el post mañana
-        print(f"Aviso: no se pudo renovar el token. {e}")
-        nuevo = None
-    if nuevo:
-        print(f"::add-mask::{nuevo}")
-        (BASE / ".token_nuevo").write_text(nuevo, encoding="utf-8")
+
+# ---------- Programación aleatoria ----------
+# Se ejecuta cada 20 minutos. Solo publica cuando llega la hora guardada en estado.json;
+# después elige al azar la siguiente: entre 5 y 7,5 horas más tarde, siempre de día.
+ZONA = ZoneInfo("Europe/Madrid")
+ESTADO = BASE / "estado.json"
+
+
+def hora_siguiente(desde):
+    p = CFG["programacion"]
+    h0, m0 = map(int, p["dia_empieza"].split(":"))
+    h1, m1 = map(int, p["dia_acaba"].split(":"))
+    sig = desde + dt.timedelta(minutes=random.randint(p["hueco_min_horas"] * 60, int(p["hueco_max_horas"] * 60)))
+    inicio = sig.replace(hour=h0, minute=m0, second=0, microsecond=0)
+    fin = sig.replace(hour=h1, minute=m1, second=0, microsecond=0)
+    if sig > fin:          # cae de noche: a primera hora del día siguiente
+        sig = inicio + dt.timedelta(days=1, minutes=random.randint(0, 120))
+    elif sig < inicio:     # de madrugada: a primera hora de ese día
+        sig = inicio + dt.timedelta(minutes=random.randint(0, 120))
+    return sig
+
+
+def automatico(simular, ahora=None):
+    ahora = ahora or dt.datetime.now(ZONA)
+    estado = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {}
+    inicio = dt.datetime.fromisoformat(CFG["programacion"]["empezar"]).replace(tzinfo=ZONA)
+    siguiente = dt.datetime.fromisoformat(estado["siguiente"]) if "siguiente" in estado else inicio
+    if ahora < siguiente:
+        print(f"Aún no. Próxima publicación: {siguiente:%d/%m %H:%M}.")
+        return estado
+    patron = CFG["programacion"]["patron"]          # p. ej. "RRC": 2 reels por cada carrusel
+    turno = estado.get("turno", 0)
+    tipo = patron[turno % len(patron)]
+    hecho = publicar_reel(simular) if tipo == "R" else publicar_carrusel(simular)
+    if not hecho:  # si se acabó un tipo, publica del otro
+        hecho = publicar_carrusel(simular) if tipo == "R" else publicar_reel(simular)
+    if not hecho:
+        print("No queda nada por publicar.")
+        return estado
+    estado = {"turno": turno + 1, "ultima": ahora.isoformat(timespec="minutes"),
+              "siguiente": hora_siguiente(ahora).isoformat(timespec="minutes")}
+    print(f"Próxima publicación: {estado['siguiente']}")
+    if not simular:
+        ESTADO.write_text(json.dumps(estado, indent=2), encoding="utf-8")
+    return estado
+
+
+def main():
+    simular = "--simular" in sys.argv
+    if "--reel" in sys.argv:
+        publicar_reel(simular)
+    elif "--carrusel" in sys.argv:
+        publicar_carrusel(simular)
+    else:
+        automatico(simular)
 
 
 if __name__ == "__main__":
     main()
+

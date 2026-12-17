@@ -2,18 +2,17 @@ name: Publicar en Instagram
 
 on:
   schedule:
-    - cron: "0 12 * * *"   # 12:00 UTC = 13:00 en España (invierno) -> reel
-    - cron: "0 18 * * *"   # 18:00 UTC = 19:00 en España (invierno) -> carrusel
+    - cron: "*/20 * * * *"   # mira cada 20 min si ya toca; la hora la decide publicar.py
   workflow_dispatch:
     inputs:
       tipo:
-        description: "Qué publicar"
+        description: "Qué hacer"
         type: choice
-        options: [carrusel, reel]
-        default: reel
+        options: [automatico, reel, carrusel]
+        default: automatico
 
 permissions:
-  contents: write           # para guardar publicados*.txt
+  contents: write           # para guardar estado.json y publicados*.txt
 
 concurrency: publicar
 
@@ -32,22 +31,11 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: |
-          if [ "${{ github.event.schedule }}" = "0 12 * * *" ] || [ "${{ inputs.tipo }}" = "reel" ]; then
-            python publicar.py --reel
-          else
-            python publicar.py
-          fi
-
-      - name: Guardar el token renovado
-        if: always()
-        env:
-          GH_TOKEN: ${{ secrets.GH_PAT }}
-        run: |
-          if [ -f .token_nuevo ] && [ -n "$GH_TOKEN" ]; then
-            gh secret set IG_TOKEN --repo "$GITHUB_REPOSITORY" < .token_nuevo
-            rm .token_nuevo
-            echo "Token renovado."
-          fi
+          case "${{ inputs.tipo }}" in
+            reel)     python publicar.py --reel ;;
+            carrusel) python publicar.py --carrusel ;;
+            *)        python publicar.py ;;
+          esac
 
       - name: Apuntar lo publicado
         if: always()
@@ -56,4 +44,5 @@ jobs:
           git config user.email "publicador@users.noreply.github.com"
           touch publicados.txt publicados_reels.txt
           git add publicados.txt publicados_reels.txt
+          [ -f estado.json ] && git add estado.json
           git diff --cached --quiet || (git commit -m "Publicado" && git pull --rebase && git push)
