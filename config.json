@@ -1,6 +1,8 @@
 ﻿{
   "primer_id_automatico": "08",
   "empezar_desde": "2026-12-25",
+  "reels_primer_id": "01",
+  "reels_empezar_desde": "2026-12-18",
   "version_api": "v22.0",
   "rama": "main"
 }

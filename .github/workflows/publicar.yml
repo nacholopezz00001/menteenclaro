@@ -2,11 +2,18 @@ name: Publicar en Instagram
 
 on:
   schedule:
-    - cron: "0 18 * * *"   # 18:00 UTC = 19:00 en España en invierno (20:00 en verano)
-  workflow_dispatch:        # botón para lanzarlo a mano desde la pestaña Actions
+    - cron: "0 12 * * *"   # 12:00 UTC = 13:00 en España (invierno) -> reel
+    - cron: "0 18 * * *"   # 18:00 UTC = 19:00 en España (invierno) -> carrusel
+  workflow_dispatch:
+    inputs:
+      tipo:
+        description: "Qué publicar"
+        type: choice
+        options: [carrusel, reel]
+        default: reel
 
 permissions:
-  contents: write           # para guardar publicados.txt
+  contents: write           # para guardar publicados*.txt
 
 concurrency: publicar
 
@@ -20,11 +27,16 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Publicar el siguiente post
+      - name: Publicar
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-        run: python publicar.py
+        run: |
+          if [ "${{ github.event.schedule }}" = "0 12 * * *" ] || [ "${{ inputs.tipo }}" = "reel" ]; then
+            python publicar.py --reel
+          else
+            python publicar.py
+          fi
 
       - name: Guardar el token renovado
         if: always()
@@ -42,5 +54,6 @@ jobs:
         run: |
           git config user.name "publicador"
           git config user.email "publicador@users.noreply.github.com"
-          git add publicados.txt
-          git diff --cached --quiet || (git commit -m "Publicado $(tail -n 1 publicados.txt)" && git push)
+          touch publicados.txt publicados_reels.txt
+          git add publicados.txt publicados_reels.txt
+          git diff --cached --quiet || (git commit -m "Publicado" && git pull --rebase && git push)

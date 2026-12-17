@@ -46,8 +46,8 @@ def llamar(metodo, ruta, **params):
         sys.exit(f"Error de Instagram ({e.code}) en {ruta}: {error}")
 
 
-def esperar_listo(contenedor):
-    for _ in range(30):
+def esperar_listo(contenedor, intentos=30):
+    for _ in range(intentos):
         estado = llamar("GET", contenedor, fields="status_code").get("status_code")
         if estado == "FINISHED":
             return
@@ -82,12 +82,41 @@ def siguiente_post():
     return None
 
 
+def publicar_reel(simular):
+    registro = BASE / "publicados_reels.txt"
+    hechos = set(registro.read_text(encoding="utf-8").split()) if registro.exists() else set()
+    pendientes = [v for v in sorted((BASE / "reels").glob("*.mp4"))
+                  if v.stem >= CFG["reels_primer_id"] and v.stem not in hechos]
+    if not pendientes:
+        print("No quedan reels pendientes. Toca generar un lote nuevo.")
+        return
+    video = pendientes[0]
+    repo = os.environ.get("GITHUB_REPOSITORY", "USUARIO/REPOSITORIO")
+    url = f"https://raw.githubusercontent.com/{repo}/{CFG['rama']}/reels/{video.name}"
+    texto = video.with_suffix(".txt").read_text(encoding="utf-8")
+    print(f"Reel {video.stem}: {url}")
+    if simular:
+        print("Texto:\n" + texto)
+        return
+    cuenta = buscar_cuenta()
+    cont = llamar("POST", f"{cuenta}/media", media_type="REELS", video_url=url,
+                  caption=texto, share_to_feed="true")["id"]
+    esperar_listo(cont, intentos=72)  # los vídeos tardan más en procesarse
+    pub = llamar("POST", f"{cuenta}/media_publish", creation_id=cont)
+    print(f"Reel publicado. Id: {pub['id']}")
+    with registro.open("a", encoding="utf-8") as f:
+        f.write(video.stem + "\n")
+
+
 def main():
     simular = "--simular" in sys.argv
-    hoy = dt.date.today()
-    if hoy < dt.date.fromisoformat(CFG["empezar_desde"]) and not simular:
-        print(f"Todavía no toca: se empieza el {CFG['empezar_desde']}.")
+    reel = "--reel" in sys.argv
+    inicio = CFG["reels_empezar_desde"] if reel else CFG["empezar_desde"]
+    if dt.date.today() < dt.date.fromisoformat(inicio) and not simular:
+        print(f"Todavía no toca: se empieza el {inicio}.")
         return
+    if reel:
+        return publicar_reel(simular)
     carpeta = siguiente_post()
     if carpeta is None:
         print("No quedan posts pendientes. Toca generar un lote nuevo.")
