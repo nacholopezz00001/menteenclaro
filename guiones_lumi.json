@@ -1,0 +1,134 @@
+[
+  {
+    "id": "01L",
+    "estilo": 2,
+    "voz": "es-MX-DaliaNeural",
+    "gancho": "La psicología de las personas que lo dejan todo para mañana.",
+    "gancho_escena": {"tipo": "sofa", "nota": "MAÑANA"},
+    "bloques": [
+      {"titulo": "Razón 1", "voz": "No huyes de la tarea. Huyes de cómo te hace sentir: agobio, aburrimiento o miedo a hacerlo mal.",
+       "escena": {"tipo": "nube", "palabras": ["AGOBIO", "ABURRIMIENTO", "MIEDO A FALLAR"]}},
+      {"titulo": "Razón 2", "voz": "Cuando lo dejas para mañana, ese malestar baja al momento. Y tu cerebro aprende que escapar funciona.",
+       "escena": {"tipo": "bucle", "texto": "ESCAPAR = ALIVIO"}},
+      {"titulo": "Razón 3", "voz": "Te imaginas el trabajo entero, perfecto y enorme. Y eso asusta a cualquiera.",
+       "escena": {"tipo": "crece", "texto": "PERFECTO"}},
+      {"titulo": "La solución", "revelacion": true, "voz": "Hazlo ridículamente pequeño. No es escribir el trabajo. Es abrir el documento.",
+       "escena": {"tipo": "solucion", "boton": "ABRIR"}},
+      {"titulo": "Lo más importante", "voz": "Perdónate la última vez. Quien se perdona, procrastina menos la siguiente.",
+       "escena": {"tipo": "abrazo"}}
+    ],
+    "cierre": "Comenta yo si eres tú, y envíaselo a quien siempre lo deja para mañana.",
+    "portada": ["LA PSICOLOGÍA DE", "LOS QUE LO DEJAN", "TODO PARA MAÑANA"],
+    "caption": "No es pereza: es tu cerebro huyendo de una emoción incómoda 🧠\n\nEl truco: hazlo tan pequeño que no dé miedo empezar. Abrir el documento ya cuenta ✅\n\n👇 Comenta YO si te pasa\n📤 Envíaselo a quien siempre lo deja para mañana\n\n#psicologia #procrastinacion #mente #desarrollopersonal #habitos #reels"
+  },
+  {
+    "id": "02L",
+    "estilo": 2,
+    "voz": "es-MX-JorgeNeural",
+    "gancho": "La psicología de las personas que piensan demasiado.",
+    "gancho_escena": {"tipo": "piensa", "texto": "¿Y SI…?", "expr": "preocupado"},
+    "bloques": [
+      {"titulo": "Razón 1", "voz": "Tu cerebro confunde pensar con resolver. Darle vueltas parece útil, pero no avanzas ni un paso.",
+       "escena": {"tipo": "bucle", "texto": "PENSAR NO ES RESOLVER"}},
+      {"titulo": "Razón 2", "voz": "Buscas la decisión perfecta para no equivocarte nunca. Y como no existe, sigues pensando.",
+       "escena": {"tipo": "lista", "items": ["OPCIÓN A ?", "OPCIÓN B ?", "OPCIÓN C ?", "OPCIÓN D ?"], "marcar": false}},
+      {"titulo": "Razón 3", "voz": "Por la noche es peor: sin distracciones, tu mente rellena el silencio con problemas.",
+       "escena": {"tipo": "piensa", "texto": "3:00 AM", "expr": "asustado"}},
+      {"titulo": "La solución", "revelacion": true, "voz": "Ponle hora a tu preocupación. Quince minutos al día. Fuera de esa hora, lo apuntas y lo dejas para entonces.",
+       "escena": {"tipo": "cartel", "texto": "15 MIN", "sub": "AL DÍA", "bombilla": true}},
+      {"titulo": "Lo más importante", "voz": "Un pensamiento no es un hecho. Que lo pienses no significa que vaya a pasar.",
+       "escena": {"tipo": "abrazo"}}
+    ],
+    "cierre": "Comenta yo si te pasa, y envíaselo a quien siempre le da mil vueltas a todo.",
+    "portada": ["LA PSICOLOGÍA DE", "LOS QUE PIENSAN", "DEMASIADO"],
+    "caption": "Darle vueltas a algo parece útil… pero no es lo mismo que resolverlo 🌀\n\nPrueba esto: 15 minutos al día para preocuparte. Fuera de ese rato, lo apuntas y lo dejas ⏱️\n\n👇 Comenta YO si te pasa\n📤 Envíaselo a quien siempre le da mil vueltas a todo\n\n#psicologia #ansiedad #overthinking #mente #saludmental #reels"
+  },
+  {
+    "id": "03L",
+    "estilo": 2,
+    "voz": "es-MX-DaliaNeural",
+    "gancho": "La psicología de las personas que no saben decir que no.",
+    "gancho_escena": {"tipo": "lista", "items": ["AYUDAR A ANA", "RECOGER A LUIS", "EL INFORME", "CENA DEL SÁBADO", "MUDANZA"], "marcar": true},
+    "bloques": [
+      {"titulo": "Razón 1", "voz": "Muchos aprendimos de niños que nos querían más cuando ayudábamos. Por eso decir que no da miedo.",
+       "escena": {"tipo": "piensa", "texto": "¿SE ENFADARÁ?", "expr": "preocupado"}},
+      {"titulo": "Razón 2", "voz": "Tu cerebro exagera el enfado del otro. Imaginas un drama enorme, y casi nunca pasa.",
+       "escena": {"tipo": "crece", "texto": "DRAMA"}},
+      {"titulo": "Razón 3", "voz": "Cada sí que no quieres es un no a ti mismo: a tu tiempo, a tu descanso y a tus planes.",
+       "escena": {"tipo": "bateria", "texto": "TU ENERGÍA"}},
+      {"titulo": "La solución", "revelacion": true, "voz": "No respondas al momento. Di: déjame mirarlo y te digo. Esa pausa te devuelve el control.",
+       "escena": {"tipo": "cartel", "texto": "DÉJAME MIRARLO", "sub": "Y TE DIGO", "bombilla": true}},
+      {"titulo": "Lo más importante", "voz": "Quien se enfada porque pones límites, se beneficiaba de que no los tuvieras.",
+       "escena": {"tipo": "bateria", "texto": "CON LÍMITES", "llenar": true}}
+    ],
+    "cierre": "Comenta yo si te cuesta decir que no, y envíaselo a quien siempre dice que sí a todo.",
+    "portada": ["LA PSICOLOGÍA DE", "LOS QUE NO SABEN", "DECIR QUE NO"],
+    "caption": "Cada «sí» que no quieres es un «no» a ti 🔋\n\nLa frase que lo cambia todo: «Déjame mirarlo y te digo». Esa pausa te devuelve el control 🙌\n\n👇 Comenta YO si te cuesta decir que no\n📤 Envíaselo a quien siempre dice que sí a todo\n\n#psicologia #limites #autoestima #mente #desarrollopersonal #reels"
+  },
+  {
+    "id": "04L",
+    "estilo": 2,
+    "voz": "es-MX-JorgeNeural",
+    "gancho": "La psicología de las personas que se comparan con todo el mundo.",
+    "gancho_escena": {"tipo": "dos", "texto_a": "TÚ", "texto_b": "LOS DEMÁS"},
+    "bloques": [
+      {"titulo": "Razón 1", "voz": "Comparas tus días normales con los mejores momentos de los demás. Esa competición está amañada.",
+       "escena": {"tipo": "sofa", "expr": "preocupado"}},
+      {"titulo": "Razón 2", "voz": "Compararte es un instinto antiguo: tu cerebro quiere saber qué lugar ocupas en el grupo.",
+       "escena": {"tipo": "cartel", "texto": "INSTINTO", "sub": "DE GRUPO"}},
+      {"titulo": "Razón 3", "voz": "Y casi siempre te comparas con quien va por delante, nunca con quien va por detrás.",
+       "escena": {"tipo": "lluvia"}},
+      {"titulo": "La solución", "revelacion": true, "voz": "Compárate con quien eras hace un año. Es el único rival que juega con tus mismas cartas.",
+       "escena": {"tipo": "dos", "texto_a": "TÚ HOY", "texto_b": "TÚ HACE 1 AÑO", "otro": "igual", "expr_a": "feliz", "expr_b": "neutral", "brazos_b": "abajo", "bombilla": true}},
+      {"titulo": "Lo más importante", "voz": "Deja de seguir a quien te hace sentir peor. No es envidia, es cuidar tu cabeza.",
+       "escena": {"tipo": "solucion", "boton": "DEJAR DE SEGUIR"}}
+    ],
+    "cierre": "Comenta yo si te pasa, y envíaselo a quien vive pendiente de los demás.",
+    "portada": ["LA PSICOLOGÍA DE", "LOS QUE SE", "COMPARAN CON TODOS"],
+    "caption": "Comparas tus días normales con los mejores momentos de los demás. Esa competición está amañada 📱\n\nTu único rival justo: tú hace un año 💪\n\n👇 Comenta YO si te pasa\n📤 Envíaselo a quien vive pendiente de los demás\n\n#psicologia #autoestima #redessociales #mente #saludmental #reels"
+  },
+  {
+    "id": "05L",
+    "estilo": 2,
+    "voz": "es-MX-DaliaNeural",
+    "gancho": "La psicología de las personas que siempre dicen que están bien.",
+    "gancho_escena": {"tipo": "cartel", "texto": "ESTOY BIEN", "expr": "preocupado", "brazos": "abajo"},
+    "bloques": [
+      {"titulo": "Razón 1", "voz": "Aprendieron que mostrar lo que sienten es una carga para los demás. Así que se lo guardan.",
+       "escena": {"tipo": "piensa", "texto": "NO MOLESTAR", "expr": "neutral"}},
+      {"titulo": "Razón 2", "voz": "Ser el fuerte del grupo les da un papel. Y temen que, si se rompen, pierden su sitio.",
+       "escena": {"tipo": "bateria", "texto": "EL FUERTE"}},
+      {"titulo": "Razón 3", "voz": "Pero lo que no se dice no desaparece. Se acumula, y sale como cansancio, irritación o insomnio.",
+       "escena": {"tipo": "nube", "palabras": ["CANSANCIO", "IRRITACIÓN", "INSOMNIO"], "mesa": false}},
+      {"titulo": "La solución", "revelacion": true, "voz": "Empieza pequeño: con una persona de confianza, di una sola frase verdadera. Hoy no estoy bien del todo.",
+       "escena": {"tipo": "cartel", "texto": "HOY NO ESTOY", "sub": "BIEN DEL TODO", "bombilla": true}},
+      {"titulo": "Lo más importante", "voz": "Pedir ayuda no te hace débil. Te hace humano.",
+       "escena": {"tipo": "abrazo"}}
+    ],
+    "cierre": "Comenta yo si eres así, y envíaselo a quien siempre dice que está bien.",
+    "portada": ["LA PSICOLOGÍA DE", "LOS QUE SIEMPRE", "DICEN «ESTOY BIEN»"],
+    "caption": "Lo que no se dice no desaparece: se acumula 🌧️\n\nEmpieza pequeño: una persona de confianza y una frase verdadera. «Hoy no estoy bien del todo» 🤍\n\n👇 Comenta YO si eres así\n📤 Envíaselo a quien siempre dice que está bien\n\n#psicologia #saludmental #emociones #mente #autocuidado #reels"
+  },
+  {
+    "id": "06L",
+    "estilo": 2,
+    "voz": "es-MX-JorgeNeural",
+    "gancho": "La psicología de las personas que necesitan tenerlo todo bajo control.",
+    "gancho_escena": {"tipo": "lista", "items": ["PLAN A", "PLAN B", "PLAN C", "PLAN D", "PLAN E"], "marcar": true},
+    "bloques": [
+      {"titulo": "Razón 1", "voz": "Para tu cerebro, lo incierto es una amenaza. Controlar cada detalle calma esa alarma, pero solo un rato.",
+       "escena": {"tipo": "piensa", "texto": "¿Y SI…?", "expr": "asustado"}},
+      {"titulo": "Razón 2", "voz": "Muchas veces viene de una época en la que todo era caótico. Controlar fue tu forma de sentirte a salvo.",
+       "escena": {"tipo": "lluvia"}},
+      {"titulo": "Razón 3", "voz": "El problema: cuanto más controlas, menos toleras lo imprevisto. Y la ansiedad crece.",
+       "escena": {"tipo": "crece", "texto": "ANSIEDAD"}},
+      {"titulo": "La solución", "revelacion": true, "voz": "Suelta algo pequeño a propósito. Deja que otro elija el restaurante. Y comprueba que no pasa nada.",
+       "escena": {"tipo": "cartel", "texto": "SUELTA", "sub": "ALGO PEQUEÑO", "bombilla": true}},
+      {"titulo": "Lo más importante", "voz": "No puedes controlar lo que pasa. Solo cómo respondes a lo que pasa.",
+       "escena": {"tipo": "abrazo"}}
+    ],
+    "cierre": "Comenta yo si te pasa, y envíaselo a quien lo quiere tener todo controlado.",
+    "portada": ["LA PSICOLOGÍA DE", "LOS QUE NECESITAN", "CONTROLARLO TODO"],
+    "caption": "Controlarlo todo calma la ansiedad… solo un rato. Después, la hace más grande 🌀\n\nEl ejercicio: suelta algo pequeño a propósito y comprueba que no pasa nada 🙌\n\n👇 Comenta YO si te pasa\n📤 Envíaselo a quien lo quiere tener todo controlado\n\n#psicologia #ansiedad #control #mente #saludmental #reels"
+  }
+]
