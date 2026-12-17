@@ -1,0 +1,347 @@
+[
+  {
+    "id": "08",
+    "etiqueta": "Relaciones",
+    "titulo": "Por qué te acaba gustando lo que ves a menudo",
+    "subtitulo": "El efecto de mera exposición.",
+    "slides": [
+      {"titulo": "Lo familiar nos parece mejor", "texto": "En 1968, el psicólogo Robert Zajonc mostró palabras inventadas y caras desconocidas varias veces a voluntarios. Cuantas más veces las habían visto, más les gustaban. Aunque no supieran qué eran."},
+      {"titulo": "Lo vives todos los días", "texto": "La canción que odiabas y ahora tarareas. El compañero de clase que al principio no te caía ni bien ni mal. La marca que ves en todos los anuncios."},
+      {"titulo": "Por qué pasa", "texto": "Para tu cerebro, lo conocido es lo seguro. Lo que ya has visto sin que te pase nada malo se procesa más fácil, y esa facilidad se siente como agrado."},
+      {"titulo": "El límite", "texto": "Funciona con cosas neutras o que ya te gustan un poco. Si algo te desagrada de entrada, verlo una y otra vez puede hacer que te desagrade más."}
+    ],
+    "resumen": "Muchas veces no te gusta algo porque sea mejor. Te gusta porque te resulta familiar.",
+    "caption": "¿Alguna vez una canción te pareció horrible y a la tercera escucha ya te la sabías? Tiene nombre 🎧\n\n¿Qué te ha pasado a ti con esto? 👇\n\n📌 Guárdalo y fíjate en cuántas cosas te gustan solo por costumbre.",
+    "hashtags": ["#psicologia", "#curiosidades", "#mente", "#marketing", "#relaciones"]
+  },
+  {
+    "id": "09",
+    "etiqueta": "Hábitos",
+    "titulo": "Hacer varias cosas a la vez no existe",
+    "subtitulo": "Lo que de verdad hace tu cerebro cuando haces multitarea.",
+    "slides": [
+      {"titulo": "Tu cerebro no hace dos cosas, salta", "texto": "Cuando dos tareas necesitan tu atención (contestar mensajes y estudiar, por ejemplo), no las haces a la vez. Cambias de una a otra muy rápido."},
+      {"titulo": "Cada salto tiene un coste", "texto": "Los experimentos sobre cambio de tarea muestran que cada vez que saltas pierdes tiempo en volver a situarte. Son décimas de segundo, pero se acumulan y aumentan los errores."},
+      {"titulo": "Por qué crees que te funciona", "texto": "Saltar entre tareas da sensación de estar muy ocupado y ser productivo. Pero lo que mides es el esfuerzo, no el resultado."},
+      {"titulo": "Qué hacer en su lugar", "texto": "Agrupa tareas parecidas. Dedica bloques cortos a una sola cosa, con el móvil fuera de la vista. Contesta los mensajes todos juntos, no según van llegando."}
+    ],
+    "resumen": "No haces dos cosas a la vez. Haces dos cosas a medias, más despacio y con más errores.",
+    "caption": "Estudiar con el móvil al lado y contestando mensajes no es multitarea, es saltar de una cosa a otra sin parar 📱\n\n¿Eres de los que trabajan con 20 pestañas abiertas? 👇\n\n↗ Envíaselo a quien dice que puede hacer mil cosas a la vez.",
+    "hashtags": ["#productividad", "#psicologia", "#concentracion", "#habitos", "#estudiar"]
+  },
+  {
+    "id": "10",
+    "etiqueta": "Experimentos famosos",
+    "titulo": "Negarías lo que ves con tus propios ojos",
+    "subtitulo": "El experimento de conformidad de Asch.",
+    "slides": [
+      {"titulo": "La prueba más fácil del mundo", "texto": "En los años 50, Solomon Asch enseñaba a un grupo una línea y otras tres, y preguntaba cuál medía lo mismo. La respuesta era obvia. Solo un participante era real: el resto eran actores."},
+      {"titulo": "La trampa", "texto": "En algunas rondas, todos los actores daban a propósito la misma respuesta equivocada, uno detrás de otro. El participante real contestaba de los últimos."},
+      {"titulo": "El resultado", "texto": "En esas rondas, los participantes se unieron a la respuesta errónea del grupo en torno a un tercio de las veces. Y unas tres de cada cuatro personas cedieron al menos una vez."},
+      {"titulo": "El detalle que lo cambia todo", "texto": "Cuando un solo actor daba la respuesta correcta, el efecto caía en picado. Basta con que una persona rompa la unanimidad para que los demás se atrevan."}
+    ],
+    "resumen": "Nos cuesta muchísimo llevar la contraria al grupo. Pero una sola voz distinta da valor a las demás.",
+    "caption": "¿Dirías que una línea es más larga de lo que es solo porque todo el mundo lo dice? Más gente de la que crees lo hizo 📏\n\n¿Te has callado alguna vez para no llevar la contraria? 👇\n\n📌 Guárdalo y acuérdate: a veces basta con ser el primero en decir que no.",
+    "hashtags": ["#psicologia", "#experimentos", "#psicologiasocial", "#ciencia", "#curiosidades"]
+  },
+  {
+    "id": "11",
+    "etiqueta": "Relaciones",
+    "titulo": "El truco más fácil para caer bien",
+    "subtitulo": "Y casi nadie lo hace.",
+    "slides": [
+      {"titulo": "Haz preguntas de seguimiento", "texto": "Un estudio de Harvard de 2017 analizó conversaciones reales y citas rápidas. Las personas que hacían más preguntas caían mejor. Y las que más contaban eran las preguntas de seguimiento."},
+      {"titulo": "¿Qué es una pregunta de seguimiento?", "texto": "Una que nace de lo que te acaban de contar.\n\n«He vuelto de Lisboa.»\nNormal: «¿Y qué tal el trabajo?»\nDe seguimiento: «¿Qué es lo que más te sorprendió de allí?»"},
+      {"titulo": "Por qué funcionan", "texto": "Demuestran que estabas escuchando de verdad y que te interesa lo que dice la otra persona, no solo esperar tu turno para hablar."},
+      {"titulo": "Por qué no lo hacemos", "texto": "Solemos estar pensando en qué vamos a decir nosotros o en causar buena impresión. Y lo que de verdad causa buena impresión es mostrar interés."}
+    ],
+    "resumen": "Para caer bien no hace falta ser interesante. Hace falta estar interesado.",
+    "caption": "No necesitas ser gracioso ni brillante para caer bien. Necesitas hacer la siguiente pregunta 🗣️\n\n¿Conoces a alguien que haga esto genial? Etiquétale 👇\n\n📌 Guárdalo para tu próxima cita o entrevista.",
+    "hashtags": ["#habilidadessociales", "#comunicacion", "#psicologia", "#relaciones", "#desarrollopersonal"]
+  },
+  {
+    "id": "12",
+    "etiqueta": "Emociones",
+    "titulo": "Ponerle nombre a lo que sientes lo calma",
+    "subtitulo": "Lo que pasa en tu cerebro cuando dices «estoy enfadado».",
+    "slides": [
+      {"titulo": "El experimento", "texto": "En 2007, investigadores de la Universidad de California mostraron caras con emociones intensas a voluntarios mientras les escaneaban el cerebro. A veces solo las miraban. Otras, elegían una palabra para la emoción."},
+      {"titulo": "El resultado", "texto": "Al ponerle nombre a la emoción, bajaba la actividad de la amígdala, una zona muy ligada a las reacciones emocionales intensas. Y se activaba una zona de la parte frontal del cerebro."},
+      {"titulo": "Cómo usarlo", "texto": "Cuando notes algo fuerte, sé concreto. No es «estoy mal». Es «estoy frustrado porque nadie me ha ayudado» o «me da miedo que me salga mal»."},
+      {"titulo": "Escribirlo también vale", "texto": "No hace falta decirlo en voz alta. Apuntarlo en una nota del móvil ya te obliga a ponerle palabras y a mirarlo desde un poco más lejos."}
+    ],
+    "resumen": "Lo que no nombras te domina. Lo que nombras empieza a estar bajo tu control.",
+    "caption": "«Estoy mal» no ayuda. «Estoy frustrado porque…» sí. Tu cerebro nota la diferencia 🧠\n\n¿Qué emoción te cuesta más identificar? 👇\n\n↗ Envíaselo a quien se guarda todo dentro.",
+    "hashtags": ["#inteligenciaemocional", "#psicologia", "#emociones", "#saludmental", "#bienestaremocional"]
+  },
+  {
+    "id": "13",
+    "etiqueta": "Sesgos mentales",
+    "titulo": "Por qué siempre calculas mal cuánto vas a tardar",
+    "subtitulo": "La falacia de la planificación.",
+    "slides": [
+      {"titulo": "El estudio de las tesis", "texto": "En 1994 preguntaron a estudiantes cuánto tardarían en terminar su trabajo final. De media dijeron unos 34 días. Tardaron unos 55. Menos de un tercio acabó a tiempo."},
+      {"titulo": "Lo peor", "texto": "Incluso cuando les pedían su previsión «si todo sale mal», la mayoría tampoco la cumplió. Y sabían de sobra que en el pasado también se habían retrasado."},
+      {"titulo": "Por qué pasa", "texto": "Planeas imaginando cómo debería ir la tarea, paso a paso. No cuentas con los imprevistos, las interrupciones ni los días malos. Y siempre hay alguno."},
+      {"titulo": "El antídoto", "texto": "No te preguntes «¿cuánto voy a tardar?». Pregúntate «¿cuánto tardé la última vez en algo parecido?». Y añade un margen generoso."}
+    ],
+    "resumen": "Tu plan imagina el mejor caso. La realidad casi nunca lo es. Usa tu pasado, no tu optimismo.",
+    "caption": "«Esto me lo hago en una tarde.» Spoiler: no 😅\n\n¿Qué es lo último que te ha llevado el triple de lo que pensabas? 👇\n\n📌 Guárdalo para la próxima vez que pongas una fecha de entrega.",
+    "hashtags": ["#productividad", "#psicologia", "#sesgoscognitivos", "#organizacion", "#estudiar"]
+  },
+  {
+    "id": "14",
+    "etiqueta": "Hábitos",
+    "titulo": "Lo de los 21 días para crear un hábito es mentira",
+    "subtitulo": "Lo que dice el estudio de verdad.",
+    "slides": [
+      {"titulo": "De dónde sale lo de los 21 días", "texto": "Se popularizó a partir de un libro de autoayuda de los años 60, basado en observaciones de un cirujano sobre sus pacientes. No en un estudio sobre hábitos."},
+      {"titulo": "El estudio real", "texto": "En 2010, investigadores del University College de Londres siguieron a 96 personas que intentaban crear un hábito nuevo: beber agua, hacer ejercicio, comer fruta..."},
+      {"titulo": "El resultado", "texto": "De media hicieron falta unos 66 días para que el hábito saliera casi automático. Y variaba muchísimo: desde 18 días hasta más de 250, según la persona y el hábito."},
+      {"titulo": "La buena noticia", "texto": "Saltarse un día suelto no estropeaba el proceso. Lo importante era la repetición en el mismo momento o lugar, no ser perfecto."}
+    ],
+    "resumen": "Un hábito tarda en formarse más de lo que te dijeron. Fallar un día no lo arruina.",
+    "caption": "Si a los 21 días aún te cuesta, no estás haciendo nada mal. Es que el dato era falso 📅\n\n¿Qué hábito estás intentando crear ahora? 👇\n\n📌 Guárdalo para cuando pienses en tirar la toalla.",
+    "hashtags": ["#habitos", "#psicologia", "#motivacion", "#desarrollopersonal", "#mitos"]
+  },
+  {
+    "id": "15",
+    "etiqueta": "Experimentos famosos",
+    "titulo": "¿Darías una descarga mortal porque te lo ordenan?",
+    "subtitulo": "El experimento de Milgram.",
+    "slides": [
+      {"titulo": "El montaje", "texto": "En 1961, Stanley Milgram pidió a voluntarios que hicieran de «profesor» y dieran descargas eléctricas cada vez más fuertes a un «alumno» que fallaba. El alumno era un actor y las descargas, falsas. El voluntario no lo sabía."},
+      {"titulo": "La presión", "texto": "Cuando el alumno gritaba y pedía parar, un investigador con bata decía frases como «el experimento requiere que continúe»."},
+      {"titulo": "El resultado", "texto": "En la versión más conocida, el 65 % de los participantes llegó hasta la descarga máxima, marcada como peligrosa. Muchos sudaban, temblaban y protestaban, pero seguían."},
+      {"titulo": "Con matices", "texto": "Hoy se sabe que hubo variaciones en cómo se hizo y que algunos participantes dudaban de que fuera real. Aun así, otras versiones posteriores encontraron una obediencia también alta."}
+    ],
+    "resumen": "No hace falta ser malo para hacer daño. A veces basta con que alguien con autoridad te lo pida.",
+    "caption": "Uno de los experimentos más inquietantes de la historia de la psicología. ¿Tú habrías parado? ⚡\n\nSé sincero en comentarios 👇\n\n↗ Envíaselo a quien le guste la psicología.",
+    "hashtags": ["#psicologia", "#milgram", "#experimentos", "#psicologiasocial", "#historia"]
+  },
+  {
+    "id": "16",
+    "etiqueta": "Psicología social",
+    "titulo": "Cuanta más gente mira, menos gente ayuda",
+    "subtitulo": "El efecto espectador.",
+    "slides": [
+      {"titulo": "El experimento", "texto": "En 1968, Darley y Latané hicieron creer a estudiantes que alguien sufría un ataque en una conversación por interfono. Algunos creían estar solos. Otros, que había más gente escuchando."},
+      {"titulo": "El resultado", "texto": "Cuando creían estar solos, el 85 % salió a pedir ayuda antes de que acabara el ataque. Cuando creían que había otras 4 personas, solo el 31 %."},
+      {"titulo": "Por qué pasa", "texto": "La responsabilidad se reparte. Cada uno piensa que otro ya lo hará, o mira a los demás y, si nadie reacciona, interpreta que no será tan grave."},
+      {"titulo": "Qué hacer si necesitas ayuda", "texto": "No grites «¡que alguien me ayude!». Señala a una persona concreta: «Tú, la de la chaqueta roja, llama al 112». Así la responsabilidad deja de repartirse."}
+    ],
+    "resumen": "En un grupo, todos esperan a que actúe otro. Si necesitas ayuda, elige a alguien concreto.",
+    "caption": "Esto puede servirte algún día en una emergencia real 🚨\n\n¿Lo sabías? 👇\n\n↗ Compártelo: cuanta más gente lo sepa, mejor.",
+    "hashtags": ["#psicologia", "#psicologiasocial", "#emergencias", "#curiosidades", "#ciencia"]
+  },
+  {
+    "id": "17",
+    "etiqueta": "Emociones",
+    "titulo": "Dormir mal te vuelve más irritable (literalmente)",
+    "subtitulo": "Lo que le pasa a tu cerebro emocional sin sueño.",
+    "slides": [
+      {"titulo": "El experimento", "texto": "En 2007, un equipo de la Universidad de California tuvo a un grupo sin dormir una noche entera y a otro durmiendo normal. Luego les enseñaron imágenes desagradables dentro de un escáner."},
+      {"titulo": "El resultado", "texto": "En los que no habían dormido, la amígdala (zona clave en las reacciones emocionales) reaccionó alrededor de un 60 % más. Y estaba menos conectada con la zona que ayuda a frenarla."},
+      {"titulo": "Por eso todo te molesta más", "texto": "Un comentario sin importancia, un atasco, un mensaje seco. Con poco sueño, tu cerebro reacciona como si fuera más grave de lo que es."},
+      {"titulo": "La regla práctica", "texto": "No tomes decisiones importantes ni tengas conversaciones difíciles después de una mala noche. Muchas veces, lo que parece un problema enorme se ve distinto tras dormir."}
+    ],
+    "resumen": "Antes de pensar que todo va fatal, pregúntate cuánto has dormido.",
+    "caption": "Si después de dormir mal todo te molesta, no estás exagerando: tu cerebro funciona distinto 😴\n\n¿Cuántas horas duermes de media? 👇\n\n📌 Guárdalo para la próxima discusión a las 2 de la mañana.",
+    "hashtags": ["#sueño", "#psicologia", "#emociones", "#saludmental", "#bienestar"]
+  },
+  {
+    "id": "18",
+    "etiqueta": "Relaciones",
+    "titulo": "Te juzgan en una décima de segundo",
+    "subtitulo": "Lo rápido que se forma una primera impresión.",
+    "slides": [
+      {"titulo": "El experimento", "texto": "En 2006, dos psicólogos de Princeton enseñaron fotos de caras durante solo una décima de segundo y pidieron valorar si esa persona parecía de fiar, competente o agradable."},
+      {"titulo": "El resultado", "texto": "Esas valoraciones de una décima de segundo se parecían mucho a las que hacía la gente sin límite de tiempo. Darles más tiempo no cambiaba la opinión: solo les daba más seguridad."},
+      {"titulo": "Pero que sea rápido no significa que acierte", "texto": "Esas impresiones dicen mucho de quien juzga y poco de la persona juzgada. Se basan en rasgos de la cara, no en cómo es alguien de verdad."},
+      {"titulo": "Lo que sí puedes hacer", "texto": "Si conoces a alguien, dale una segunda oportunidad antes de decidir qué te parece. Y si eres tú el juzgado: tu forma de tratar a los demás pesa mucho más con el tiempo."}
+    ],
+    "resumen": "Juzgamos en un instante y nos lo creemos. Que sea rápido no lo hace verdad.",
+    "caption": "Antes de que abras la boca, ya se han hecho una idea de ti. Y tú de ellos 👀\n\n¿Te ha cambiado alguna vez por completo la primera impresión de alguien? 👇\n\n📌 Guárdalo.",
+    "hashtags": ["#psicologia", "#primeraimpresion", "#relaciones", "#habilidadessociales", "#curiosidades"]
+  },
+  {
+    "id": "19",
+    "etiqueta": "Sesgos mentales",
+    "titulo": "Perder 50 € duele más que ganar 50 €",
+    "subtitulo": "La aversión a la pérdida.",
+    "slides": [
+      {"titulo": "Kahneman y Tversky lo midieron", "texto": "Sus estudios mostraron que una pérdida nos afecta más o menos el doble que una ganancia del mismo tamaño. Por eso mucha gente rechaza una apuesta 50/50 de ganar 100 € o perder 100 €."},
+      {"titulo": "Lo ves en todas partes", "texto": "«Oferta solo hoy.» «No pierdas tu descuento.» «Te quedan 2 plazas.» Los anuncios saben que el miedo a perder algo mueve más que las ganas de ganarlo."},
+      {"titulo": "También en tu vida", "texto": "Te cuesta tirar cosas que no usas, cambiar de trabajo aunque el nuevo sea mejor o vender algo por debajo de lo que te costó. Perder se siente demasiado."},
+      {"titulo": "Cómo no caer", "texto": "Cuando algo te presione con perder, cambia la pregunta: «Si no lo tuviera ya, ¿lo compraría (o lo elegiría) hoy?»"}
+    ],
+    "resumen": "Odiamos perder más de lo que nos gusta ganar. Y hay mucha gente que lo usa a su favor.",
+    "caption": "Por eso «solo quedan 2 unidades» funciona tan bien contigo 🛒\n\n¿Cuál es la última compra que hiciste por miedo a quedarte sin ella? 👇\n\n📌 Guárdalo para el próximo Black Friday.",
+    "hashtags": ["#psicologia", "#sesgoscognitivos", "#economia", "#marketing", "#kahneman"]
+  },
+  {
+    "id": "20",
+    "etiqueta": "Experimentos famosos",
+    "titulo": "El test de la golosina no era lo que te contaron",
+    "subtitulo": "La historia completa del experimento del malvavisco.",
+    "slides": [
+      {"titulo": "El experimento original", "texto": "En los años 60 y 70, Walter Mischel ofrecía a niños pequeños una golosina ahora... o dos si esperaban unos minutos solos sin comérsela."},
+      {"titulo": "La parte famosa", "texto": "Años después vieron que los niños que esperaban más tendían a sacar mejores notas. Se popularizó la idea de que el autocontrol de un niño de 4 años predecía su futuro."},
+      {"titulo": "La repetición de 2018", "texto": "Un estudio con muchos más niños y más diversos encontró una relación mucho más débil. Y casi desaparecía al tener en cuenta el entorno familiar y económico de cada niño."},
+      {"titulo": "Lo que aprendemos", "texto": "Esperar también depende de si confías en que la recompensa llegará. Un niño que vive en un entorno donde las promesas no se cumplen hace bien en comérsela ya."}
+    ],
+    "resumen": "No era solo fuerza de voluntad. También era confianza y contexto.",
+    "caption": "Te lo contaron como prueba de que el autocontrol lo es todo. La ciencia volvió a mirarlo y la historia cambió 🍬\n\n¿Tú habrías esperado? 👇\n\n↗ Envíaselo a quien te contó la versión antigua.",
+    "hashtags": ["#psicologia", "#experimentos", "#autocontrol", "#ciencia", "#crianza"]
+  },
+  {
+    "id": "21",
+    "etiqueta": "Emociones",
+    "titulo": "Moverte mejora tu ánimo más de lo que crees",
+    "subtitulo": "Lo que dicen los estudios sobre ejercicio y estado de ánimo.",
+    "slides": [
+      {"titulo": "Los datos", "texto": "Grandes revisiones de estudios han encontrado que el ejercicio regular se asocia a menos síntomas de depresión y ansiedad. En algunos análisis, con efectos comparables a otros tratamientos habituales."},
+      {"titulo": "No hace falta matarse", "texto": "Caminar a buen ritmo, bailar, ir en bici o hacer yoga también cuentan. Lo que más importa es hacerlo con regularidad, no la intensidad."},
+      {"titulo": "El efecto inmediato", "texto": "Incluso una sola sesión corta de actividad suele mejorar el ánimo durante las horas siguientes. No tienes que esperar meses para notarlo."},
+      {"titulo": "Importante", "texto": "Moverte ayuda, pero no sustituye a la ayuda profesional. Si llevas tiempo sintiéndote mal, habla con tu médico o con un psicólogo."}
+    ],
+    "resumen": "Moverte no lo arregla todo, pero casi siempre ayuda. Empieza por un paseo.",
+    "caption": "Tu cuerpo y tu mente están más conectados de lo que parece 🚶\n\n¿Cuál es tu forma favorita de moverte? 👇\n\n📌 Guárdalo para un día de bajón.",
+    "hashtags": ["#saludmental", "#ejercicio", "#psicologia", "#bienestar", "#habitos"]
+  },
+  {
+    "id": "22",
+    "etiqueta": "Relaciones",
+    "titulo": "Equivocarte puede hacer que caigas mejor",
+    "subtitulo": "El efecto pratfall.",
+    "slides": [
+      {"titulo": "El experimento", "texto": "En 1966, Elliot Aronson hizo escuchar a estudiantes la grabación de alguien muy brillante en un concurso de preguntas. En una versión, al final se le caía el café encima."},
+      {"titulo": "El resultado", "texto": "La persona brillante que tenía el pequeño desastre caía mejor que la misma persona sin él. El error la hacía más cercana y humana."},
+      {"titulo": "Ojo: tiene trampa", "texto": "Solo funcionaba si la persona ya parecía competente. A alguien que parecía mediocre, el mismo error le hacía caer peor."},
+      {"titulo": "Qué sacamos de esto", "texto": "No tienes que parecer perfecto. Si haces bien tu trabajo, reconocer un fallo o reírte de un error pequeño no te resta: te acerca a los demás."}
+    ],
+    "resumen": "La perfección impone distancia. Un pequeño error, si eres bueno en lo tuyo, te hace humano.",
+    "caption": "Deja de intentar parecer perfecto. A la gente le gusta más alguien que se equivoca de vez en cuando ☕\n\n¿Cuál fue tu último momento «tierra, trágame»? 👇\n\n↗ Envíaselo a tu amigo perfeccionista.",
+    "hashtags": ["#psicologia", "#autoestima", "#perfeccionismo", "#relaciones", "#psicologiasocial"]
+  },
+  {
+    "id": "23",
+    "etiqueta": "Sesgos mentales",
+    "titulo": "La opción por defecto decide por ti",
+    "subtitulo": "Por qué casi nunca cambias lo que viene marcado.",
+    "slides": [
+      {"titulo": "El caso de los donantes de órganos", "texto": "Un estudio de 2003 comparó países europeos. En los que había que apuntarse para ser donante, se apuntaba una minoría. En los que eras donante salvo que dijeras que no, casi todo el mundo lo era."},
+      {"titulo": "La gente no era tan distinta", "texto": "La diferencia no estaba en lo que pensaban sobre donar. Estaba en qué casilla venía marcada. La mayoría simplemente se quedaba con lo que ya estaba."},
+      {"titulo": "Por qué pasa", "texto": "Cambiar exige esfuerzo, la opción marcada parece la «recomendada» y, si sale mal, sientes que la culpa es menos tuya."},
+      {"titulo": "Úsalo a tu favor", "texto": "Pon tus buenos hábitos por defecto: ahorro automático el día que cobras, la fruta a la vista, las notificaciones desactivadas. Que lo fácil sea lo que te conviene."}
+    ],
+    "resumen": "La mayoría de las veces no eliges. Aceptas lo que viene marcado. Elige tú qué viene marcado.",
+    "caption": "Suscripciones que no usas, ajustes que nunca cambiaste… Lo que viene por defecto decide más de lo que crees ⚙️\n\n¿Qué deberías cambiar hoy? 👇\n\n📌 Guárdalo y revisa tus suscripciones.",
+    "hashtags": ["#psicologia", "#sesgoscognitivos", "#decisiones", "#habitos", "#economiaconductual"]
+  },
+  {
+    "id": "24",
+    "etiqueta": "Experimentos famosos",
+    "titulo": "El experimento más famoso… y por qué ya no se cree",
+    "subtitulo": "La cárcel de Stanford.",
+    "slides": [
+      {"titulo": "La historia que te contaron", "texto": "En 1971, Philip Zimbardo dividió a estudiantes en «presos» y «guardias» en una cárcel falsa. Se paró a los 6 días porque los guardias se volvieron crueles. La conclusión: la situación te convierte en otra persona."},
+      {"titulo": "Lo que salió después", "texto": "Grabaciones y documentos publicados más tarde mostraron que a los guardias se les animó a ser duros. Y algunos contaron después que estaban actuando el papel que creían que se esperaba."},
+      {"titulo": "No es un experimento, es una demostración", "texto": "Fue un solo grupo, muy pequeño, sin comparación y con el propio investigador dirigiendo la cárcel. Hoy muchos psicólogos no lo consideran una prueba científica sólida."},
+      {"titulo": "Por qué importa", "texto": "Una historia impactante puede quedarse décadas en los libros aunque las pruebas sean débiles. Por eso aquí te contamos también la parte que no sale en las películas."}
+    ],
+    "resumen": "Que algo sea famoso no significa que sea cierto. En psicología, también hay que revisar los clásicos.",
+    "caption": "Lo has visto en libros, documentales y películas. Pero la historia completa es bastante distinta 🔒\n\n¿Lo sabías? 👇\n\n↗ Envíaselo a quien estudie psicología.",
+    "hashtags": ["#psicologia", "#zimbardo", "#experimentos", "#ciencia", "#pensamientocritico"]
+  },
+  {
+    "id": "25",
+    "etiqueta": "Relaciones",
+    "titulo": "Das menos las gracias de lo que deberías",
+    "subtitulo": "Y la otra persona se alegraría mucho más de lo que crees.",
+    "slides": [
+      {"titulo": "El experimento", "texto": "En 2018, investigadores de Texas y Chicago pidieron a voluntarios que escribieran una carta de agradecimiento a alguien importante para ellos, y que adivinaran cómo se sentiría al leerla."},
+      {"titulo": "El resultado", "texto": "Los que escribían subestimaron mucho lo feliz que se sentiría la otra persona. Y sobreestimaron lo incómodo que le resultaría recibirla."},
+      {"titulo": "Por qué no lo hacemos", "texto": "Pensamos que será raro, que lo haremos mal o que la otra persona ya lo sabe. Por esos miedos, dejamos de hacer algo que alegraría a los dos."},
+      {"titulo": "El reto de hoy", "texto": "Escribe un mensaje a alguien que te ayudó y nunca se lo dijiste. Sé concreto: qué hizo y qué significó para ti. Tarda dos minutos."}
+    ],
+    "resumen": "Ese «gracias» que nunca diste vale mucho más de lo que imaginas. Dilo hoy.",
+    "caption": "Piensa en alguien que te ayudó y al que nunca se lo agradeciste del todo. Ahora mándale un mensaje 💌\n\nCuéntame cómo reacciona 👇\n\n↗ Envía este post a esa persona.",
+    "hashtags": ["#gratitud", "#psicologia", "#relaciones", "#bienestaremocional", "#felicidad"]
+  },
+  {
+    "id": "26",
+    "etiqueta": "Emociones",
+    "titulo": "Háblate como si fueras otra persona",
+    "subtitulo": "El truco de la distancia para dejar de darle vueltas.",
+    "slides": [
+      {"titulo": "El problema", "texto": "Cuando algo te preocupa, piensas en primera persona: «¿Por qué me ha pasado a mí? ¿Qué hago yo ahora?». Y entras en bucle."},
+      {"titulo": "El experimento", "texto": "En 2014, el psicólogo Ethan Kross pidió a voluntarios que se prepararan para hablar en público. A unos les dijo que se hablaran usando «yo». A otros, usando su propio nombre."},
+      {"titulo": "El resultado", "texto": "Los que se hablaban por su nombre («Ana, puedes hacerlo, ya lo has preparado») sintieron menos vergüenza y nervios, y su discurso fue valorado mejor."},
+      {"titulo": "Por qué funciona", "texto": "Hablarte en tercera persona te da distancia, como cuando aconsejas a un amigo. Ves el problema más claro porque dejas de estar metido dentro."}
+    ],
+    "resumen": "Eres mejor consejero de otros que de ti mismo. Así que trátate como a otro.",
+    "caption": "Cuando a un amigo le pasa algo, lo ves clarísimo. Cuando te pasa a ti, no. Hay un truco para eso 🪞\n\n¿Lo vas a probar? 👇\n\n📌 Guárdalo para tu próximo bucle mental.",
+    "hashtags": ["#psicologia", "#ansiedad", "#saludmental", "#emociones", "#autoayuda"]
+  },
+  {
+    "id": "27",
+    "etiqueta": "Sesgos mentales",
+    "titulo": "Por qué quieres tanto ese mueble que montaste tú",
+    "subtitulo": "El efecto IKEA.",
+    "slides": [
+      {"titulo": "El experimento", "texto": "En 2012, investigadores de Harvard, Yale y Duke pidieron a voluntarios montar cajas de IKEA, doblar figuras de origami o construir con piezas de LEGO."},
+      {"titulo": "El resultado", "texto": "Estaban dispuestos a pagar bastante más por lo que habían montado ellos que por lo mismo ya montado. Y valoraban su origami casi como el de un experto."},
+      {"titulo": "Una condición", "texto": "El efecto desaparecía si no conseguían terminarlo. Hace falta acabar lo que has empezado para sentirlo como algo tuyo."},
+      {"titulo": "Dónde aparece", "texto": "En tus proyectos, tus ideas en el trabajo, la comida que cocinas. Por eso nos cuesta tanto aceptar críticas sobre lo que hemos hecho nosotros."}
+    ],
+    "resumen": "Lo que te cuesta esfuerzo te parece más valioso. Aunque no lo sea.",
+    "caption": "Esa estantería algo torcida es tu favorita, ¿verdad? Hay una razón 🛠️\n\n¿Qué es lo que más orgullo te da haber hecho tú? 👇\n\n↗ Envíaselo a quien no acepta críticas de su cocina.",
+    "hashtags": ["#psicologia", "#sesgoscognitivos", "#curiosidades", "#economiaconductual", "#ikea"]
+  },
+  {
+    "id": "28",
+    "etiqueta": "Hábitos",
+    "titulo": "La gente con autocontrol no aguanta más: se lo pone fácil",
+    "subtitulo": "El secreto está en el entorno, no en la fuerza de voluntad.",
+    "slides": [
+      {"titulo": "El estudio", "texto": "En 2012, un equipo de investigadores preguntó a cientos de personas varias veces al día qué tentaciones tenían. Esperaban que las que tenían más autocontrol resistieran mejor."},
+      {"titulo": "La sorpresa", "texto": "Las personas con más autocontrol no resistían más tentaciones. Tenían menos tentaciones que resistir, porque se organizaban para no encontrárselas."},
+      {"titulo": "Cómo aplicarlo", "texto": "Si quieres comer mejor, no compres lo que no quieres comer. Si quieres estudiar, deja el móvil en otra habitación. Si quieres leer, ten el libro en la almohada."},
+      {"titulo": "La regla", "texto": "Haz que lo bueno esté a un paso y lo malo a cinco. Cada paso extra que le pones a un mal hábito reduce las veces que caes."}
+    ],
+    "resumen": "No te hace falta más fuerza de voluntad. Te hace falta necesitarla menos.",
+    "caption": "Deja de culparte por no tener fuerza de voluntad. Cambia el entorno y verás 🏠\n\n¿Qué vas a quitar de tu vista hoy? 👇\n\n📌 Guárdalo para empezar el año con buen pie.",
+    "hashtags": ["#habitos", "#autocontrol", "#psicologia", "#productividad", "#desarrollopersonal"]
+  },
+  {
+    "id": "29",
+    "etiqueta": "Experimentos famosos",
+    "titulo": "La mitad de la gente no vio al gorila",
+    "subtitulo": "La ceguera por falta de atención.",
+    "slides": [
+      {"titulo": "El experimento", "texto": "En 1999, Simons y Chabris pidieron a voluntarios ver un vídeo y contar los pases entre los jugadores de camiseta blanca."},
+      {"titulo": "Lo que pasaba", "texto": "A mitad del vídeo, una persona disfrazada de gorila cruzaba la escena, se paraba en el centro, se golpeaba el pecho y se iba. Estaba en pantalla varios segundos."},
+      {"titulo": "El resultado", "texto": "Alrededor de la mitad de los participantes no vio al gorila. Y cuando se lo decían, muchos no se lo creían hasta volver a ver el vídeo."},
+      {"titulo": "Qué significa", "texto": "Tu atención es un foco, no una luz que lo ilumina todo. Ves lo que buscas. Por eso mirar el móvil mientras conduces es tan peligroso: miras, pero no ves."}
+    ],
+    "resumen": "No ves todo lo que tienes delante. Ves aquello a lo que prestas atención.",
+    "caption": "Un gorila delante de tus narices y no lo ves. No es broma: le pasó a la mitad de la gente 🦍\n\n¿Crees que tú lo habrías visto? 👇\n\n↗ Envíaselo a alguien y pregúntale.",
+    "hashtags": ["#psicologia", "#atencion", "#experimentos", "#curiosidades", "#ciencia"]
+  },
+  {
+    "id": "30",
+    "etiqueta": "Relaciones",
+    "titulo": "Por qué los camareros te dan un caramelo con la cuenta",
+    "subtitulo": "La regla de la reciprocidad.",
+    "slides": [
+      {"titulo": "El experimento", "texto": "En 2002, unos investigadores probaron en un restaurante de EE. UU. a dejar caramelos de menta con la cuenta. Un caramelo subió algo las propinas. Dos, bastante más."},
+      {"titulo": "Y el truco final", "texto": "Lo que mejor funcionó fue cuando el camarero dejaba uno, se daba la vuelta, volvía y ofrecía otro «porque sois muy majos». Parecía un gesto personal, no una norma."},
+      {"titulo": "La regla de la reciprocidad", "texto": "Cuando alguien te da algo, sientes la necesidad de devolverlo. Está en todas las culturas y es parte de lo que mantiene unidos a los grupos."},
+      {"titulo": "Para usarla bien", "texto": "Da primero, sin esperar nada a cambio: ayuda, un detalle, tu tiempo. Y cuidado con los «regalos» de quien solo quiere venderte algo."}
+    ],
+    "resumen": "Quien da primero suele recibir más. Y quien regala para vender, también lo sabe.",
+    "caption": "El caramelo de la cuenta no es casualidad 🍬\n\n¿Dónde más has visto este truco? 👇\n\n📌 Guárdalo y fíjate la próxima vez que te den una «muestra gratis».",
+    "hashtags": ["#psicologia", "#persuasion", "#marketing", "#relaciones", "#curiosidades"]
+  }
+]

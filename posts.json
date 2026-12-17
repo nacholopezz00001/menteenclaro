@@ -1,0 +1,114 @@
+﻿[
+  {
+    "id": "01",
+    "etiqueta": "Sesgos mentales",
+    "titulo": "5 trampas mentales que deciden por ti",
+    "subtitulo": "Y cómo darte cuenta antes de caer.",
+    "slides": [
+      {"num": "01", "titulo": "Efecto ancla", "texto": "El primer número que ves condiciona todo lo demás. Si una chaqueta «antes costaba 200 €», 90 € te parece una ganga aunque valga 40.\n\nAntídoto: pregúntate cuánto pagarías si no hubieras visto el primer precio."},
+      {"num": "02", "titulo": "Sesgo de confirmación", "texto": "Buscas, recuerdas y crees más lo que confirma lo que ya pensabas.\n\nAntídoto: antes de decidir, busca a propósito un argumento en contra."},
+      {"num": "03", "titulo": "Efecto halo", "texto": "Si alguien destaca en una cosa (es guapo, simpático, famoso), das por hecho que también es bueno en todo lo demás.\n\nAntídoto: juzga cada cualidad por separado."},
+      {"num": "04", "titulo": "Falacia del coste hundido", "texto": "Sigues con algo que no te gusta solo porque ya le has metido tiempo o dinero: una carrera, una serie mala, una relación.\n\nAntídoto: lo invertido no vuelve. Decide solo por lo que viene."},
+      {"num": "05", "titulo": "Sesgo de disponibilidad", "texto": "Crees que algo es más frecuente si te viene a la cabeza fácil. Por eso da más miedo volar que ir en coche, aunque el coche es mucho más peligroso.\n\nAntídoto: busca el dato, no el recuerdo."}
+    ],
+    "resumen": "Tu cerebro toma atajos. Conocerlos es la única forma de no tropezar con ellos.",
+    "caption": "Tu cerebro no está hecho para acertar, está hecho para decidir rápido. Y para eso usa atajos que a veces te salen caros 🧠\n\n¿Con cuál te has sentido más identificado? Dímelo en comentarios 👇\n\n📌 Guárdalo para la próxima vez que vayas a tomar una decisión importante.",
+    "hashtags": ["#psicologia", "#sesgoscognitivos", "#mente", "#desarrollopersonal", "#aprendeeninstagram"]
+  },
+  {
+    "id": "02",
+    "etiqueta": "Emociones",
+    "titulo": "No procrastinas por pereza",
+    "subtitulo": "Lo que dice la psicología sobre dejarlo todo para mañana.",
+    "slides": [
+      {"titulo": "Es un problema de emociones, no de tiempo", "texto": "Los estudios sobre procrastinación apuntan a lo mismo: no evitas la tarea, evitas lo que te hace sentir. Aburrimiento, miedo a hacerlo mal, agobio, inseguridad."},
+      {"titulo": "Por eso «organizarte mejor» no basta", "texto": "Puedes tener la agenda perfecta y aun así no empezar. Al posponerlo, el malestar baja al momento. Tu cerebro aprende que aplazar «funciona»... y lo repite."},
+      {"titulo": "Truco 1: hazla ridículamente pequeña", "texto": "No es «escribir el trabajo». Es «abrir el documento y escribir el título». Empezar es lo que más cuesta; seguir suele salir solo."},
+      {"titulo": "Truco 2: ponle nombre a lo que sientes", "texto": "«Me agobia porque no sé por dónde empezar.» Nombrar la emoción le quita fuerza y te dice qué tienes que resolver."},
+      {"titulo": "Truco 3: perdónate la última vez", "texto": "En un estudio con universitarios, quienes se perdonaron por haber procrastinado antes de un examen procrastinaron menos antes del siguiente. Machacarte no ayuda: te hace evitar más."}
+    ],
+    "resumen": "No te falta fuerza de voluntad. Te sobra malestar. Hazlo pequeño y trátate mejor.",
+    "caption": "Si siempre lo dejas para mañana, no eres vago. Seguramente estás evitando una emoción incómoda, y eso tiene solución 💡\n\n¿Qué es lo que más te cuesta empezar? 👇\n\n📌 Guárdalo para cuando te pille el bloqueo.",
+    "hashtags": ["#procrastinacion", "#psicologia", "#productividad", "#saludmental", "#habitos"]
+  },
+  {
+    "id": "03",
+    "etiqueta": "Relaciones",
+    "titulo": "Pide un favor y le caerás mejor",
+    "subtitulo": "El efecto Benjamin Franklin.",
+    "slides": [
+      {"titulo": "La anécdota", "texto": "Benjamin Franklin tenía un rival político que no le soportaba. En vez de hacerle la pelota, le pidió prestado un libro raro. El rival se lo dejó... y a partir de ahí empezó a tratarle con amabilidad."},
+      {"titulo": "El experimento", "texto": "En 1969, dos psicólogos lo pusieron a prueba: a las personas a las que se les pedía un favor personal acababan valorando mejor a quien se lo pedía que las que no hacían ningún favor."},
+      {"titulo": "¿Por qué pasa?", "texto": "Tu cerebro busca coherencia. Si has ayudado a alguien, piensa: «si le he hecho un favor, será porque me cae bien». La acción cambia la opinión."},
+      {"titulo": "Cómo usarlo bien", "texto": "Pide favores pequeños y fáciles: una recomendación, un consejo, que te preste algo. Pedir consejo funciona especialmente bien: hace sentir valorada a la otra persona."},
+      {"titulo": "El límite", "texto": "Funciona con favores pequeños y puntuales. Si siempre pides y nunca das, el efecto se gira en tu contra."}
+    ],
+    "resumen": "No siempre caes bien por lo que das. A veces caes bien por lo que te dejas ayudar.",
+    "caption": "Parece que va al revés, pero pedir un pequeño favor puede hacer que alguien te aprecie más 🤝\n\n¿Lo habías notado alguna vez? 👇\n\n↗ Envíaselo a alguien que nunca pide ayuda.",
+    "hashtags": ["#psicologia", "#relaciones", "#comunicacion", "#habilidadessociales", "#curiosidades"]
+  },
+  {
+    "id": "04",
+    "etiqueta": "Estudio",
+    "titulo": "3 técnicas de estudio que avala la ciencia",
+    "subtitulo": "Y una que casi todo el mundo usa y apenas funciona.",
+    "slides": [
+      {"titulo": "La que no funciona: releer y subrayar", "texto": "Da sensación de que te lo sabes porque el texto te resulta familiar. Pero reconocer no es recordar. En las revisiones de técnicas de estudio sale como de las menos útiles."},
+      {"num": "01", "titulo": "Ponte a prueba", "texto": "Cierra el libro e intenta recordar lo que has leído: preguntas, tarjetas, explicarlo en voz alta. Esforzarte por recordar es lo que fija la memoria."},
+      {"num": "02", "titulo": "Repasa espaciado", "texto": "Mejor 4 sesiones de 30 minutos en días distintos que 2 horas seguidas la noche antes. Repasar justo cuando empiezas a olvidar hace que dure mucho más."},
+      {"num": "03", "titulo": "Mezcla los temas", "texto": "En vez de hacer 20 ejercicios del mismo tipo, alterna tipos distintos. Cuesta más, pero aprendes a distinguir cuándo usar cada cosa. Muy útil en matemáticas."},
+      {"titulo": "La clave", "texto": "Si estudiar te resulta fácil y cómodo, probablemente estás aprendiendo poco. El esfuerzo de recordar es la señal de que funciona."}
+    ],
+    "resumen": "Menos releer. Más recordar, repartir el estudio en días y mezclar temas.",
+    "caption": "Llevas años estudiando de la forma que menos funciona. No es culpa tuya: nadie te lo explicó 📚\n\n¿Cuál de estas no conocías? 👇\n\n📌 Guárdalo para la época de exámenes y envíaselo a quien esté estudiando.",
+    "hashtags": ["#tecnicasdeestudio", "#estudiar", "#psicologia", "#aprendizaje", "#oposiciones"]
+  },
+  {
+    "id": "05",
+    "etiqueta": "Sesgos mentales",
+    "titulo": "Nadie se fija en ti tanto como crees",
+    "subtitulo": "El efecto foco, y por qué debería tranquilizarte.",
+    "slides": [
+      {"titulo": "El experimento de la camiseta", "texto": "En el año 2000, unos investigadores pidieron a universitarios que entraran en una clase con una camiseta vergonzosa, con la cara de un cantante pasado de moda."},
+      {"titulo": "El resultado", "texto": "Los que la llevaban creían que la había visto la mitad de la clase. En realidad, se había fijado solo alrededor de una de cada cuatro personas."},
+      {"titulo": "Se llama efecto foco", "texto": "Sientes que hay un foco encima de ti: tu pelo, tu error, lo que dijiste. Pero cada persona está pendiente de su propio foco, no del tuyo."},
+      {"titulo": "Pasa también con los nervios", "texto": "Cuando hablas en público crees que se te nota muchísimo que estás nervioso. Los estudios dicen que los demás lo notan bastante menos de lo que imaginas."},
+      {"titulo": "Úsalo a tu favor", "texto": "La próxima vez que algo te dé vergüenza, pregúntate: «¿me acordaría yo de esto si le pasara a otro?». Casi siempre la respuesta es no."}
+    ],
+    "resumen": "Todo el mundo está demasiado ocupado pensando en sí mismo como para juzgarte tanto.",
+    "caption": "Ese error del que te acuerdas cada noche probablemente nadie más lo recuerda 😌\n\nCuéntame: ¿qué te dio vergüenza y luego nadie se acordaba? 👇\n\n↗ Envíaselo a quien se agobie por lo que piensan los demás.",
+    "hashtags": ["#psicologia", "#autoestima", "#ansiedadsocial", "#mente", "#bienestaremocional"]
+  },
+  {
+    "id": "06",
+    "etiqueta": "Experimentos famosos",
+    "titulo": "Tu memoria guarda el pico y el final",
+    "subtitulo": "Por eso un mal final arruina unas buenas vacaciones.",
+    "slides": [
+      {"titulo": "El experimento del agua fría", "texto": "En 1993, Daniel Kahneman (premio Nobel) pidió a voluntarios meter la mano en agua muy fría dos veces: una durante 60 segundos y otra durante 90."},
+      {"titulo": "El truco", "texto": "En la versión de 90 segundos, los primeros 60 eran iguales y luego el agua se templaba un poco durante 30 más. Era más sufrimiento en total."},
+      {"titulo": "¿Cuál eligieron repetir?", "texto": "La mayoría eligió repetir la de 90 segundos. Sufrieron más tiempo, pero la recordaban mejor porque acababa menos mal."},
+      {"titulo": "La regla del pico y el final", "texto": "No recordamos una experiencia entera. Recordamos sobre todo su momento más intenso y cómo terminó. La duración casi no cuenta."},
+      {"titulo": "Cómo aprovecharlo", "texto": "Termina bien las cosas: un viaje, una cita, una reunión, una clase. Si algo va a ser duro, deja lo más fácil o lo más agradable para el final."}
+    ],
+    "resumen": "No recuerdas lo que viviste. Recuerdas su mejor (o peor) momento y cómo acabó.",
+    "caption": "¿Por qué recuerdas un viaje entero por lo que pasó el último día? Un premio Nobel lo explicó con un cubo de agua helada 🧊\n\n¿Tienes algún recuerdo arruinado por un mal final? 👇\n\n📌 Guárdalo, te va a cambiar cómo cierras las cosas.",
+    "hashtags": ["#psicologia", "#kahneman", "#memoria", "#curiosidades", "#ciencia"]
+  },
+  {
+    "id": "07",
+    "etiqueta": "Hábitos",
+    "titulo": "La frase que multiplica tus propósitos",
+    "subtitulo": "«Si pasa X, entonces haré Y.»",
+    "slides": [
+      {"titulo": "El problema de los propósitos", "texto": "«Voy a hacer más deporte.» «Voy a leer más.» Las intenciones generales fallan porque nunca llega el momento exacto de cumplirlas."},
+      {"titulo": "La solución: planes si-entonces", "texto": "El psicólogo Peter Gollwitzer los llamó intenciones de implementación. En vez de un deseo, decides cuándo, dónde y qué harás:\n\n«Si son las 7 y llego a casa, entonces me pongo las zapatillas.»"},
+      {"titulo": "Lo que dicen los estudios", "texto": "Un análisis de casi 100 estudios encontró que este tipo de planes mejora claramente el cumplimiento de objetivos frente a solo tener la intención."},
+      {"titulo": "Por qué funciona", "texto": "Le das a tu cerebro una señal concreta. Cuando aparece la situación, la acción se dispara casi sola, sin tener que decidir ni tirar de fuerza de voluntad."},
+      {"titulo": "Úsalo también para tentaciones", "texto": "«Si me apetece mirar el móvil mientras estudio, entonces lo dejo en otra habitación.»\n«Si me ofrecen otra copa, entonces pido agua.»"}
+    ],
+    "resumen": "No digas «voy a...». Di «si pasa esto, entonces haré esto otro».",
+    "caption": "La diferencia entre quien cumple sus propósitos y quien no muchas veces no es la fuerza de voluntad, es cómo los formula ✍️\n\nEscribe aquí tu plan «si-entonces» para esta semana 👇\n\n📌 Guárdalo para tus próximos propósitos.",
+    "hashtags": ["#habitos", "#psicologia", "#productividad", "#motivacion", "#desarrollopersonal"]
+  }
+]
