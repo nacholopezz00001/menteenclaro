@@ -53,11 +53,11 @@ def reto(i):
         "id": f"{num:02d}", "num": num, "rapido": True, "suave": True, "musica": 2,
         "gancho": g[0], "gancho_emoji": g[1], "texto_cuenta": "ENCUENTRA EL DISTINTO",
         "niveles": niveles,
-        "cierre": "¿Cuántos encontraste? Comenta uno, dos o tres.",
+        "cierre": "¿En qué nivel caíste? Comenta uno, dos o tres. Mañana, nivel imposible: síguenos.",
         "caption": (f"Reto #{num} 👀 ¿Cuántos encontraste en 5 segundos?\n\n"
                     "👇 Comenta 1, 2 o 3 (sin mentir 😏)\n"
                     "📤 Reta a un amigo a ver si te gana\n"
-                    "🔁 Un reto nuevo cada día\n\n" + HASHTAGS),
+                    "🔥 Mañana: nivel IMPOSIBLE. Síguenos para no perdértelo\n\n" + HASHTAGS),
     }
 
 

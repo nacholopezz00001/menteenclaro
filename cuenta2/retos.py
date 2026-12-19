@@ -497,6 +497,10 @@ def musica2(total, tramos, bpm=128):
         arp * 0.22 * g["a"] + pad * g["p"] + redoble * 0.6
     return (mezcla / max(1e-6, np.abs(mezcla).max()) * 0.55).tolist()
 
+AVISO_Y = 1752   # franja «comenta cuántos encontraste» (None para quitarla)
+BUCLE = 0.35     # segundos del fundido final hacia el principio
+
+
 def render_rapido(reto, salida):
     voz = "edge:" + VOZ
     rnd_t = random.Random(3)
@@ -562,19 +566,25 @@ def render_rapido(reto, salida):
                 d = ImageDraw.Draw(img, "RGBA")
                 cabecera(d)
                 e = min(1.0, ts / 0.2)
-                texto_c(d, 520, "¿CUÁNTOS", int(150 * (0.8 + 0.2 * e)))
-                texto_c(d, 690, "ENCONTRASTE?", int(150 * (0.8 + 0.2 * e)), color=AMARILLO)
+                texto_c(d, 470, "¿EN QUÉ NIVEL", int(140 * (0.8 + 0.2 * e)))
+                texto_c(d, 630, "CAÍSTE?", int(140 * (0.8 + 0.2 * e)), color=AMARILLO)
                 for j, (_nom, col) in enumerate(NIVELES):
                     x = W // 2 + (j - 1) * 260
                     sal = min(1.0, max(0.0, (ts - 0.2 - j * 0.15) / 0.15))
                     if sal > 0:
                         r = int(100 * (0.6 + 0.4 * sal))
-                        d.ellipse([x - r, 1060 - r, x + r, 1060 + r], fill=col, outline="black", width=6)
-                        d.text((x, 1060), str(j + 1), font=fuente(int(130 * sal) + 1), fill="white", anchor="mm",
+                        d.ellipse([x - r, 960 - r, x + r, 960 + r], fill=col, outline="black", width=6)
+                        d.text((x, 960), str(j + 1), font=fuente(int(130 * sal) + 1), fill="white", anchor="mm",
                                stroke_width=5, stroke_fill="black")
-                texto_c(d, 1230, "COMENTA TU NÚMERO", 90)
-                img.alpha_composite(sprite("👇", 120), (W // 2 - 60, 1360 + int(12 * math.sin(ts * 8))))
-                texto_c(d, 1540, "SIGUE PARA EL RETO DE MAÑANA", 60, color=AMARILLO, borde=5)
+                texto_c(d, 1130, "COMENTA TU NÚMERO", 88)
+                img.alpha_composite(sprite("👇", 100), (W // 2 - 50, 1240 + int(12 * math.sin(ts * 8))))
+                d = ImageDraw.Draw(img, "RGBA")
+                if ts > 0.8:   # la promesa de mañana: motivo para seguir la cuenta
+                    e2 = min(1.0, (ts - 0.8) / 0.2)
+                    d.rounded_rectangle([110, 1370, W - 110, 1580], 40, fill=(235, 30, 60, int(235 * e2)),
+                                        outline="black", width=6)
+                    texto_c(d, 1400, "MAÑANA: NIVEL IMPOSIBLE", int(76 * (0.85 + 0.15 * e2)))
+                    texto_c(d, 1495, "SÍGUENOS PARA NO PERDÉRTELO", 54, color=AMARILLO, borde=5)
             else:
                 img = fondo(tg, nivel).convert("RGBA")
                 cu = cuadriculas[nivel]
@@ -633,7 +643,19 @@ def render_rapido(reto, salida):
                             img = Image.blend(img, Image.new("RGBA", (W, H), (255, 255, 255, 255)), 0.35)
                             d = ImageDraw.Draw(img, "RGBA")
             d = ImageDraw.Draw(img, "RGBA")
+            if tipo != "fin" and AVISO_Y:   # la petición de comentar se ve durante todo el vídeo
+                f = fuente(46)
+                s = "COMENTA CUÁNTOS ENCONTRASTE"
+                w = d.textlength(s, font=f) + 120
+                d.rounded_rectangle([(W - w) / 2, AVISO_Y, (W + w) / 2, AVISO_Y + 78], 39, fill=(0, 0, 0, 150))
+                d.text(((W - w) / 2 + 30, AVISO_Y + 12), s, font=f, fill="white")
+                img.alpha_composite(sprite("👇", 52), (int((W + w) / 2 - 78), AVISO_Y + 13))
+                d = ImageDraw.Draw(img, "RGBA")
             d.rectangle([0, 0, int(W * n / n_total), 12], fill=AMARILLO)
+            if n == 0:
+                primero = img.copy()
+            elif tg > total - BUCLE:   # se funde con el primer fotograma: al repetirse no se nota el corte
+                img = Image.blend(img, primero, (tg - (total - BUCLE)) / BUCLE)
             ff.stdin.write(img.convert("RGB").tobytes())
         ff.stdin.close()
         if ff.wait() != 0:
