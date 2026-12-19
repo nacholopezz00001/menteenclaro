@@ -1,0 +1,49 @@
+{
+ "generado": "2026-12-19 06:46 UTC",
+ "perfil": {
+  "id": "17841464974555361",
+  "followers_count": 0,
+  "media_count": 4,
+  "username": "menteenclaro4"
+ },
+ "error_perfil": null,
+ "error_medias": null,
+ "publicaciones": [
+  {
+   "fecha": "2026-12-18T20:54:40+0000",
+   "tipo": "carousel_album",
+   "texto": "Tu cerebro no está hecho para acertar, está hecho para decid",
+   "enlace": "https://www.instagram.com/p/DhGqKCCDYxb/",
+   "me_gusta": 0,
+   "comentarios": 0,
+   "aviso": "views: (#10) Application does not have permission for this action"
+  },
+  {
+   "fecha": "2026-12-18T14:57:35+0000",
+   "tipo": "reel",
+   "texto": "No es pereza: es tu cerebro huyendo de una emoción incómoda ",
+   "enlace": "https://www.instagram.com/reel/DhGBQY0he9t/",
+   "me_gusta": 4,
+   "comentarios": 0,
+   "aviso": "views: (#10) Application does not have permission for this action"
+  },
+  {
+   "fecha": "2026-12-18T08:37:15+0000",
+   "tipo": "reel",
+   "texto": "Ese precio tachado no está ahí por casualidad. Se llama efec",
+   "enlace": "https://www.instagram.com/reel/DhFVvB6B0J7/",
+   "me_gusta": 1,
+   "comentarios": 0,
+   "aviso": "views: (#10) Application does not have permission for this action"
+  },
+  {
+   "fecha": "2026-12-17T04:07:56+0000",
+   "tipo": "carousel_album",
+   "texto": "¿Alguna vez una canción te pareció horrible y a la tercera e",
+   "enlace": "https://www.instagram.com/p/DhCSKOPjUMT/",
+   "me_gusta": 1,
+   "comentarios": 0,
+   "aviso": "views: (#10) Application does not have permission for this action"
+  }
+ ]
+}
