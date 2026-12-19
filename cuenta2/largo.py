@@ -1,10 +1,12 @@
-"""Vídeo largo de YouTube para «Reto en 5» (horizontal 1920x1080), sin voz: texto y música.
-  Parte 1: encuentra el emoji distinto (fácil, difícil, imposible).
+"""Vídeo largo de YouTube para «Reto en 5» (1920x1080), sin voz: texto + música.
+Estilo de los más vistos del género (QUIZZER HORA, GENIAL…): colores vivos, banner arriba con lo que hay que
+buscar, cuadrícula a todo lo ancho, 4 dificultades, mascota en la esquina, barra de tiempo y pantalla final.
+  Parte 1: encuentra el diferente (fácil, medio, difícil, experto).
   Parte 2: busca las 3 diferencias entre dos imágenes.
 Música: reggaeton de la Biblioteca de audio de YouTube, sin atribución (herramientas/musica/LICENCIAS.txt).
 
-    python cuenta2/largo.py --muestra     -> cuenta2/largos/muestra.mp4 (~2 min) + miniatura
-    python cuenta2/largo.py 1             -> cuenta2/largos/largo_01.mp4 (~9 min) + miniatura
+    python cuenta2/largo.py --muestra     -> cuenta2/largos/muestra.mp4 + miniatura
+    python cuenta2/largo.py 1             -> cuenta2/largos/largo_01.mp4 (~12 min) + miniatura + textos
 """
 import math
 import random
@@ -13,9 +15,8 @@ import sys
 import tempfile
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
-import lote
 import retos
 from retos import AMARILLO, TASA, fuente, sprite
 import reels
@@ -23,60 +24,126 @@ import reels
 W, H, FPS = 1920, 1080, 30
 SALIDA = retos.BASE / "cuenta2" / "largos"
 CANAL = "RETO EN 5"
-BLANCO = (255, 255, 255)
-# (nombre, color, segundos para buscar, columnas, filas, parejas)
-FASES = [("FÁCIL", (46, 196, 110), 6, 10, 7, lote.N1),
-         ("DIFÍCIL", (255, 140, 40), 8, 12, 8, lote.N2),
-         ("IMPOSIBLE", (150, 70, 230), 10, 14, 9, lote.N3)]
-SEG_DIF, REVELA_DIF = 20, 3.2
-CARTA, REVELA = 0.7, 1.6
-REJ_X, REJ_Y, REJ_W, REJ_H = 70, 70, 1080, 940
-PANEL_X = 1220
+MASCOTA = "🦉"
+BLANCO, OSCURO = (255, 255, 255), (30, 30, 50)
 MUSICA = retos.BASE / "herramientas" / "musica"
 PISTAS = {"titulo": "a_huevo.mp3", "p1": "a_huevo.mp3", "p1b": "gran_sentimiento.mp3",
           "p2": "trabaja_duro.mp3", "fin": "fin_de_la_noche.mp3"}
+
+# ---------- edición Navidad: (base, distinto, giro, qué buscar, qué era) ----------
+# distinto «tono:X» = el mismo emoji de otro color; «flip:X» = el mismo emoji dado la vuelta
+FACIL = [("🎄", "🎅", 0, "EL ÁRBOL", "¡ERA PAPÁ NOEL!"), ("⛄", "🐧", 0, "EL MUÑECO", "¡ERA UN PINGÜINO!"),
+         ("🎁", "🧦", 0, "EL REGALO", "¡ERA UN CALCETÍN!"), ("🔔", "⭐", 0, "LA CAMPANA", "¡ERA UNA ESTRELLA!"),
+         ("🍪", "🍩", 0, "LA GALLETA", "¡ERA UN DÓNUT!"), ("🦌", "🐻", 0, "EL RENO", "¡ERA UN OSO!"),
+         ("🧦", "🧤", 0, "EL CALCETÍN", "¡ERA UN GUANTE!"), ("🕯️", "🔔", 0, "LA VELA", "¡ERA UNA CAMPANA!"),
+         ("🍭", "🍬", 0, "LA PIRULETA", "¡ERA UN CARAMELO!"), ("⭐", "🌙", 0, "LA ESTRELLA", "¡ERA UNA LUNA!")]
+MEDIO = [("🎄", "🌲", 8, "EL ÁRBOL", "¡ERA UN PINO!"), ("⛄", "☃️", 8, "EL MUÑECO", "¡ERA OTRO MUÑECO!"),
+         ("🎅", "🤶", 8, "EL PAPÁ NOEL", "¡ERA MAMÁ NOEL!"), ("🔔", "🛎️", 8, "LA CAMPANA", "¡ERA UN TIMBRE!"),
+         ("⭐", "🌟", 8, "LA ESTRELLA", "¡ESA BRILLABA!"), ("🎁", "📦", 8, "EL REGALO", "¡ERA UNA CAJA!"),
+         ("🦌", "🐐", 8, "EL RENO", "¡ERA UNA CABRA!"), ("🕯️", "🪔", 8, "LA VELA", "¡ERA UNA LÁMPARA!"),
+         ("🧣", "🧤", 8, "LA BUFANDA", "¡ERA UN GUANTE!"), ("🍪", "🥠", 8, "LA GALLETA", "¡ERA DE LA SUERTE!")]
+DIFICIL = [(e, "tono:" + e, 8, n, "¡ERA DE OTRO COLOR!") for e, n in
+           [("🎁", "EL REGALO"), ("🧦", "EL CALCETÍN"), ("🎄", "EL ÁRBOL"), ("🧣", "LA BUFANDA"),
+            ("🍭", "LA PIRULETA"), ("🔔", "LA CAMPANA"), ("🎀", "EL LAZO"), ("🕯️", "LA VELA"),
+            ("🍬", "EL CARAMELO"), ("🧤", "EL GUANTE")]]
+EXPERTO = [(e, "flip:" + e, 0, n, "¡ESTABA AL REVÉS!") for e, n in
+           [("🧦", "EL CALCETÍN"), ("🦌", "EL RENO"), ("🧤", "EL GUANTE"), ("🍭", "LA PIRULETA"),
+            ("🍬", "EL CARAMELO"), ("🛷", "EL TRINEO"), ("🎺", "LA TROMPETA"), ("🐧", "EL PINGÜINO"),
+            ("⛸️", "EL PATÍN"), ("🐕", "EL PERRO")]]
+# (nombre, color, segundos, columnas, filas, estrellas, parejas)
+FASES = [("FÁCIL", (40, 170, 90), 6, 10, 5, 1, FACIL),
+         ("MEDIO", (30, 120, 220), 7, 12, 6, 2, MEDIO),
+         ("DIFÍCIL", (225, 60, 60), 8, 14, 7, 3, DIFICIL),
+         ("EXPERTO", (125, 60, 205), 10, 16, 8, 4, EXPERTO)]
+SEG_DIF, REVELA_DIF = 20, 3.2
+CARTA, REVELA = 1.0, 2.0
+PANEL = (60, 185, 1860, 1000)          # caja blanca de la cuadrícula
+BAR_Y = 1040
+ROJO = (200, 35, 55)
+VERDE = (30, 140, 70)
+COLOR_P2 = (200, 40, 70)
+
+
+def tono(img, grados):
+    r, g, b, a = img.split()
+    h, s, v = Image.merge("RGB", (r, g, b)).convert("HSV").split()
+    h = h.point(lambda x: (x + int(grados / 360 * 255)) % 256)
+    out = Image.merge("HSV", (h, s, v)).convert("RGB").convert("RGBA")
+    out.putalpha(a)
+    return out
+
+
+def variante(spec, lado):
+    if spec.startswith("tono:"):
+        return tono(sprite(spec[5:], lado), 130)
+    if spec.startswith("flip:"):
+        return ImageOps.mirror(sprite(spec[5:], lado))
+    return sprite(spec, lado)
 
 
 # ---------- dibujo ----------
 _fondos = {}
 
 
-def fondo(tono):
-    """Degradado diagonal suave con viñeta: limpio, sin adornos que distraigan."""
-    if tono not in _fondos:
-        a, b = {"verde": ((18, 70, 80), (30, 30, 90)), "naranja": ((90, 30, 60), (40, 20, 90)),
-                "morado": ((40, 15, 90), (12, 10, 40)), "azul": ((20, 40, 110), (10, 90, 130)),
-                "titulo": ((25, 20, 80), (110, 20, 110))}[tono]
-        g = Image.new("RGB", (64, 36))
-        for x in range(64):
-            for y in range(36):
-                k = (x / 63) * 0.7 + (y / 35) * 0.3
-                g.putpixel((x, y), tuple(int(a[i] + (b[i] - a[i]) * k) for i in range(3)))
-        g = g.resize((W, H), Image.BICUBIC)
-        vin = Image.new("L", (W, H), 0)
-        ImageDraw.Draw(vin).ellipse([-300, -250, W + 300, H + 250], fill=255)
-        vin = vin.filter(ImageFilter.GaussianBlur(160))
-        g = Image.composite(g, Image.new("RGB", (W, H), (6, 6, 18)), vin)
-        _fondos[tono] = g.convert("RGBA")
-    return _fondos[tono].copy()
-
-
-TONO_FASE = ["verde", "naranja", "morado"]
+def fondo(color):
+    """Color vivo con un estampado suave de copos y estrellas (como los canales grandes del género)."""
+    if color not in _fondos:
+        g = Image.new("RGBA", (W, H), (*color, 255))
+        d = ImageDraw.Draw(g)
+        claro = tuple(min(255, c + 40) for c in color)
+        for y in range(H):
+            k = y / H
+            d.line([(0, y), (W, y)], fill=tuple(int(claro[i] * (1 - k) + color[i] * 0.8 * k) for i in range(3)))
+        motivo = []
+        for e in ("❄️", "⭐"):
+            blanco = Image.new("RGBA", sprite(e, 70).size, (255, 255, 255, 0))
+            blanco.putalpha(sprite(e, 70).getchannel("A").point(lambda v: int(v * 0.13)))
+            motivo.append(blanco)
+        for fila, y in enumerate(range(-20, H, 150)):
+            for col, x in enumerate(range(-40 + (fila % 2) * 90, W, 180)):
+                g.alpha_composite(motivo[(fila + col) % 2], (x, y))
+        _fondos[color] = g
+    return _fondos[color].copy()
 
 
 def texto(d, xy, s, tam, color=BLANCO, borde=0, ancla="mm", sombra=True):
     f = fuente(tam)
     if sombra:
-        d.text((xy[0] + 4, xy[1] + 6), s, font=f, fill=(0, 0, 0, 110), anchor=ancla)
+        d.text((xy[0] + 3, xy[1] + 5), s, font=f, fill=(0, 0, 0, 90), anchor=ancla)
     d.text(xy, s, font=f, fill=color, anchor=ancla, stroke_width=borde, stroke_fill=(0, 0, 0))
 
 
-def pastilla(d, cx, cy, s, tam, color, alfa=255):
+def frase(d, cx, cy, partes, ancho, tam):
+    """Texto en varios colores en una línea, centrado y ajustado al ancho."""
+    while tam > 30 and sum(d.textlength(s, font=fuente(tam)) for s, _ in partes) > ancho:
+        tam -= 2
+    f = fuente(tam)
+    x = cx - sum(d.textlength(s, font=f) for s, _ in partes) / 2
+    for s, col in partes:
+        d.text((x, cy), s, font=f, fill=col, anchor="lm")
+        x += d.textlength(s, font=f)
+
+
+def estrella(d, cx, cy, r, color):
+    pts = []
+    for k in range(10):
+        a = -math.pi / 2 + k * math.pi / 5
+        rr = r if k % 2 == 0 else r * 0.45
+        pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
+    d.polygon(pts, fill=color)
+
+
+def estrellas(d, cx, cy, r, n, total=4):
+    for k in range(total):
+        estrella(d, cx + (k - (total - 1) / 2) * r * 2.3, cy, r, AMARILLO if k < n else (255, 255, 255, 90))
+
+
+def pastilla(d, cx, cy, s, tam, color, alfa=255, texto_col=BLANCO):
     f = fuente(tam)
     w = d.textlength(s, font=f)
-    d.rounded_rectangle([cx - w / 2 - 34, cy - tam * 0.7, cx + w / 2 + 34, cy + tam * 0.7], int(tam * 0.7),
+    d.rounded_rectangle([cx - w / 2 - 34, cy - tam * 0.72, cx + w / 2 + 34, cy + tam * 0.72], int(tam * 0.72),
                         fill=(*color, alfa))
-    d.text((cx, cy), s, font=f, fill=(255, 255, 255, alfa), anchor="mm")
+    d.text((cx, cy), s, font=f, fill=(*texto_col[:3], alfa), anchor="mm")
 
 
 def suave(x):
@@ -84,20 +151,80 @@ def suave(x):
     return 1 - (1 - x) ** 3
 
 
+def rebote(x):
+    x = max(0.0, min(1.0, x))
+    return 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2
+
+
+_masc = {}
+
+
+def mascota(img, cx, cy, r, anillo=AMARILLO):
+    """La mascota del canal: el búho «vista de águila» en una chapa redonda."""
+    if r not in _masc:
+        m = Image.new("RGBA", (2 * r + 20, 2 * r + 20), (0, 0, 0, 0))
+        d = ImageDraw.Draw(m)
+        d.ellipse([10, 16, 10 + 2 * r, 16 + 2 * r], fill=(0, 0, 0, 70))
+        d.ellipse([10, 10, 10 + 2 * r, 10 + 2 * r], fill=(255, 255, 255), outline=anillo, width=max(4, r // 9))
+        s = sprite(MASCOTA, int(r * 1.3))
+        m.alpha_composite(s, (10 + r - s.width // 2, 10 + r - s.height // 2))
+        _masc[r] = m
+    m = _masc[r]
+    img.alpha_composite(m, (int(cx - m.width / 2), int(cy - m.height / 2)))
+
+
+def cabecera(img, d, fase, n, partes_txt, color_badge):
+    """Insignia del nivel a la izquierda, banner con lo que hay que buscar y mascota a la derecha."""
+    d.rounded_rectangle([40, 35, 215, 150], 26, fill=(*color_badge, 255), outline=BLANCO, width=5)
+    if fase is not None:
+        texto(d, (127, 80), str(n), 62, sombra=False)
+        estrellas(d, 127, 127, 11, FASES[fase][5])
+    else:
+        texto(d, (127, 92), f"{n}", 70, sombra=False)
+    d.rounded_rectangle([245, 42, 1675, 145], 50, fill=(255, 255, 255, 250))
+    frase(d, 960, 93, partes_txt, 1340, 66)
+    mascota(img, 1782, 92, 58)
+
+
+def barra(d, quedan, seg):
+    x0, x1 = PANEL[0], PANEL[2]
+    d.rounded_rectangle([x0, BAR_Y - 13, x1, BAR_Y + 13], 13, fill=(255, 255, 255, 70))
+    k = max(0.0, quedan / seg)
+    col = (60, 210, 110) if k > 0.5 else AMARILLO if k > 0.2 else (255, 70, 70)
+    d.rounded_rectangle([x0, BAR_Y - 13, x0 + max(26, (x1 - x0) * k), BAR_Y + 13], 13, fill=col)
+
+
+_panel = None
+
+
+def panel_blanco():
+    global _panel
+    if _panel is None:
+        s = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        x0, y0, x1, y1 = PANEL
+        ImageDraw.Draw(s).rounded_rectangle([x0, y0 + 12, x1, y1 + 12], 40, fill=(0, 0, 0, 90))
+        s = s.filter(ImageFilter.GaussianBlur(14))
+        ImageDraw.Draw(s).rounded_rectangle(PANEL, 40, fill=(255, 255, 255, 255))
+        _panel = s
+    return _panel
+
+
 class Rejilla:
-    def __init__(self, base, distinto, giro, cols, filas, semilla):
+    def __init__(self, pareja, cols, filas, semilla):
+        base, distinto, giro, self.nombre, self.era = pareja
         self.cols, self.filas = cols, filas
-        self.celda = min(REJ_W // cols, REJ_H // filas)
-        self.x0 = REJ_X + (REJ_W - self.celda * cols) // 2
-        self.y0 = REJ_Y + (REJ_H - self.celda * filas) // 2
+        aw, ah = PANEL[2] - PANEL[0] - 60, PANEL[3] - PANEL[1] - 50
+        self.celda = min(aw // cols, ah // filas)
+        self.x0 = PANEL[0] + (PANEL[2] - PANEL[0] - self.celda * cols) // 2
+        self.y0 = PANEL[1] + (PANEL[3] - PANEL[1] - self.celda * filas) // 2
         rnd = random.Random(semilla)
-        self.pos = (rnd.randrange(1, cols - 1), rnd.randrange(1, filas - 1))
+        self.pos = (rnd.randrange(1, cols - 1), rnd.randrange(0, filas))
         lado = int(self.celda * 0.84)
-        b, self.dist = sprite(base, lado), sprite(distinto, lado)
+        b, self.dist = sprite(base, lado), variante(distinto, lado)
         self.capa = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         self.tenue = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         bt = b.copy()
-        bt.putalpha(bt.getchannel("A").point(lambda v: v * 0.2))
+        bt.putalpha(bt.getchannel("A").point(lambda v: int(v * 0.18)))
         for c in range(cols):
             for f in range(filas):
                 cx, cy = self.centro(c, f)
@@ -108,12 +235,7 @@ class Rejilla:
                 self.capa.alpha_composite(s, (cx - s.width // 2, cy - s.height // 2))
                 if (c, f) != self.pos:
                     self.tenue.alpha_composite(bt, (cx - bt.width // 2, cy - bt.height // 2))
-        caja = [self.x0 - 24, self.y0 - 24, self.x0 + self.celda * cols + 24, self.y0 + self.celda * filas + 24]
-        sombra = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        ImageDraw.Draw(sombra).rounded_rectangle([caja[0], caja[1] + 14, caja[2], caja[3] + 14], 36,
-                                                 fill=(0, 0, 0, 110))
-        self.panel = sombra.filter(ImageFilter.GaussianBlur(18))
-        ImageDraw.Draw(self.panel).rounded_rectangle(caja, 36, fill=(250, 250, 252, 255))
+        self.panel = panel_blanco()
         self.completa = Image.alpha_composite(self.panel, self.capa)
         self.revelada = Image.alpha_composite(self.panel, self.tenue)
 
@@ -121,67 +243,33 @@ class Rejilla:
         return self.x0 + c * self.celda + self.celda // 2, self.y0 + f * self.celda + self.celda // 2
 
     def entrada(self, img, ts):
-        """La cuadrícula aparece fila a fila, con un fundido suave."""
+        """La cuadrícula aparece fila a fila, rápido."""
+        if ts >= 0.45:
+            img.alpha_composite(self.completa)
+            return
         img.alpha_composite(self.panel)
         for f in range(self.filas):
-            e = suave((ts - f * 0.25 / self.filas) / 0.2)
+            e = suave((ts - f * 0.2 / self.filas) / 0.2)
             if e <= 0:
                 continue
             y0 = self.y0 + f * self.celda
-            tira = self.capa.crop((0, y0 - 10, PANEL_X - 20, y0 + self.celda + 10))
+            tira = self.capa.crop((0, y0 - 12, W, y0 + self.celda + 12))
             if e < 1:
                 tira.putalpha(tira.getchannel("A").point(lambda v, e=e: int(v * e)))
-            img.alpha_composite(tira, (0, y0 - 10 + int(18 * (1 - e))))
+            img.alpha_composite(tira, (0, y0 - 12 + int(16 * (1 - e))))
 
 
-def reloj(d, cx, cy, r, quedan, seg):
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(0, 0, 0, 90))
-    d.arc([cx - r + 8, cy - r + 8, cx + r - 8, cy + r - 8], 0, 360, fill=(255, 255, 255, 40), width=16)
-    color = AMARILLO if quedan <= 2 else BLANCO
-    d.arc([cx - r + 8, cy - r + 8, cx + r - 8, cy + r - 8], -90, -90 + 360 * max(0.0, quedan / seg), fill=color,
-          width=16)
-    texto(d, (cx, cy), str(max(1, math.ceil(quedan))), int(r * 1.05), color=color, sombra=False)
-
-
-def columna(d, n_nivel, total, fase, quedan=None, seg=None):
-    cx = (PANEL_X + W) // 2
-    texto(d, (cx, 80), CANAL, 38, color=(255, 255, 255, 200), sombra=False)
-    texto(d, (cx, 200), f"NIVEL {n_nivel}", 116)
-    texto(d, (cx, 290), f"de {total}", 42, color=(255, 255, 255, 190), sombra=False)
-    nombre, col = FASES[fase][:2]
-    pastilla(d, cx, 390, nombre, 54, col)
-    if quedan is not None:
-        reloj(d, cx, 650, 150, quedan, seg)
-    x0, x1, y = PANEL_X + 50, W - 60, 960
-    d.rounded_rectangle([x0, y - 10, x1, y + 10], 10, fill=(255, 255, 255, 45))
-    d.rounded_rectangle([x0, y - 10, x0 + max(20, (x1 - x0) * (n_nivel - 1) / total), y + 10], 10, fill=AMARILLO)
-
-
-# ---------- busca las diferencias ----------
-# escenas: (nombre, cielo arriba, cielo abajo, suelo, emojis del cielo, emojis del suelo)
-ESCENAS = [("PLAYA", (90, 190, 255), (190, 235, 255), (245, 215, 150), ["☀️", "☁️", "🕊", "🪁", "🎈"],
-            ["🏖", "🌴", "🦀", "🐚", "⛱", "🏐", "🍉", "🩴", "🐢", "🪣", "🍹", "🦩", "⛵", "🌺"]),
-           ("GRANJA", (120, 200, 255), (210, 240, 255), (120, 200, 90), ["☀️", "☁️", "🐦", "🦅", "🎈"],
-            ["🐄", "🐖", "🐑", "🐔", "🌻", "🚜", "🌳", "🐴", "🥕", "🐓", "🏡", "🐕", "🌽", "🐇"]),
-           ("ESPACIO", (10, 10, 40), (40, 20, 90), (90, 80, 120), ["🌙", "⭐", "🪐", "☄️", "🛸"],
-            ["🚀", "👽", "🛰", "🌍", "🌑", "🔭", "🤖", "🌟", "🪨", "🛸", "🌕", "💫", "👾", "🌠"]),
-           ("CIUDAD", (255, 170, 120), (255, 220, 170), (150, 150, 160), ["☀️", "☁️", "🚁", "✈️", "🎈"],
-            ["🏢", "🏬", "🚕", "🚌", "🚦", "🌳", "🚲", "🏪", "🛴", "🚗", "🏦", "🐕", "🍦", "🚒"]),
-           ("FONDO DEL MAR", (20, 120, 200), (10, 60, 130), (220, 200, 140), ["🐠", "🫧", "🐟", "🪼", "🐬"],
-            ["🐙", "🐡", "🦀", "🐚", "🪸", "🐠", "🦑", "🐢", "🦈", "🐳", "⚓", "🐟", "🦞", "🌿"])]
-PW, PH = 880, 760                    # tamaño de cada imagen
+# ---------- busca las diferencias (escenas de Navidad) ----------
+ESCENAS = [("NOCHE DE NAVIDAD", (15, 25, 75), (60, 85, 165), (236, 242, 252), ["🌙", "⭐", "🌟", "🛷", "❄️"],
+            ["🎄", "⛄", "🎁", "🦌", "🎅", "🧦", "🍪", "🔔", "🕯️", "🐧", "🧣", "🏠", "🌲", "🍬"]),
+           ("TALLER DE PAPÁ NOEL", (175, 55, 60), (215, 100, 90), (150, 95, 60), ["⭐", "🔔", "🎀", "🎈", "🕯️"],
+            ["🎁", "🧸", "🚂", "🪀", "🎅", "🤶", "🍪", "🥛", "🧦", "🪁", "🎨", "🎄", "🍭", "📦"]),
+           ("PUEBLO NEVADO", (110, 165, 230), (200, 225, 250), (238, 244, 255), ["☁️", "🐦", "⭐", "❄️", "🎈"],
+            ["🏠", "🏡", "⛪", "🌲", "⛄", "🦌", "🛷", "🧤", "🐕", "🎄", "🏘️", "🦊", "🐈", "⛸️"])]
+NO_COLOR = {"⛄", "☁️", "❄️", "🥛", "🌙"}       # casi blancos: cambiarles el color no se notaría
+PW, PH = 880, 760
 PX = [(W // 2 - PW - 30), (W // 2 + 30)]
 PY = 200
-
-
-def tono(img, grados):
-    """Cambia el color de un emoji (gira el tono): una diferencia que se ve, pero hay que buscarla."""
-    r, g, b, a = img.split()
-    h, s, v = Image.merge("RGB", (r, g, b)).convert("HSV").split()
-    h = h.point(lambda x: (x + int(grados / 360 * 255)) % 256)
-    out = Image.merge("HSV", (h, s, v)).convert("RGB").convert("RGBA")
-    out.putalpha(a)
-    return out
 
 
 class Diferencias:
@@ -196,10 +284,10 @@ class Diferencias:
             k = y / hz
             d.line([(0, y), (PW, y)], fill=tuple(int(c1[i] + (c2[i] - c1[i]) * k) for i in range(3)))
         d.rectangle([0, hz, PW, PH], fill=suelo)
-        for _ in range(6):   # ondulación suave del suelo
+        for _ in range(6):
             x = rnd.randrange(-100, PW)
             d.ellipse([x, hz - 30, x + rnd.randrange(260, 480), hz + 60], fill=suelo)
-        objetos = []   # (emoji, x, y, lado)
+        objetos = []
 
         def libre(x, y, r):
             return all((x - ox) ** 2 + (y - oy) ** 2 > (r + ol / 2 + 8) ** 2 for _, ox, oy, ol in objetos)
@@ -217,7 +305,7 @@ class Diferencias:
                 if libre(x, y, lado / 2):
                     objetos.append((em, x, y, lado))
                     break
-        objetos.sort(key=lambda o: o[2])   # los de abajo, delante
+        objetos.sort(key=lambda o: o[2])
         candidatos = [i for i, o in enumerate(objetos) if o[3] >= 90]
         rnd.shuffle(candidatos)
         elegidos = []
@@ -226,7 +314,7 @@ class Diferencias:
                 elegidos.append(i)
             if len(elegidos) == 3:
                 break
-        tipos = rnd.sample(["quitar", "color", "grande", "color"], 3)
+        tipos = rnd.sample(["quitar", "color", "grande", "color", "flip"], 3)
         self.izq, self.der = base.copy(), base.copy()
         self.marcas = []
         for i, (em, x, y, lado) in enumerate(objetos):
@@ -234,11 +322,15 @@ class Diferencias:
             self.izq.alpha_composite(s, (x - s.width // 2, y - s.height // 2))
             if i in elegidos:
                 tipo = tipos[elegidos.index(i)]
+                if tipo == "color" and em in NO_COLOR:
+                    tipo = "grande"
                 self.marcas.append((x, y, int(lado * 0.75)))
                 if tipo == "quitar":
                     continue
                 if tipo == "color":
                     s = tono(s, rnd.choice([110, 150, 200]))
+                if tipo == "flip":
+                    s = ImageOps.mirror(s)
                 if tipo == "grande":
                     s = s.resize((int(s.width * 1.4), int(s.height * 1.4)), Image.LANCZOS)
             self.der.alpha_composite(s, (x - s.width // 2, y - s.height // 2))
@@ -261,12 +353,20 @@ def pintar_diferencias(img, dif, ts, revela_ts=None):
     if _sombra_dif is None:
         s = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         for px in PX:
-            ImageDraw.Draw(s).rounded_rectangle([px, PY + 14, px + PW, PY + PH + 14], 34, fill=(0, 0, 0, 120))
-        _sombra_dif = s.filter(ImageFilter.GaussianBlur(16))
+            ImageDraw.Draw(s).rounded_rectangle([px - 10, PY - 10, px + PW + 10, PY + PH + 22], 40,
+                                                fill=(0, 0, 0, 100))
+        s = s.filter(ImageFilter.GaussianBlur(14))
+        for px in PX:
+            ImageDraw.Draw(s).rounded_rectangle([px - 10, PY - 10, px + PW + 10, PY + PH + 10], 40,
+                                                fill=(255, 255, 255, 255))
+        _sombra_dif = s
     img.alpha_composite(_sombra_dif)
-    e = suave(ts / 0.4)
+    e = suave(ts / 0.35)
     for px, im in zip(PX, (dif.izq, dif.der)):
-        img.alpha_composite(im, (px, PY + int(30 * (1 - e))))
+        if e < 1:
+            im = im.copy()
+            im.putalpha(im.getchannel("A").point(lambda v: int(v * e)))
+        img.alpha_composite(im, (px, PY))
     if revela_ts is not None:
         d = ImageDraw.Draw(img, "RGBA")
         for k, (x, y, r) in enumerate(dif.marcas):
@@ -275,30 +375,28 @@ def pintar_diferencias(img, dif, ts, revela_ts=None):
                 continue
             rr = int(r * (1.4 - 0.4 * e))
             for px in PX:
-                d.ellipse([px + x - rr, PY + y - rr, px + x + rr, PY + y + rr], outline=(*AMARILLO, int(255 * e)),
-                          width=9)
+                d.ellipse([px + x - rr, PY + y - rr, px + x + rr, PY + y + rr], outline=(255, 40, 60, int(255 * e)),
+                          width=10)
 
 
 # ---------- guion ----------
-def guion(por_fase, n_dif, semilla):
+def guion(por_fase, n_dif, semilla, final):
     rnd = random.Random(semilla)
-    partes = [("titulo", None, 6.0), ("parte", 1, 2.6)]
+    partes = [("titulo", None, 5.0), ("parte", 1, 2.4)]
     niveles, difs = [], []
-    total_niv = len(FASES) * por_fase
-    for fi, (nombre, col, seg, cols, filas, parejas) in enumerate(FASES):
+    for fi, fase in enumerate(FASES):
         partes.append(("fase", fi, 2.0))
-        for k in rnd.sample(range(len(parejas)), por_fase):
-            b, dd, giro = parejas[k]
-            niveles.append(Rejilla(b, dd, giro, cols, filas, rnd.randrange(10 ** 6)))
+        for k in rnd.sample(range(len(fase[6])), por_fase):
+            niveles.append(Rejilla(fase[6][k], fase[3], fase[4], rnd.randrange(10 ** 6)))
             n = len(niveles)
-            partes += [("carta", (fi, n), CARTA), ("cuenta", (fi, n), seg), ("revela", (fi, n), REVELA)]
-    partes.append(("parte", 2, 2.6))
-    escenas = [ESCENAS[i % len(ESCENAS)] for i in rnd.sample(range(len(ESCENAS)), len(ESCENAS))]
+            partes += [("carta", (fi, n), CARTA), ("cuenta", (fi, n), fase[2]), ("revela", (fi, n), REVELA)]
+    partes.append(("parte", 2, 2.4))
+    orden = rnd.sample(range(len(ESCENAS)), len(ESCENAS))
     for k in range(n_dif):
-        difs.append(Diferencias(escenas[k % len(escenas)], rnd.randrange(10 ** 6)))
+        difs.append(Diferencias(ESCENAS[orden[k % len(orden)]], rnd.randrange(10 ** 6)))
         partes += [("dif", k, SEG_DIF), ("dif_revela", k, REVELA_DIF)]
-    partes.append(("fin", None, 8.0))
-    return partes, niveles, difs, total_niv
+    partes += [("fin", None, 7.0), ("pantalla_final", None, final)]
+    return partes, niveles, difs
 
 
 def cargar_mp3(nombre):
@@ -308,18 +406,19 @@ def cargar_mp3(nombre):
 
 
 def clave_musica(tipo, info):
-    if tipo in ("titulo", "fin"):
-        return tipo
+    if tipo == "titulo":
+        return "titulo"
+    if tipo in ("fin", "pantalla_final"):
+        return "fin"
     if tipo in ("dif", "dif_revela") or (tipo == "parte" and info == 2):
         return "p2"
     if tipo == "parte":
         return "p1"
     fase = info if tipo == "fase" else info[0]
-    return "p1" if fase == 0 else "p1b"
+    return "p1" if fase < 2 else "p1b"
 
 
 def musica_real(marcas, n):
-    """Una canción por bloque, seguida aunque cambie el tramo (si es la misma), con fundidos entre canciones."""
     tramos = []
     for tipo, info, t0, dur in marcas:
         c = clave_musica(tipo, info)
@@ -342,8 +441,8 @@ def musica_real(marcas, n):
     return out
 
 
-def render(salida, por_fase, n_dif, semilla):
-    partes, niveles, difs, total_niv = guion(por_fase, n_dif, semilla)
+def render(salida, por_fase, n_dif, semilla, final=20.0):
+    partes, niveles, difs = guion(por_fase, n_dif, semilla, final)
     total = sum(p[2] for p in partes)
     n_aud = int((total + 2) * TASA)
     pista = np.zeros(n_aud)
@@ -360,7 +459,7 @@ def render(salida, por_fase, n_dif, semilla):
         if tipo in ("parte", "fase"):
             poner(reels.whoosh(0.35, 0.12), t)
         elif tipo == "carta":
-            poner(reels.pop(0.08), t)
+            poner(reels.whoosh(0.25, 0.06), t)
         elif tipo == "cuenta":
             for s in range(int(dur)):
                 poner(retos.tic(s >= dur - 2, 0.07), t + s)
@@ -393,165 +492,198 @@ def render(salida, por_fase, n_dif, semilla):
             while i + 1 < len(marcas) and tg >= marcas[i + 1][2]:
                 i += 1
             tipo, info, t0, dur = marcas[i]
-            img = frame(tipo, info, tg - t0, dur, niveles, difs, total_niv)
-            if tipo in ("parte", "fase", "fin", "dif") and tg - t0 < 0.2:   # fundido corto entre bloques
-                img = Image.blend(Image.new("RGBA", (W, H), (0, 0, 0, 255)), img, (tg - t0) / 0.2)
+            img = frame(tipo, info, tg - t0, dur, niveles, difs)
             ff.stdin.write(img.convert("RGB").tobytes())
         ff.stdin.close()
         if ff.wait() != 0:
             sys.exit("ffmpeg falló")
-    print(f"OK {salida.name}: {total / 60:.1f} min, {total_niv} niveles + {len(difs)} imágenes de diferencias")
-    return niveles, difs
+    print(f"OK {salida.name}: {total / 60:.1f} min, {len(niveles)} niveles + {len(difs)} imágenes de diferencias")
+    return partes
 
 
-def frame(tipo, info, ts, dur, niveles, difs, total_niv):
+def frame(tipo, info, ts, dur, niveles, difs):
     if tipo == "titulo":
-        img = fondo("titulo")
-        # de fondo, una cuadrícula del juego, grande y desenfocada, que se mueve despacio
-        rej = niveles[len(niveles) // 2]
-        cap = rej.completa.crop((REJ_X, REJ_Y, REJ_X + REJ_W, REJ_Y + REJ_H))
-        cap = cap.resize((W + 200, int((W + 200) * REJ_H / REJ_W))).filter(ImageFilter.GaussianBlur(6))
-        cap.putalpha(cap.getchannel("A").point(lambda v: v * 0.22))
-        img.alpha_composite(cap, (-100 - int(ts * 12), -300 - int(ts * 8)))
+        img = fondo(ROJO)
         d = ImageDraw.Draw(img, "RGBA")
-        e1, e2, e3 = suave(ts / 0.6), suave((ts - 0.5) / 0.6), suave((ts - 1.2) / 0.6)
-        texto(d, (W // 2, 230), CANAL, 52, color=(255, 255, 255, int(220 * e1)), sombra=False)
-        d.line([W // 2 - 260 * e1, 280, W // 2 + 260 * e1, 280], fill=(*AMARILLO, int(255 * e1)), width=5)
-        texto(d, (W // 2, 420 + int(40 * (1 - e1))), "ENCUENTRA EL DISTINTO", 160,
+        mascota(img, W // 2, 175, max(10, int(95 * rebote(ts / 0.5))))
+        e1, e2, e3 = suave((ts - 0.3) / 0.5), suave((ts - 0.7) / 0.5), suave((ts - 1.2) / 0.5)
+        texto(d, (W // 2, 330), CANAL, 46, color=(255, 255, 255, int(230 * e1)), sombra=False)
+        texto(d, (W // 2, 455 + int(40 * (1 - e1))), "ENCUENTRA EL DIFERENTE", 150,
               color=(255, 255, 255, int(255 * e1)))
-        texto(d, (W // 2, 590 + int(40 * (1 - e2))), "Y BUSCA LAS DIFERENCIAS", 96,
-              color=(*AMARILLO, int(255 * e2)))
+        if e2 > 0:
+            pastilla(d, W // 2, 620 + int(30 * (1 - e2)), "EDICIÓN NAVIDAD", 92, VERDE, int(255 * e2))
         if e3 > 0:
-            pastilla(d, W // 2 - 330, 790, f"PARTE 1 · {total_niv} NIVELES", 50, (70, 90, 230), int(255 * e3))
-            pastilla(d, W // 2 + 330, 790, f"PARTE 2 · {len(difs)} IMÁGENES", 50, (220, 60, 140), int(255 * e3))
-        if ts > 2.6:
-            texto(d, (W // 2, 950), "Apunta tus aciertos y compáralos al final", 46,
-                  color=(255, 255, 255, int(200 * suave((ts - 2.6) / 0.6))), sombra=False)
-        if ts > dur - 0.4:
-            img = Image.blend(img, Image.new("RGBA", (W, H), (0, 0, 0, 255)), (ts - (dur - 0.4)) / 0.4)
+            pastilla(d, W // 2 - 400, 800, f"{len(niveles)} NIVELES · 4 DIFICULTADES", 46, BLANCO, int(255 * e3),
+                     texto_col=ROJO)
+            pastilla(d, W // 2 + 400, 800, f"+ {len(difs)} BUSCA LAS DIFERENCIAS", 46, BLANCO, int(255 * e3),
+                     texto_col=ROJO)
+        if ts > 2.0:
+            texto(d, (W // 2, 950), "Apunta tus aciertos: al final te decimos tu nivel", 46,
+                  color=(255, 255, 255, int(220 * suave((ts - 2.0) / 0.5))), sombra=False)
         return img
     if tipo == "parte":
-        img = fondo("titulo" if info == 1 else "azul")
+        img = fondo(ROJO if info == 1 else COLOR_P2)
         d = ImageDraw.Draw(img, "RGBA")
-        e = suave(ts / 0.5)
-        texto(d, (W // 2, 400), f"PARTE {info}", 90, color=(255, 255, 255, int(200 * e)), sombra=False)
-        titulo = "ENCUENTRA EL DISTINTO" if info == 1 else "BUSCA LAS 3 DIFERENCIAS"
-        texto(d, (W // 2, 540 + int(30 * (1 - e))), titulo, 150, color=(*AMARILLO, int(255 * e)))
-        sub = "Un emoji no es como los demás" if info == 1 else f"{SEG_DIF} segundos por imagen"
-        texto(d, (W // 2, 700), sub, 54, color=(255, 255, 255, int(220 * e)), sombra=False)
+        e = rebote(ts / 0.45)
+        mascota(img, W // 2, 260, 85)
+        texto(d, (W // 2, 440), f"PARTE {info}", 80, sombra=False)
+        titulo = "ENCUENTRA EL DIFERENTE" if info == 1 else "BUSCA LAS 3 DIFERENCIAS"
+        texto(d, (W // 2, 590), titulo, int(140 * (0.8 + 0.2 * e)), color=AMARILLO, borde=4)
+        sub = "Un emoji no es como los demás" if info == 1 else f"Tienes {SEG_DIF} segundos por imagen"
+        texto(d, (W // 2, 740), sub, 56, sombra=False)
         return img
     if tipo == "fase":
-        img = fondo(TONO_FASE[info])
+        nom, col, seg, _, _, est, _ = FASES[info]
+        img = fondo(col)
         d = ImageDraw.Draw(img, "RGBA")
-        e = suave(ts / 0.4)
-        nom, col = FASES[info][:2]
-        pastilla(d, W // 2, 500, nom, int(150 * (0.85 + 0.15 * e)), col)
-        texto(d, (W // 2, 700), f"{FASES[info][2]} segundos por nivel", 56, color=(255, 255, 255, int(220 * e)),
-              sombra=False)
+        e = rebote(ts / 0.45)
+        texto(d, (W // 2, 330), "DIFICULTAD", 70, sombra=False)
+        texto(d, (W // 2, 500), nom, int(220 * (0.75 + 0.25 * e)), borde=6)
+        estrellas(d, W // 2, 680, 46, est)
+        texto(d, (W // 2, 820), f"{seg} segundos por nivel", 56, sombra=False)
         return img
     if tipo in ("dif", "dif_revela"):
         dif = difs[info]
-        img = fondo("azul")
+        img = fondo(COLOR_P2)
         pintar_diferencias(img, dif, ts if tipo == "dif" else 1.0, ts if tipo == "dif_revela" else None)
         d = ImageDraw.Draw(img, "RGBA")
-        texto(d, (W // 2, 72), "BUSCA LAS 3 DIFERENCIAS", 78)
-        texto(d, (W // 2, 150), f"{dif.nombre} · IMAGEN {info + 1} DE {len(difs)}", 42,
-              color=(255, 255, 255, 200), sombra=False)
-        y = PY + PH + 55
         if tipo == "dif":
-            quedan = SEG_DIF - ts
-            x0, x1 = PX[0], PX[1] + PW
-            d.rounded_rectangle([x0, y - 9, x1, y + 9], 9, fill=(255, 255, 255, 45))
-            d.rounded_rectangle([x0, y - 9, x0 + (x1 - x0) * max(0.0, quedan / SEG_DIF), y + 9], 9,
-                                fill=AMARILLO if quedan <= 3 else BLANCO)
-            texto(d, (PX[1] + PW - 10, 72), f"{max(1, math.ceil(quedan))} s", 64,
-                  color=AMARILLO if quedan <= 3 else BLANCO, ancla="rm")
+            cabecera(img, d, None, info + 1, [("BUSCA LAS ", OSCURO), ("3 DIFERENCIAS", COLOR_P2)], COLOR_P2)
+            barra(d, SEG_DIF - ts, SEG_DIF)
         else:
-            texto(d, (W // 2, y), "¿LAS ENCONTRASTE TODAS?", 56, color=AMARILLO)
+            cabecera(img, d, None, info + 1, [("¡AQUÍ ESTABAN ", OSCURO), ("LAS 3", COLOR_P2), ("!", OSCURO)],
+                     COLOR_P2)
+            texto(d, (W // 2, BAR_Y - 5), "¿Cuántas encontraste? Suma 1 por cada una", 48)
         return img
     if tipo == "fin":
-        img = fondo("titulo")
+        img = fondo(ROJO)
         d = ImageDraw.Draw(img, "RGBA")
-        texto(d, (W // 2, 150), "¿CUÁNTOS ACIERTOS HAS TENIDO?", 100, color=AMARILLO)
-        maximo = total_niv + 3 * len(difs)
-        cortes = [maximo // 4, maximo // 2, (3 * maximo) // 4]
-        tramos = [(f"0 - {cortes[0]}", "BUENA VISTA", (90, 110, 160)),
-                  (f"{cortes[0] + 1} - {cortes[1]}", "OJO RÁPIDO", (46, 170, 110)),
-                  (f"{cortes[1] + 1} - {cortes[2]}", "VISTA DE ÁGUILA", (255, 140, 40)),
-                  (f"{cortes[2] + 1} - {maximo}", "GENIO VISUAL", (150, 70, 230))]
+        texto(d, (W // 2, 140), "¿CUÁNTOS ACIERTOS HAS TENIDO?", 96, color=AMARILLO, borde=4)
+        maximo = len(niveles) + 3 * len(difs)
+        c = [maximo // 4, maximo // 2, (3 * maximo) // 4]
+        tramos = [(f"0 - {c[0]}", "BUENA VISTA", (90, 110, 160)),
+                  (f"{c[0] + 1} - {c[1]}", "OJO RÁPIDO", (40, 170, 90)),
+                  (f"{c[1] + 1} - {c[2]}", "VISTA DE ÁGUILA", (30, 120, 220)),
+                  (f"{c[2] + 1} - {maximo}", "GENIO VISUAL", (125, 60, 205))]
         for j, (rango, nombre, col) in enumerate(tramos):
             e = suave((ts - 0.3 - j * 0.35) / 0.4)
             if e <= 0:
                 continue
-            y, dx = 330 + j * 150, int(80 * (1 - e))
-            d.rounded_rectangle([420 + dx, y - 58, W - 420 + dx, y + 58], 30, fill=(*col, int(235 * e)))
-            texto(d, (620 + dx, y), rango, 64, color=(255, 255, 255, int(255 * e)), sombra=False)
-            texto(d, (1160 + dx, y), nombre, 64, color=(255, 255, 255, int(255 * e)), sombra=False)
-        if ts > 2.2:
-            texto(d, (W // 2, 960), "Escribe tu puntuación en los comentarios · Suscríbete para el próximo reto", 46,
-                  color=(255, 255, 255, int(230 * suave((ts - 2.2) / 0.5))), sombra=False)
+            y, dx = 320 + j * 150, int(80 * (1 - e))
+            d.rounded_rectangle([420 + dx, y - 60, W - 420 + dx, y + 60], 32, fill=(*col, int(255 * e)),
+                                outline=(255, 255, 255, int(255 * e)), width=5)
+            estrellas(d, 560 + dx, y, 16, j + 1)
+            texto(d, (820 + dx, y), rango, 62, color=(255, 255, 255, int(255 * e)), sombra=False)
+            texto(d, (1240 + dx, y), nombre, 62, color=(255, 255, 255, int(255 * e)), sombra=False)
+        if ts > 2.0:
+            texto(d, (W // 2, 960), "Escribe tu puntuación en los comentarios", 52,
+                  color=(255, 255, 255, int(240 * suave((ts - 2.0) / 0.5))))
+        return img
+    if tipo == "pantalla_final":
+        # hueco para los elementos de pantalla final de YouTube: un vídeo (izquierda) y suscribirse (derecha)
+        img = fondo(VERDE)
+        d = ImageDraw.Draw(img, "RGBA")
+        texto(d, (W // 2, 140), "¡GRACIAS POR JUGAR!", 110, color=AMARILLO, borde=5)
+        texto(d, (W // 2, 250), "¿Te atreves con otro reto?", 58, sombra=False)
+        d.rounded_rectangle([180, 360, 1080, 866], 30, fill=(20, 95, 48), outline=BLANCO, width=6)
+        texto(d, (630, 613), "SIGUIENTE RETO", 70, color=(255, 255, 255, 200), sombra=False)
+        mascota(img, 1450, 560, 190)
+        texto(d, (1450, 830), "SUSCRÍBETE", 64, borde=3)
         return img
 
     fase, n = info
     rej = niveles[n - 1]
-    img = fondo(TONO_FASE[fase])
-    seg = FASES[fase][2]
+    col = FASES[fase][1]
+    img = fondo(col)
+    d = ImageDraw.Draw(img, "RGBA")
     if tipo == "carta":
-        img.alpha_composite(rej.panel)
-        d = ImageDraw.Draw(img, "RGBA")
-        e = suave(ts / 0.3)
-        texto(d, ((REJ_X * 2 + REJ_W) // 2, H // 2), f"NIVEL {n}", int(170 * (0.85 + 0.15 * e)),
-              color=(*FASES[fase][1], int(255 * e)), sombra=False)
-        columna(d, n, total_niv, fase)
+        e = rebote(ts / 0.4)
+        texto(d, (W // 2, 400), "NIVEL", 90, sombra=False)
+        texto(d, (W // 2, 570), str(n), int(260 * (0.7 + 0.3 * e)), borde=7)
+        estrellas(d, W // 2, 760, 40, FASES[fase][5])
+        texto(d, (W // 2, 870), FASES[fase][0], 64, sombra=False)
         return img
     if tipo == "cuenta":
         rej.entrada(img, ts)
         d = ImageDraw.Draw(img, "RGBA")
-        columna(d, n, total_niv, fase, seg - ts, seg)
+        cabecera(img, d, fase, n, [("BUSCA ", OSCURO), (rej.nombre, col), (" DIFERENTE", OSCURO)], col)
+        barra(d, FASES[fase][2] - ts, FASES[fase][2])
         return img
     img.alpha_composite(rej.revelada)
     d = ImageDraw.Draw(img, "RGBA")
     cx, cy = rej.centro(*rej.pos)
-    e = suave(ts / 0.35)
-    s = rej.dist.resize((int(rej.dist.width * (1 + 0.35 * e)), int(rej.dist.height * (1 + 0.35 * e))))
-    r = int(rej.celda * (0.95 - 0.15 * e))
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=AMARILLO, width=9)
+    e = rebote(ts / 0.4)
+    s = rej.dist.resize((max(1, int(rej.dist.width * (1 + 0.5 * e))), max(1, int(rej.dist.height * (1 + 0.5 * e)))))
+    r = int(rej.celda * (0.62 + 0.25 * e))
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(255, 40, 60), width=10)
     img.alpha_composite(s, (cx - s.width // 2, cy - s.height // 2))
     d = ImageDraw.Draw(img, "RGBA")
-    columna(d, n, total_niv, fase)
-    cxp = (PANEL_X + W) // 2
-    texto(d, (cxp, 620), "¡AQUÍ ESTABA!", 76, color=AMARILLO)
-    texto(d, (cxp, 720), "¿Lo viste? Suma 1", 48, sombra=False)
+    cabecera(img, d, fase, n, [(rej.era, col)], col)
+    texto(d, (W // 2, BAR_Y - 5), "¿Lo viste? Suma 1 punto", 48)
     return img
 
 
-def miniatura(niveles, destino):
-    """1280x720: a la izquierda la cuadrícula con el distinto rodeado; a la derecha el texto."""
-    rej = niveles[-1]
-    img = fondo("titulo")
-    img.alpha_composite(rej.completa)
-    img = img.resize((1280, 720), Image.LANCZOS)
-    k = 1280 / W
-    cx, cy = rej.centro(*rej.pos)
-    cx, cy = cx * k, cy * k
+def miniatura(destino):
+    """1280x720 al estilo de los más vistos: color vivo, título arriba, cuadrícula grande y el distinto a la vista."""
+    img = fondo(ROJO).resize((1280, 720))
     d = ImageDraw.Draw(img, "RGBA")
-    r = rej.celda * k * 0.95
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(235, 40, 60), width=9)
-    d.line([cx + r + 150, cy - r - 110, cx + r + 10, cy - r + 5], fill=(235, 40, 60), width=16)
-    d.polygon([(cx + r + 5, cy - r + 10), (cx + r + 60, cy - r - 8), (cx + r + 22, cy - r - 45)], fill=(235, 40, 60))
-    d.rectangle([820, 0, 1280, 720], fill=(10, 8, 30, 210))
-    texto(d, (1050, 160), "¿LO VES?", 110, color=AMARILLO, borde=6)
-    texto(d, (1050, 330), "SOLO EL 1%", 92, borde=6)
-    texto(d, (1050, 440), "LLEGA AL", 80, borde=5)
-    texto(d, (1050, 545), "FINAL", 110, color=(235, 40, 60), borde=6)
+    d.rectangle([0, 0, 1280, 118], fill=(255, 255, 255))
+    frase(d, 640, 62, [("ENCUENTRA ", OSCURO), ("A MAMÁ NOEL", ROJO)], 1220, 84)
+    d.rounded_rectangle([28, 138, 1252, 692], 30, fill=(255, 255, 255))
+    cols, filas, lado = 9, 4, 128
+    x0, y0 = 640 - cols * lado // 2, 140 + (552 - filas * lado) // 2
+    b, dist = sprite("🎅", 112), sprite("🤶", 112)
+    for c in range(cols):
+        for f in range(filas):
+            s = dist if (c, f) == (6, 2) else b
+            img.alpha_composite(s, (x0 + c * lado + (lado - s.width) // 2, y0 + f * lado + (lado - s.height) // 2))
+    d = ImageDraw.Draw(img, "RGBA")
+    d.rounded_rectangle([1010, 610, 1268, 710], 24, fill=VERDE, outline=BLANCO, width=5)
+    texto(d, (1139, 660), "NAVIDAD", 52, sombra=False)
+    d.rounded_rectangle([12, 610, 270, 710], 24, fill=(125, 60, 205), outline=BLANCO, width=5)
+    texto(d, (141, 660), "40 NIVELES", 44, sombra=False)
     img.convert("RGB").save(destino, quality=92)
+
+
+TITULO = "Encuentra el Diferente 🎄 Edición Navidad | Fácil, Medio, Difícil, Experto | Quiz de Emojis"
+DESCRIPCION = """🎄 ¡Bienvenido al reto de Navidad de Reto en 5! ¿Puedes encontrar el emoji diferente en los 40 niveles?
+
+En este quiz de emojis navideño hay 4 dificultades: fácil, medio, difícil y experto. Busca a Mamá Noel entre los Papá Noel, el reno raro, el regalo de otro color… y en la segunda parte, busca las 3 diferencias entre dos imágenes de Navidad.
+
+👀 Apunta tus aciertos y al final descubre tu nivel: buena vista, ojo rápido, vista de águila o genio visual.
+💬 Escribe tu puntuación en los comentarios y reta a tu familia y amigos.
+🔔 Suscríbete para no perderte el próximo reto.
+
+⏱ Capítulos
+0:00 Intro
+{capitulos}
+
+Música: Biblioteca de audio de YouTube.
+
+#EncuentraElDiferente #QuizDeEmojis #Navidad #BuscaLasDiferencias #RetoVisual #TestDeVista #Acertijos"""
+
+
+def textos(destino, partes):
+    t, caps = 0.0, []
+    for tipo, info, dur in partes:
+        m = f"{int(t // 60)}:{int(t % 60):02d}"
+        if tipo == "fase":
+            caps.append(f"{m} Nivel {FASES[info][0].lower()}")
+        elif tipo == "parte" and info == 2:
+            caps.append(f"{m} Parte 2: busca las 3 diferencias")
+        elif tipo == "fin":
+            caps.append(f"{m} ¿Cuántos aciertos has tenido?")
+        t += dur
+    destino.write_text(f"TÍTULO:\n{TITULO}\n\nDESCRIPCIÓN:\n" + DESCRIPCION.format(capitulos="\n".join(caps)),
+                       encoding="utf-8")
 
 
 if __name__ == "__main__":
     if "--muestra" in sys.argv:
-        niv, difs = render(SALIDA / "muestra.mp4", por_fase=2, n_dif=2, semilla=7)
-        miniatura(niv, SALIDA / "muestra_miniatura.jpg")
+        render(SALIDA / "muestra.mp4", por_fase=2, n_dif=2, semilla=7, final=6.0)
+        miniatura(SALIDA / "muestra_miniatura.jpg")
     else:
         num = int(sys.argv[1]) if len(sys.argv) > 1 else 1
-        niv, difs = render(SALIDA / f"largo_{num:02d}.mp4", por_fase=10, n_dif=10, semilla=100 + num)
-        miniatura(niv, SALIDA / f"largo_{num:02d}_miniatura.jpg")
+        partes = render(SALIDA / f"largo_{num:02d}.mp4", por_fase=10, n_dif=10, semilla=100 + num)
+        miniatura(SALIDA / f"largo_{num:02d}_miniatura.jpg")
+        textos(SALIDA / f"largo_{num:02d}.txt", partes)
