@@ -27,34 +27,35 @@ CANAL = "RETO EN 5"
 MASCOTA = "🦉"
 BLANCO, OSCURO = (255, 255, 255), (30, 30, 50)
 MUSICA = retos.BASE / "herramientas" / "musica"
-PISTAS = {"titulo": "a_huevo.mp3", "p1": "a_huevo.mp3", "p1b": "gran_sentimiento.mp3",
-          "p2": "trabaja_duro.mp3", "fin": "fin_de_la_noche.mp3"}
-
 # ---------- edición Navidad: (base, distinto, giro, qué buscar, qué era) ----------
-# distinto «tono:X» = el mismo emoji de otro color; «flip:X» = el mismo emoji dado la vuelta
-FACIL = [("🎄", "🎅", 0, "EL ÁRBOL", "¡ERA PAPÁ NOEL!"), ("⛄", "🐧", 0, "EL MUÑECO", "¡ERA UN PINGÜINO!"),
-         ("🎁", "🧦", 0, "EL REGALO", "¡ERA UN CALCETÍN!"), ("🔔", "⭐", 0, "LA CAMPANA", "¡ERA UNA ESTRELLA!"),
-         ("🍪", "🍩", 0, "LA GALLETA", "¡ERA UN DÓNUT!"), ("🦌", "🐻", 0, "EL RENO", "¡ERA UN OSO!"),
-         ("🧦", "🧤", 0, "EL CALCETÍN", "¡ERA UN GUANTE!"), ("🕯️", "🔔", 0, "LA VELA", "¡ERA UNA CAMPANA!"),
-         ("🍭", "🍬", 0, "LA PIRULETA", "¡ERA UN CARAMELO!"), ("⭐", "🌙", 0, "LA ESTRELLA", "¡ERA UNA LUNA!")]
-MEDIO = [("🎄", "🌲", 8, "EL ÁRBOL", "¡ERA UN PINO!"), ("⛄", "☃️", 8, "EL MUÑECO", "¡ERA OTRO MUÑECO!"),
+# distinto: «tonoN:X» = el mismo emoji con el color girado N grados; «flip:X» = dado la vuelta;
+#           «peq:X» = un poco más pequeño; «rot:X» = un poco girado
+# Fácil ya no es «un objeto cualquiera»: son parecidos; cada dificultad esconde el cambio un poco más.
+FACIL = [("🎄", "🌲", 8, "EL ÁRBOL", "¡ERA UN PINO!"), ("⛄", "☃️", 8, "EL MUÑECO", "¡ERA OTRO MUÑECO!"),
          ("🎅", "🤶", 8, "EL PAPÁ NOEL", "¡ERA MAMÁ NOEL!"), ("🔔", "🛎️", 8, "LA CAMPANA", "¡ERA UN TIMBRE!"),
          ("⭐", "🌟", 8, "LA ESTRELLA", "¡ESA BRILLABA!"), ("🎁", "📦", 8, "EL REGALO", "¡ERA UNA CAJA!"),
          ("🦌", "🐐", 8, "EL RENO", "¡ERA UNA CABRA!"), ("🕯️", "🪔", 8, "LA VELA", "¡ERA UNA LÁMPARA!"),
          ("🧣", "🧤", 8, "LA BUFANDA", "¡ERA UN GUANTE!"), ("🍪", "🥠", 8, "LA GALLETA", "¡ERA DE LA SUERTE!")]
-DIFICIL = [(e, "tono:" + e, 8, n, "¡ERA DE OTRO COLOR!") for e, n in
-           [("🎁", "EL REGALO"), ("🧦", "EL CALCETÍN"), ("🎄", "EL ÁRBOL"), ("🧣", "LA BUFANDA"),
-            ("🍭", "LA PIRULETA"), ("🔔", "LA CAMPANA"), ("🎀", "EL LAZO"), ("🕯️", "LA VELA"),
-            ("🍬", "EL CARAMELO"), ("🧤", "EL GUANTE")]]
-EXPERTO = [(e, "flip:" + e, 0, n, "¡ESTABA AL REVÉS!") for e, n in
+MEDIO = [(e, "tono20:" + e, 8, n, "¡ERA DE OTRO COLOR!") for e, n in
+         [("🎁", "EL REGALO"), ("🧦", "EL CALCETÍN"), ("🎄", "EL ÁRBOL"), ("🧣", "LA BUFANDA"),
+          ("🍭", "LA PIRULETA"), ("🔔", "LA CAMPANA"), ("🎀", "EL LAZO"), ("🎈", "EL GLOBO"),
+          ("🍬", "EL CARAMELO"), ("🧤", "EL GUANTE")]]
+DIFICIL = [(e, "flip:" + e, 14, n, "¡ESTABA AL REVÉS!") for e, n in
            [("🧦", "EL CALCETÍN"), ("🦌", "EL RENO"), ("🧤", "EL GUANTE"), ("🍭", "LA PIRULETA"),
             ("🍬", "EL CARAMELO"), ("🛷", "EL TRINEO"), ("🎺", "LA TROMPETA"), ("🐧", "EL PINGÜINO"),
             ("⛸️", "EL PATÍN"), ("🐕", "EL PERRO")]]
-# (nombre, color, segundos, columnas, filas, estrellas, parejas)
-FASES = [("FÁCIL", (40, 170, 90), 6, 10, 5, 1, FACIL),
-         ("MEDIO", (30, 120, 220), 7, 12, 6, 2, MEDIO),
-         ("DIFÍCIL", (225, 60, 60), 8, 14, 7, 3, DIFICIL),
-         ("EXPERTO", (125, 60, 205), 10, 16, 8, 4, EXPERTO)]
+EXPERTO = [("🎄", "peq:🎄", 0, "EL ÁRBOL", "¡ERA MÁS PEQUEÑO!"), ("🎁", "tono12:🎁", 0, "EL REGALO", "¡ERA DE OTRO COLOR!"),
+           ("🍭", "rot:🍭", 0, "LA PIRULETA", "¡ESTABA GIRADA!"), ("🔔", "peq:🔔", 0, "LA CAMPANA", "¡ERA MÁS PEQUEÑA!"),
+           ("🧦", "tono12:🧦", 0, "EL CALCETÍN", "¡ERA DE OTRO COLOR!"), ("🎅", "flip:🎅", 0, "EL PAPÁ NOEL",
+                                                                         "¡ESTABA AL REVÉS!"),
+           ("🦌", "rot:🦌", 0, "EL RENO", "¡ESTABA TORCIDO!"), ("⭐", "peq:⭐", 0, "LA ESTRELLA", "¡ERA MÁS PEQUEÑA!"),
+           ("🧣", "tono12:🧣", 0, "LA BUFANDA", "¡ERA DE OTRO COLOR!"), ("🍪", "flip:🍪", 0, "LA GALLETA",
+                                                                       "¡ESTABA AL REVÉS!")]
+# (nombre, color, segundos, columnas, filas, estrellas, parejas): menos tiempo y más emojis que antes
+FASES = [("FÁCIL", (40, 170, 90), 5, 12, 6, 1, FACIL),
+         ("MEDIO", (30, 120, 220), 6, 14, 7, 2, MEDIO),
+         ("DIFÍCIL", (225, 60, 60), 8, 16, 8, 3, DIFICIL),
+         ("EXPERTO", (125, 60, 205), 10, 18, 9, 4, EXPERTO)]
 SEG_DIF, REVELA_DIF = 20, 3.2
 CARTA, REVELA = 1.0, 2.0
 PANEL = (60, 185, 1860, 1000)          # caja blanca de la cuadrícula
@@ -74,11 +75,16 @@ def tono(img, grados):
 
 
 def variante(spec, lado):
-    if spec.startswith("tono:"):
-        return tono(sprite(spec[5:], lado), 130)
-    if spec.startswith("flip:"):
-        return ImageOps.mirror(sprite(spec[5:], lado))
-    return sprite(spec, lado)
+    efecto, _, e = spec.rpartition(":")
+    if efecto.startswith("tono"):
+        return tono(sprite(e, lado), int(efecto[4:]))
+    if efecto == "flip":
+        return ImageOps.mirror(sprite(e, lado))
+    if efecto == "peq":
+        return sprite(e, int(lado * 0.84))
+    if efecto == "rot":
+        return sprite(e, lado).rotate(-20, resample=Image.BICUBIC, expand=True)
+    return sprite(e, lado)
 
 
 # ---------- dibujo ----------
@@ -399,92 +405,115 @@ def guion(por_fase, n_dif, semilla, final):
     return partes, niveles, difs
 
 
+HZ = 44100                      # audio a calidad de CD y en estéreo (antes 22 kHz mono: sonaba apagado)
+LISTA = ["a_huevo.mp3", "gran_sentimiento.mp3", "trabaja_duro.mp3", "fuego_en_la_playa.mp3",
+         "fin_de_la_noche.mp3"]
+CRUCE = 2.0                     # segundos de fundido cruzado entre canciones
+
+
 def cargar_mp3(nombre):
-    crudo = subprocess.run([reels.FFMPEG, "-v", "error", "-i", str(MUSICA / nombre), "-f", "s16le", "-ac", "1",
-                            "-ar", str(TASA), "-"], capture_output=True, check=True).stdout
-    return np.frombuffer(crudo, dtype=np.int16).astype(float) / 32768
+    crudo = subprocess.run([reels.FFMPEG, "-v", "error", "-i", str(MUSICA / nombre), "-f", "s16le", "-ac", "2",
+                            "-ar", str(HZ), "-"], capture_output=True, check=True).stdout
+    s = np.frombuffer(crudo, dtype=np.int16).astype(np.float32).reshape(-1, 2) / 32768
+    sonido = np.nonzero(np.abs(s).max(axis=1) > 0.02)[0]          # sin el silencio del principio y del final
+    return s[sonido[0]:sonido[-1]]
 
 
-def clave_musica(tipo, info):
-    if tipo == "titulo":
-        return "titulo"
-    if tipo in ("fin", "pantalla_final"):
-        return "fin"
-    if tipo in ("dif", "dif_revela") or (tipo == "parte" and info == 2):
-        return "p2"
-    if tipo == "parte":
-        return "p1"
-    fase = info if tipo == "fase" else info[0]
-    return "p1" if fase < 2 else "p1b"
+def lista_musica(t0, t1, primera, cache):
+    """Canciones enteras, una detrás de otra con fundido cruzado: nunca se corta ni se repite un trozo en bucle."""
+    n = int((t1 - t0) * HZ)
+    out, pos, k = np.zeros((n, 2), np.float32), 0, primera
+    cruce = int(CRUCE * HZ)
+    while pos < n:
+        s = cache.setdefault(LISTA[k % len(LISTA)], None)
+        if s is None:
+            s = cache[LISTA[k % len(LISTA)]] = cargar_mp3(LISTA[k % len(LISTA)])
+        s = s.copy()
+        if pos > 0:
+            s[:cruce] *= np.linspace(0, 1, cruce)[:, None]
+        s[-cruce:] *= np.linspace(1, 0, cruce)[:, None]
+        m = min(len(s), n - pos)
+        out[pos:pos + m] += s[:m]
+        pos += len(s) - cruce
+        k += 1
+    fin = int(2.5 * HZ)
+    out[-fin:] *= np.linspace(1, 0, fin)[:, None]
+    return out, k
 
 
-def musica_real(marcas, n):
-    tramos = []
-    for tipo, info, t0, dur in marcas:
-        c = clave_musica(tipo, info)
-        if tramos and PISTAS[tramos[-1][0]] == PISTAS[c]:
-            tramos[-1][2] = t0 + dur
-        else:
-            tramos.append([c, t0, t0 + dur])
-    out, cache = np.zeros(n), {}
-    for c, t0, t1 in tramos:
-        nombre = PISTAS[c]
-        if nombre not in cache:
-            cache[nombre] = cargar_mp3(nombre)
-        s = cache[nombre]
-        i0, i1 = int(t0 * TASA), min(n, int((t1 + 0.5) * TASA))
-        trozo = np.tile(s, (i1 - i0) // len(s) + 1)[:i1 - i0].copy()
-        fade = int(0.5 * TASA)
-        trozo[:fade] *= np.linspace(0, 1, fade)
-        trozo[-fade:] *= np.linspace(1, 0, fade)
-        out[i0:i1] += trozo
-    return out
+def a_estereo(son, vol=1.0):
+    """Los efectos se generan a 22 kHz: se pasan a 44,1 kHz con interpolación y a los dos canales."""
+    son = np.asarray(son, dtype=np.float32)
+    x = np.interp(np.arange(int(len(son) * HZ / TASA)) * TASA / HZ, np.arange(len(son)), son)
+    return np.repeat((x * vol)[:, None], 2, axis=1).astype(np.float32)
+
+
+def guardar_wav(pista, ruta):
+    import wave
+    pista = pista / max(1e-6, np.abs(pista).max()) * 0.97
+    with wave.open(ruta, "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(HZ)
+        w.writeframes((pista * 32767).astype("<i2").tobytes())
 
 
 def render(salida, por_fase, n_dif, semilla, final=20.0):
     partes, niveles, difs = guion(por_fase, n_dif, semilla, final)
     total = sum(p[2] for p in partes)
-    n_aud = int((total + 2) * TASA)
-    pista = np.zeros(n_aud)
+    n_aud = int((total + 1) * HZ)
+    efectos = np.zeros((n_aud, 2), np.float32)
 
-    def poner(son, t):
-        son = np.asarray(son, dtype=float)
-        i = int(t * TASA)
+    def poner(son, t, vol=1.0):
+        son = a_estereo(son, vol)
+        i = int(t * HZ)
         k = min(len(son), n_aud - i)
         if k > 0:
-            pista[i:i + k] += son[:k]
+            efectos[i:i + k] += son[:k]
 
-    marcas, t = [], 0.0
+    marcas, t, t_p2 = [], 0.0, None
     for tipo, info, dur in partes:
         if tipo in ("parte", "fase"):
-            poner(reels.whoosh(0.35, 0.12), t)
+            poner(reels.whoosh(0.35, 0.12), t, 2.2)
+            if tipo == "parte" and info == 2:
+                t_p2 = t
         elif tipo == "carta":
-            poner(reels.whoosh(0.25, 0.06), t)
+            poner(reels.whoosh(0.25, 0.06), t, 2.2)
         elif tipo == "cuenta":
             for s in range(int(dur)):
-                poner(retos.tic(s >= dur - 2, 0.07), t + s)
+                poner(retos.tic(s >= dur - 3, 0.07), t + s, 2.2)
         elif tipo in ("revela", "dif_revela"):
             for k in range(3 if tipo == "dif_revela" else 1):
-                poner(reels.ding(0.09), t + k * 0.6)
+                poner(reels.ding(0.09), t + k * 0.6, 2.5)
         marcas.append((tipo, info, t, dur))
         t += dur
-    mus = musica_real(marcas, n_aud)
-    gan = np.full(n_aud, 0.8)
+    # música: una tanda de canciones para la parte 1 y otra que arranca con canción nueva en la parte 2
+    cache = {}
+    mus = np.zeros((n_aud, 2), np.float32)
+    a, siguiente = lista_musica(0, t_p2 + 0.6, 0, cache)
+    mus[:len(a)] += a
+    b, _ = lista_musica(t_p2, total, siguiente, cache)
+    b[:int(0.6 * HZ)] *= np.linspace(0, 1, int(0.6 * HZ))[:, None]
+    i = int(t_p2 * HZ)
+    mus[i:i + len(b)] += b[:n_aud - i]
+    # la música baja un poco mientras se busca y sube en las soluciones y las transiciones
+    gan = np.full(n_aud, 0.62, np.float32)
     for tipo, info, t0, dur in marcas:
         if tipo in ("cuenta", "dif"):
-            gan[int(t0 * TASA):int((t0 + dur) * TASA)] = 0.62
-    gan = np.convolve(gan, np.ones(int(0.2 * TASA)) / int(0.2 * TASA), mode="same")
-    pista += mus * gan
+            gan[int(t0 * HZ):int((t0 + dur) * HZ)] = 0.45
+    k = int(0.25 * HZ)
+    gan = np.convolve(gan, np.ones(k, np.float32) / k, mode="same")
+    pista = mus * gan[:, None] + efectos
 
     salida.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         wav = f"{tmp}/a.wav"
-        reels.guardar_wav(pista.tolist(), wav)
+        guardar_wav(pista, wav)
         ff = subprocess.Popen([reels.FFMPEG, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
                                "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav, "-map", "0:v", "-map", "1:a",
-                               "-af", f"loudnorm=I={reels.LUFS}:TP=-1.5:LRA=11", "-c:v", "libx264", "-preset",
-                               "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
-                               "-ar", "44100", "-t", f"{total:.2f}", "-movflags", "+faststart", str(salida)],
+                               "-af", "alimiter=limit=0.89:level=false", "-c:v", "libx264", "-preset",
+                               "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k",
+                               "-ar", str(HZ), "-t", f"{total:.2f}", "-movflags", "+faststart", str(salida)],
                               stdin=subprocess.PIPE)
         i = 0
         for n in range(int(total * FPS)):
