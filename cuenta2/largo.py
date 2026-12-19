@@ -273,6 +273,65 @@ ESCENAS = [("NOCHE DE NAVIDAD", (15, 25, 75), (60, 85, 165), (236, 242, 252), ["
            ("PUEBLO NEVADO", (110, 165, 230), (200, 225, 250), (238, 244, 255), ["☁️", "🐦", "⭐", "❄️", "🎈"],
             ["🏠", "🏡", "⛪", "🌲", "⛄", "🦌", "🛷", "🧤", "🐕", "🎄", "🏘️", "🦊", "🐈", "⛸️"])]
 NO_COLOR = {"⛄", "☁️", "❄️", "🥛", "🌙"}       # casi blancos: cambiarles el color no se notaría
+
+# ---------- edición 2: Especial Nochebuena (todo distinto de la 1, y la última fase es «IMPOSIBLE») ----------
+FACIL2 = [("🐻", "🧸", 8, "EL OSO", "¡ERA UN PELUCHE!"), ("🧁", "🍰", 8, "LA MAGDALENA", "¡ERA UN PASTEL!"),
+          ("🎆", "🎇", 8, "EL FUEGO ARTIFICIAL", "¡ERA UNA BENGALA!"), ("🍊", "🍑", 8, "LA MANDARINA",
+                                                                       "¡ERA UN MELOCOTÓN!"),
+          ("🎉", "🎊", 8, "EL PETARDO", "¡ERA CONFETI!"), ("🍩", "🥯", 8, "EL DÓNUT", "¡ERA UN BAGEL!"),
+          ("🦊", "🐺", 8, "EL ZORRO", "¡ERA UN LOBO!"), ("🕰️", "⏰", 8, "EL RELOJ", "¡ERA UN DESPERTADOR!"),
+          ("🍇", "🫐", 8, "EL RACIMO", "¡ERAN ARÁNDANOS!"), ("👼", "🧚", 8, "EL ANGELITO", "¡ERA UN HADA!")]
+MEDIO2 = [(e, "tono20:" + e, 8, n, "¡ERA DE OTRO COLOR!") for e, n in
+          [("🧸", "EL OSITO"), ("🍓", "LA FRESA"), ("🧁", "LA MAGDALENA"), ("👑", "LA CORONA"),
+           ("🎂", "LA TARTA"), ("🍇", "EL RACIMO"), ("🍩", "EL DÓNUT"), ("🪅", "LA PIÑATA"),
+           ("🛍️", "LA BOLSA"), ("🎊", "EL CONFETI")]]
+DIFICIL2 = [(e, "flip:" + e, 14, n, "¡ESTABA AL REVÉS!") for e, n in
+            [("🐈", "EL GATO"), ("🚂", "EL TREN"), ("🪁", "LA COMETA"), ("🎷", "EL SAXOFÓN"),
+             ("🍗", "EL MUSLITO"), ("🦆", "EL PATO"), ("🐿️", "LA ARDILLA"), ("🍾", "EL CHAMPÁN"),
+             ("🎸", "LA GUITARRA"), ("🔦", "LA LINTERNA")]]
+IMPOSIBLE2 = [("🧸", "peq:🧸", 0, "EL OSITO", "¡ERA MÁS PEQUEÑO!"), ("🎂", "tono10:🎂", 0, "LA TARTA",
+                                                                    "¡ERA DE OTRO COLOR!"),
+              ("🎷", "rot:🎷", 0, "EL SAXOFÓN", "¡ESTABA GIRADO!"), ("🍇", "peq:🍇", 0, "EL RACIMO",
+                                                                    "¡ERA MÁS PEQUEÑO!"),
+              ("👑", "tono10:👑", 0, "LA CORONA", "¡ERA DE OTRO COLOR!"), ("🐈", "flip:🐈", 0, "EL GATO",
+                                                                         "¡ESTABA AL REVÉS!"),
+              ("🚂", "rot:🚂", 0, "EL TREN", "¡ESTABA TORCIDO!"), ("🍓", "peq:🍓", 0, "LA FRESA", "¡ERA MÁS PEQUEÑA!"),
+              ("🧁", "tono10:🧁", 0, "LA MAGDALENA", "¡ERA DE OTRO COLOR!"), ("🦆", "flip:🦆", 0, "EL PATO",
+                                                                            "¡ESTABA AL REVÉS!")]
+ESCENAS2 = [("CENA DE NOCHEBUENA", (95, 30, 40), (150, 60, 60), (205, 165, 120), ["🕯️", "⭐", "🔔", "🎀", "🌟"],
+             ["🍗", "🍷", "🥂", "🍾", "🧀", "🥖", "🍇", "🍰", "🎂", "🍪", "🍊", "🥧", "🍤", "🍞"]),
+            ("FIESTA DE FIN DE AÑO", (25, 15, 60), (80, 40, 130), (60, 35, 95), ["🎆", "🎇", "🌙", "⭐", "🎈"],
+             ["🎉", "🎊", "🥳", "🍾", "🥂", "🎩", "👑", "🎁", "🎵", "🍇", "🕛", "🎶", "💃", "🕺"]),
+            ("BOSQUE DE INVIERNO", (120, 175, 220), (205, 228, 248), (240, 246, 255), ["☁️", "🦅", "⭐", "❄️", "🐦"],
+             ["🌲", "🦊", "🐺", "🦌", "🐿️", "🦉", "🐻", "🐇", "🍄", "🌳", "⛺", "🔥", "🌰", "🐾"])]
+NO_COLOR |= {"🕛", "🐇", "🎩", "🎵", "🎶"}
+EDICION = "EDICIÓN NAVIDAD"
+MINI = ("A MAMÁ NOEL", "🎅", "🤶", ROJO, "NAVIDAD", VERDE)
+
+
+def usar_edicion(num):
+    """La 2 cambia todos los emojis, escenas, textos, miniatura y el orden de la música."""
+    global FASES, ESCENAS, EDICION, MINI, TITULO, DESCRIPCION, LISTA
+    if num != 2:
+        return
+    FASES = [("FÁCIL", (40, 170, 90), 5, 12, 6, 1, FACIL2),
+             ("MEDIO", (30, 120, 220), 6, 14, 7, 2, MEDIO2),
+             ("DIFÍCIL", (225, 60, 60), 8, 16, 8, 3, DIFICIL2),
+             ("IMPOSIBLE", (125, 60, 205), 10, 18, 9, 4, IMPOSIBLE2)]
+    ESCENAS = ESCENAS2
+    EDICION = "ESPECIAL NOCHEBUENA"
+    MINI = ("EL PELUCHE", "🐻", "🧸", (30, 120, 220), "IMPOSIBLE", (125, 60, 205))
+    LISTA = LISTA[2:] + LISTA[:2]
+    TITULO = "Encuentra el Diferente 🎅 Especial Nochebuena | Fácil, Medio, Difícil, IMPOSIBLE | Quiz de Emojis"
+    DESCRIPCION = DESCRIPCION.replace(
+        "🎄 ¡Bienvenido al reto de Navidad de Reto en 5!", "🎅 ¡Llega el especial de Nochebuena de Reto en 5!").replace(
+        "4 dificultades: fácil, medio, difícil y experto. Busca a Mamá Noel entre los Papá Noel, el reno raro, "
+        "el regalo de otro color…", "4 dificultades: fácil, medio, difícil e IMPOSIBLE. Busca el peluche entre los "
+        "osos, el gato al revés, la tarta de otro color…").replace(
+        "dos imágenes de Navidad.", "dos imágenes: la cena de Nochebuena, la fiesta de fin de año y el bosque "
+        "de invierno.").replace("#Navidad", "#Navidad #Nochebuena")
+
+
 PW, PH = 880, 760
 PX = [(W // 2 - PW - 30), (W // 2 + 30)]
 PY = 200
@@ -540,7 +599,7 @@ def frame(tipo, info, ts, dur, niveles, difs):
         texto(d, (W // 2, 455 + int(40 * (1 - e1))), "ENCUENTRA EL DIFERENTE", 150,
               color=(255, 255, 255, int(255 * e1)))
         if e2 > 0:
-            pastilla(d, W // 2, 620 + int(30 * (1 - e2)), "EDICIÓN NAVIDAD", 92, VERDE, int(255 * e2))
+            pastilla(d, W // 2, 620 + int(30 * (1 - e2)), EDICION, 92, VERDE, int(255 * e2))
         if e3 > 0:
             pastilla(d, W // 2 - 400, 800, f"{len(niveles)} NIVELES · 4 DIFICULTADES", 46, BLANCO, int(255 * e3),
                      texto_col=ROJO)
@@ -654,21 +713,22 @@ def frame(tipo, info, ts, dur, niveles, difs):
 
 def miniatura(destino):
     """1280x720 al estilo de los más vistos: color vivo, título arriba, cuadrícula grande y el distinto a la vista."""
-    img = fondo(ROJO).resize((1280, 720))
+    busca, base, distinto, color, etiqueta, col_et = MINI
+    img = fondo(color).resize((1280, 720))
     d = ImageDraw.Draw(img, "RGBA")
     d.rectangle([0, 0, 1280, 118], fill=(255, 255, 255))
-    frase(d, 640, 62, [("ENCUENTRA ", OSCURO), ("A MAMÁ NOEL", ROJO)], 1220, 84)
+    frase(d, 640, 62, [("ENCUENTRA ", OSCURO), (busca, color)], 1220, 84)
     d.rounded_rectangle([28, 138, 1252, 692], 30, fill=(255, 255, 255))
     cols, filas, lado = 9, 4, 128
     x0, y0 = 640 - cols * lado // 2, 140 + (552 - filas * lado) // 2
-    b, dist = sprite("🎅", 112), sprite("🤶", 112)
+    b, dist = sprite(base, 112), sprite(distinto, 112)
     for c in range(cols):
         for f in range(filas):
             s = dist if (c, f) == (6, 2) else b
             img.alpha_composite(s, (x0 + c * lado + (lado - s.width) // 2, y0 + f * lado + (lado - s.height) // 2))
     d = ImageDraw.Draw(img, "RGBA")
-    d.rounded_rectangle([1010, 610, 1268, 710], 24, fill=VERDE, outline=BLANCO, width=5)
-    texto(d, (1139, 660), "NAVIDAD", 52, sombra=False)
+    d.rounded_rectangle([1010, 610, 1268, 710], 24, fill=col_et, outline=BLANCO, width=5)
+    texto(d, (1139, 660), etiqueta, 52, sombra=False)
     d.rounded_rectangle([12, 610, 270, 710], 24, fill=(125, 60, 205), outline=BLANCO, width=5)
     texto(d, (141, 660), "40 NIVELES", 44, sombra=False)
     img.convert("RGB").save(destino, quality=92)
@@ -708,11 +768,14 @@ def textos(destino, partes):
 
 
 if __name__ == "__main__":
+    ed = int(sys.argv[sys.argv.index("--ed") + 1]) if "--ed" in sys.argv else 1
+    usar_edicion(ed)
     if "--muestra" in sys.argv:
         render(SALIDA / "muestra.mp4", por_fase=2, n_dif=2, semilla=7, final=6.0)
         miniatura(SALIDA / "muestra_miniatura.jpg")
     else:
-        num = int(sys.argv[1]) if len(sys.argv) > 1 else 1
+        num = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 1
+        usar_edicion(num)
         partes = render(SALIDA / f"largo_{num:02d}.mp4", por_fase=10, n_dif=10, semilla=100 + num)
         miniatura(SALIDA / f"largo_{num:02d}_miniatura.jpg")
         textos(SALIDA / f"largo_{num:02d}.txt", partes)
