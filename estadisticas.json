@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-19 06:52 UTC",
+ "generado": "2026-12-19 07:02 UTC",
  "perfil": {
   "id": "17841464974555361",
   "followers_count": 0,
@@ -16,7 +16,14 @@
    "enlace": "https://www.instagram.com/p/DhGqKCCDYxb/",
    "me_gusta": 0,
    "comentarios": 0,
-   "aviso": "views: (#10) Application does not have permission for this action"
+   "views": 0,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saved": 0,
+   "total_interactions": 0,
+   "aviso": null
   },
   {
    "fecha": "2026-12-18T14:57:35+0000",
@@ -25,7 +32,16 @@
    "enlace": "https://www.instagram.com/reel/DhGBQY0he9t/",
    "me_gusta": 4,
    "comentarios": 0,
-   "aviso": "views: (#10) Application does not have permission for this action"
+   "views": 115,
+   "reach": 109,
+   "likes": 4,
+   "comments": 0,
+   "shares": 0,
+   "saved": 1,
+   "total_interactions": 5,
+   "ig_reels_avg_watch_time": 4872,
+   "ig_reels_video_view_total_time": 536001,
+   "aviso": null
   },
   {
    "fecha": "2026-12-18T08:37:15+0000",
@@ -34,7 +50,16 @@
    "enlace": "https://www.instagram.com/reel/DhFVvB6B0J7/",
    "me_gusta": 1,
    "comentarios": 0,
-   "aviso": "views: (#10) Application does not have permission for this action"
+   "views": 158,
+   "reach": 135,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "saved": 0,
+   "total_interactions": 1,
+   "ig_reels_avg_watch_time": 5786,
+   "ig_reels_video_view_total_time": 804346,
+   "aviso": null
   },
   {
    "fecha": "2026-12-17T04:07:56+0000",
@@ -43,7 +68,14 @@
    "enlace": "https://www.instagram.com/p/DhCSKOPjUMT/",
    "me_gusta": 1,
    "comentarios": 0,
-   "aviso": "views: (#10) Application does not have permission for this action"
+   "views": 0,
+   "reach": 0,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "saved": 0,
+   "total_interactions": 1,
+   "aviso": null
   }
  ]
 }
