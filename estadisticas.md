@@ -1,4 +1,6 @@
-# Estadísticas — 2026-12-19 06:46 UTC
+# Estadísticas — 2026-12-19 06:52 UTC
+
+Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: instagram_basic, instagram_content_publish, public_profile.
 
 @menteenclaro4: 0 seguidores, 4 publicaciones
 
