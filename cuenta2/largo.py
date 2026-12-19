@@ -305,6 +305,36 @@ ESCENAS2 = [("CENA DE NOCHEBUENA", (95, 30, 40), (150, 60, 60), (205, 165, 120),
             ("BOSQUE DE INVIERNO", (120, 175, 220), (205, 228, 248), (240, 246, 255), ["☁️", "🦅", "⭐", "❄️", "🐦"],
              ["🌲", "🦊", "🐺", "🦌", "🐿️", "🦉", "🐻", "🐇", "🍄", "🌳", "⛺", "🔥", "🌰", "🐾"])]
 NO_COLOR |= {"🕛", "🐇", "🎩", "🎵", "🎶"}
+
+# ---------- edición 3: Especial Año Nuevo ----------
+FACIL3 = [("🕛", "🕐", 8, "EL RELOJ", "¡MARCABA LA UNA!"), ("🥂", "🍻", 8, "EL BRINDIS", "¡ERAN JARRAS!"),
+          ("🍇", "🍒", 8, "EL RACIMO", "¡ERAN CEREZAS!"), ("🌕", "🌝", 8, "LA LUNA", "¡TENÍA CARA!"),
+          ("🍾", "🍶", 8, "LA BOTELLA", "¡ERA SAKE!"), ("🌟", "✨", 8, "LA ESTRELLA", "¡ERAN CHISPAS!"),
+          ("🥳", "🤩", 8, "LA CARITA", "¡TENÍA ESTRELLAS!"), ("🍀", "☘️", 8, "EL TRÉBOL", "¡TENÍA 3 HOJAS!"),
+          ("🐇", "🐰", 8, "EL CONEJO", "¡ERA SU CARITA!"), ("🎵", "🎶", 8, "LA NOTA", "¡ERAN MÁS NOTAS!")]
+MEDIO3 = [(e, "tono20:" + e, 8, n, "¡ERA DE OTRO COLOR!") for e, n in
+          [("🧨", "EL PETARDO"), ("🎯", "LA DIANA"), ("🏆", "EL TROFEO"), ("💎", "EL DIAMANTE"),
+           ("🍒", "LA CEREZA"), ("🍉", "LA SANDÍA"), ("🧃", "EL ZUMO"), ("🎒", "LA MOCHILA"),
+           ("📕", "EL LIBRO"), ("🥗", "LA ENSALADA")]]
+DIFICIL3 = [(e, "flip:" + e, 14, n, "¡ESTABA AL REVÉS!") for e, n in
+            [("🚀", "EL COHETE"), ("🚴", "EL CICLISTA"), ("🏃", "EL CORREDOR"), ("📣", "EL MEGÁFONO"),
+             ("🦒", "LA JIRAFA"), ("🐢", "LA TORTUGA"), ("🛵", "LA MOTO"), ("✈️", "EL AVIÓN"),
+             ("🔑", "LA LLAVE"), ("🥕", "LA ZANAHORIA")]]
+IMPOSIBLE3 = [("🏆", "peq:🏆", 0, "EL TROFEO", "¡ERA MÁS PEQUEÑO!"), ("💎", "tono10:💎", 0, "EL DIAMANTE",
+                                                                     "¡ERA DE OTRO COLOR!"),
+              ("🚀", "rot:🚀", 0, "EL COHETE", "¡ESTABA GIRADO!"), ("🍀", "peq:🍀", 0, "EL TRÉBOL", "¡ERA MÁS PEQUEÑO!"),
+              ("🧨", "tono10:🧨", 0, "EL PETARDO", "¡ERA DE OTRO COLOR!"), ("🐢", "flip:🐢", 0, "LA TORTUGA",
+                                                                           "¡ESTABA AL REVÉS!"),
+              ("🔑", "rot:🔑", 0, "LA LLAVE", "¡ESTABA TORCIDA!"), ("🍒", "peq:🍒", 0, "LA CEREZA", "¡ERA MÁS PEQUEÑA!"),
+              ("🎯", "tono10:🎯", 0, "LA DIANA", "¡ERA DE OTRO COLOR!"), ("🦒", "flip:🦒", 0, "LA JIRAFA",
+                                                                       "¡ESTABA AL REVÉS!")]
+ESCENAS3 = [("CAMPANADAS EN LA PLAZA", (20, 20, 55), (55, 45, 110), (120, 110, 130), ["🎆", "🎇", "🌙", "⭐", "✨"],
+             ["🕛", "🍇", "🥂", "🔔", "🏛️", "🧣", "🧤", "🎈", "📸", "🍾", "🕺", "💃", "🎺", "🐕"]),
+            ("PROPÓSITOS DE AÑO NUEVO", (60, 130, 90), (140, 200, 150), (235, 225, 200), ["☀️", "☁️", "🐦", "🎯", "⭐"],
+             ["🏋️", "📚", "🥗", "🍎", "🚴", "🧘", "📝", "💪", "🎸", "✈️", "🥕", "🏃", "💧", "🎒"]),
+            ("NIEVE EN LA MONTAÑA", (90, 140, 200), (190, 215, 240), (245, 248, 255), ["☁️", "🦅", "⭐", "❄️", "🌙"],
+             ["🏔️", "🦊", "🏂", "⛄", "🌲", "🛷", "🧤", "🧣", "☕", "🏠", "🐧", "🦌", "🔥", "🎿"])]
+NO_COLOR |= {"☕", "📝", "🏛️", "🏔️"}
 EDICION = "EDICIÓN NAVIDAD"
 MINI = ("A MAMÁ NOEL", "🎅", "🤶", ROJO, "NAVIDAD", VERDE)
 
@@ -312,6 +342,25 @@ MINI = ("A MAMÁ NOEL", "🎅", "🤶", ROJO, "NAVIDAD", VERDE)
 def usar_edicion(num):
     """La 2 cambia todos los emojis, escenas, textos, miniatura y el orden de la música."""
     global FASES, ESCENAS, EDICION, MINI, TITULO, DESCRIPCION, LISTA
+    if num == 3:
+        FASES = [("FÁCIL", (40, 170, 90), 5, 12, 6, 1, FACIL3),
+                 ("MEDIO", (30, 120, 220), 6, 14, 7, 2, MEDIO3),
+                 ("DIFÍCIL", (225, 60, 60), 8, 16, 8, 3, DIFICIL3),
+                 ("IMPOSIBLE", (125, 60, 205), 10, 18, 9, 4, IMPOSIBLE3)]
+        ESCENAS = ESCENAS3
+        EDICION = "ESPECIAL AÑO NUEVO"
+        MINI = ("EL RELOJ", "🕛", "🕐", (215, 140, 20), "AÑO NUEVO", ROJO)
+        LISTA = LISTA[4:] + LISTA[:4]
+        TITULO = "Encuentra el Diferente 🥂 Especial Año Nuevo | Fácil, Medio, Difícil, IMPOSIBLE | Quiz de Emojis"
+        DESCRIPCION = DESCRIPCION.replace(
+            "🎄 ¡Bienvenido al reto de Navidad de Reto en 5!", "🥂 ¡Despide el año con el reto de Año Nuevo de Reto en 5!"
+        ).replace("quiz de emojis navideño", "quiz de emojis de Año Nuevo").replace(
+            "4 dificultades: fácil, medio, difícil y experto. Busca a Mamá Noel entre los Papá Noel, el reno raro, "
+            "el regalo de otro color…", "4 dificultades: fácil, medio, difícil e IMPOSIBLE. Busca el reloj que marca "
+            "la una, el trébol de la suerte, el cohete al revés…").replace(
+            "dos imágenes de Navidad.", "dos imágenes: las campanadas en la plaza, los propósitos de año nuevo y la "
+            "nieve en la montaña.").replace("#Navidad", "#AñoNuevo #Nochevieja")
+        return
     if num != 2:
         return
     FASES = [("FÁCIL", (40, 170, 90), 5, 12, 6, 1, FACIL2),
