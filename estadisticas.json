@@ -1,14 +1,32 @@
 {
- "generado": "2026-12-21 13:49 UTC",
+ "generado": "2026-12-21 15:26 UTC",
  "perfil": {
   "id": "17841464974555361",
   "followers_count": 0,
-  "media_count": 11,
+  "media_count": 12,
   "username": "menteenclaro4"
  },
  "error_perfil": null,
  "error_medias": null,
  "publicaciones": [
+  {
+   "fecha": "2026-12-21T14:42:38+0000",
+   "tipo": "reel",
+   "texto": "Comparas tus días normales con los mejores momentos de los d",
+   "enlace": "https://www.instagram.com/reel/DhNt7PKIIF0/",
+   "me_gusta": 1,
+   "comentarios": 0,
+   "views": 96,
+   "reach": 2,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "saved": 0,
+   "total_interactions": 1,
+   "ig_reels_avg_watch_time": 4220,
+   "ig_reels_video_view_total_time": 8441,
+   "aviso": null
+  },
   {
    "fecha": "2026-12-21T09:21:32+0000",
    "tipo": "reel",
@@ -16,15 +34,15 @@
    "enlace": "https://www.instagram.com/reel/DhNJL2DhjWL/",
    "me_gusta": 0,
    "comentarios": 0,
-   "views": 26,
-   "reach": 26,
+   "views": 27,
+   "reach": 28,
    "likes": 0,
    "comments": 0,
    "shares": 0,
    "saved": 0,
    "total_interactions": 0,
-   "ig_reels_avg_watch_time": 1493,
-   "ig_reels_video_view_total_time": 35841,
+   "ig_reels_avg_watch_time": 1510,
+   "ig_reels_video_view_total_time": 39268,
    "aviso": null
   },
   {
