@@ -1,11 +1,12 @@
-# Estadísticas — 2026-12-21 06:52 UTC
+# Estadísticas — 2026-12-21 09:21 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
-@menteenclaro4: 0 seguidores, 10 publicaciones
+@menteenclaro4: 0 seguidores, 11 publicaciones
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 09:21 | reel | Llevas años estudiando de la forma que menos funciona. No es | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 |
 | 2026-12-20 21:24 | carousel_album | Parece que va al revés, pero pedir un pequeño favor puede ha | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | 2026-12-20 14:26 | reel | Cada «sí» que no quieres es un «no» a ti 🔋 | 116 | 107 | 2 | 0 | 0 | 0 | 6.2 |
 | 2026-12-20 08:34 | reel | Parece que va al revés, pero pedir un pequeño favor puede ha | 118 | 98 | 0 | 0 | 0 | 1 | 6.3 |
