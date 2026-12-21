@@ -1,4 +1,4 @@
-# Estadísticas — 2026-12-21 17:18 UTC
+# Estadísticas — 2026-12-21 18:27 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
@@ -6,8 +6,8 @@ Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_sh
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-21 14:42 | reel | Comparas tus días normales con los mejores momentos de los d | 119 | 106 | 3 | 0 | 0 | 1 | 6.7 |
-| 2026-12-21 09:21 | reel | Llevas años estudiando de la forma que menos funciona. No es | 40 | 37 | 0 | 0 | 0 | 0 | 1.8 |
+| 2026-12-21 14:42 | reel | Comparas tus días normales con los mejores momentos de los d | 119 | 107 | 3 | 0 | 0 | 1 | 6.7 |
+| 2026-12-21 09:21 | reel | Llevas años estudiando de la forma que menos funciona. No es | 42 | 39 | 0 | 0 | 0 | 0 | 1.8 |
 | 2026-12-20 21:24 | carousel_album | Parece que va al revés, pero pedir un pequeño favor puede ha | 0 | 0 | 0 | 0 | 0 | 0 |  |
 | 2026-12-20 14:26 | reel | Cada «sí» que no quieres es un «no» a ti 🔋 | 116 | 107 | 2 | 0 | 0 | 0 | 6.2 |
 | 2026-12-20 08:34 | reel | Parece que va al revés, pero pedir un pequeño favor puede ha | 118 | 98 | 0 | 0 | 0 | 1 | 6.3 |
