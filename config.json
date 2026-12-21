@@ -4,7 +4,7 @@
   "reels_ultimo_id": "30",
   "programacion": {
     "empezar": "2026-12-18T09:13",
-    "patron": "RRC",
+    "patron": "R",
     "hueco_min_horas": 5,
     "hueco_max_horas": 6.5,
     "dia_empieza": "08:30",
