@@ -1,12 +1,13 @@
-# Estadísticas — 2026-12-22 19:05 UTC
+# Estadísticas — 2026-12-22 20:32 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
-@menteenclaro4: 0 seguidores, 15 publicaciones
+@menteenclaro4: 0 seguidores, 16 publicaciones
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-22 13:48 | reel | ¿Por qué recuerdas un viaje entero por lo que pasó el último | 3 | 2 | 0 | 0 | 0 | 0 | 8.7 |
+| 2026-12-22 19:59 | reel | Controlarlo todo calma la ansiedad… solo un rato. Después, l | 9 | 0 | 0 | 0 | 0 | 0 | 0.0 |
+| 2026-12-22 13:48 | reel | ¿Por qué recuerdas un viaje entero por lo que pasó el último | 5 | 3 | 0 | 0 | 0 | 0 | 8.3 |
 | 2026-12-22 08:42 | reel | Lo que no se dice no desaparece: se acumula 🌧️ | 116 | 116 | 3 | 0 | 0 | 2 | 5.6 |
 | 2026-12-21 19:44 | reel | Ese error del que te acuerdas cada noche probablemente nadie | 107 | 99 | 3 | 0 | 0 | 1 | 5.0 |
 | 2026-12-21 14:42 | reel | Comparas tus días normales con los mejores momentos de los d | 120 | 108 | 3 | 0 | 0 | 1 | 6.6 |

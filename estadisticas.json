@@ -1,14 +1,32 @@
 {
- "generado": "2026-12-22 19:05 UTC",
+ "generado": "2026-12-22 20:32 UTC",
  "perfil": {
   "id": "17841464974555361",
   "followers_count": 0,
-  "media_count": 15,
+  "media_count": 16,
   "username": "menteenclaro4"
  },
  "error_perfil": null,
  "error_medias": null,
  "publicaciones": [
+  {
+   "fecha": "2026-12-22T19:59:33+0000",
+   "tipo": "reel",
+   "texto": "Controlarlo todo calma la ansiedad… solo un rato. Después, l",
+   "enlace": "https://www.instagram.com/reel/DhQ29W-RFcN/",
+   "me_gusta": 0,
+   "comentarios": 0,
+   "views": 9,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saved": 0,
+   "total_interactions": 0,
+   "ig_reels_avg_watch_time": 0,
+   "ig_reels_video_view_total_time": 0,
+   "aviso": null
+  },
   {
    "fecha": "2026-12-22T13:48:05+0000",
    "tipo": "reel",
@@ -16,15 +34,15 @@
    "enlace": "https://www.instagram.com/reel/DhQMcwiOS-_/",
    "me_gusta": 0,
    "comentarios": 0,
-   "views": 3,
-   "reach": 2,
+   "views": 5,
+   "reach": 3,
    "likes": 0,
    "comments": 0,
    "shares": 0,
    "saved": 0,
    "total_interactions": 0,
-   "ig_reels_avg_watch_time": 8653,
-   "ig_reels_video_view_total_time": 25961,
+   "ig_reels_avg_watch_time": 8296,
+   "ig_reels_video_view_total_time": 33187,
    "aviso": null
   },
   {
