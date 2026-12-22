@@ -1,4 +1,4 @@
-# Estadísticas — 2026-12-22 09:38 UTC
+# Estadísticas — 2026-12-22 11:17 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
@@ -6,8 +6,8 @@ Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_sh
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-22 08:42 | reel | Lo que no se dice no desaparece: se acumula 🌧️ | 116 | 110 | 3 | 0 | 0 | 2 | 5.8 |
-| 2026-12-21 19:44 | reel | Ese error del que te acuerdas cada noche probablemente nadie | 94 | 85 | 2 | 0 | 0 | 1 | 4.9 |
+| 2026-12-22 08:42 | reel | Lo que no se dice no desaparece: se acumula 🌧️ | 116 | 116 | 3 | 0 | 0 | 2 | 5.6 |
+| 2026-12-21 19:44 | reel | Ese error del que te acuerdas cada noche probablemente nadie | 106 | 99 | 3 | 0 | 0 | 1 | 5.0 |
 | 2026-12-21 14:42 | reel | Comparas tus días normales con los mejores momentos de los d | 120 | 108 | 3 | 0 | 0 | 1 | 6.6 |
 | 2026-12-21 09:21 | reel | Llevas años estudiando de la forma que menos funciona. No es | 65 | 61 | 1 | 0 | 0 | 0 | 2.9 |
 | 2026-12-20 21:24 | carousel_album | Parece que va al revés, pero pedir un pequeño favor puede ha | 0 | 0 | 0 | 0 | 0 | 0 |  |
