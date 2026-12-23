@@ -1,14 +1,32 @@
 {
- "generado": "2026-12-23 20:26 UTC",
+ "generado": "2026-12-23 21:21 UTC",
  "perfil": {
   "id": "17841464974555361",
   "followers_count": 0,
-  "media_count": 22,
+  "media_count": 23,
   "username": "menteenclaro4"
  },
  "error_perfil": null,
  "error_medias": null,
  "publicaciones": [
+  {
+   "fecha": "2026-12-23T21:21:34+0000",
+   "tipo": "reel",
+   "texto": "Estudiar con el móvil al lado y contestando mensajes no es m",
+   "enlace": "https://www.instagram.com/reel/DhTlLI5TQn9/",
+   "me_gusta": 0,
+   "comentarios": 0,
+   "views": 0,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saved": 0,
+   "total_interactions": 0,
+   "ig_reels_avg_watch_time": 0,
+   "ig_reels_video_view_total_time": 0,
+   "aviso": null
+  },
   {
    "fecha": "2026-12-23T15:24:47+0000",
    "tipo": "reel",
@@ -34,15 +52,15 @@
    "enlace": "https://www.instagram.com/reel/DhSUs4Gvt0p/",
    "me_gusta": 1,
    "comentarios": 0,
-   "views": 24,
-   "reach": 21,
+   "views": 27,
+   "reach": 24,
    "likes": 1,
    "comments": 0,
    "shares": 0,
    "saved": 1,
    "total_interactions": 2,
-   "ig_reels_avg_watch_time": 5203,
-   "ig_reels_video_view_total_time": 109271,
+   "ig_reels_avg_watch_time": 4744,
+   "ig_reels_video_view_total_time": 113875,
    "aviso": null
   },
   {
