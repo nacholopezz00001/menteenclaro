@@ -1,4 +1,4 @@
-# Estadísticas — 2026-12-23 09:38 UTC
+# Estadísticas — 2026-12-23 11:16 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
@@ -6,7 +6,7 @@ Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_sh
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-23 09:38 | reel | La diferencia entre quien cumple sus propósitos y quien no m | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 |
+| 2026-12-23 09:38 | reel | La diferencia entre quien cumple sus propósitos y quien no m | 7 | 2 | 0 | 0 | 0 | 0 | 11.7 |
 | 2026-12-22 19:59 | reel | Controlarlo todo calma la ansiedad… solo un rato. Después, l | 116 | 106 | 0 | 0 | 2 | 0 | 5.2 |
 | 2026-12-22 13:48 | reel | ¿Por qué recuerdas un viaje entero por lo que pasó el último | 126 | 107 | 0 | 0 | 0 | 0 | 7.0 |
 | 2026-12-22 08:42 | reel | Lo que no se dice no desaparece: se acumula 🌧️ | 117 | 117 | 3 | 0 | 0 | 2 | 5.6 |
