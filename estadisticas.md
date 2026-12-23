@@ -1,4 +1,4 @@
-# Estadísticas — 2026-12-23 00:25 UTC
+# Estadísticas — 2026-12-23 01:43 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
@@ -6,7 +6,7 @@ Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_sh
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-22 19:59 | reel | Controlarlo todo calma la ansiedad… solo un rato. Después, l | 115 | 104 | 0 | 0 | 2 | 0 | 5.2 |
+| 2026-12-22 19:59 | reel | Controlarlo todo calma la ansiedad… solo un rato. Después, l | 115 | 105 | 0 | 0 | 2 | 0 | 5.2 |
 | 2026-12-22 13:48 | reel | ¿Por qué recuerdas un viaje entero por lo que pasó el último | 7 | 5 | 0 | 0 | 0 | 0 | 6.6 |
 | 2026-12-22 08:42 | reel | Lo que no se dice no desaparece: se acumula 🌧️ | 117 | 117 | 3 | 0 | 0 | 2 | 5.6 |
 | 2026-12-21 19:44 | reel | Ese error del que te acuerdas cada noche probablemente nadie | 107 | 99 | 3 | 0 | 0 | 1 | 5.0 |
