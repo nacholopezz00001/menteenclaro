@@ -1,14 +1,32 @@
 {
- "generado": "2026-12-24 14:12 UTC",
+ "generado": "2026-12-24 15:47 UTC",
  "perfil": {
   "id": "17841464974555361",
   "followers_count": 0,
-  "media_count": 24,
+  "media_count": 25,
   "username": "menteenclaro4"
  },
  "error_perfil": null,
  "error_medias": null,
  "publicaciones": [
+  {
+   "fecha": "2026-12-24T15:47:34+0000",
+   "tipo": "reel",
+   "texto": "No necesitas ser gracioso ni brillante para caer bien. Neces",
+   "enlace": "https://www.instagram.com/reel/DhVjvkNhL6A/",
+   "me_gusta": 0,
+   "comentarios": 0,
+   "views": 0,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saved": 0,
+   "total_interactions": 0,
+   "ig_reels_avg_watch_time": 0,
+   "ig_reels_video_view_total_time": 0,
+   "aviso": null
+  },
   {
    "fecha": "2026-12-24T09:40:07+0000",
    "tipo": "reel",
@@ -16,15 +34,15 @@
    "enlace": "https://www.instagram.com/reel/DhU5s2TBoWt/",
    "me_gusta": 0,
    "comentarios": 0,
-   "views": 111,
-   "reach": 101,
+   "views": 113,
+   "reach": 104,
    "likes": 0,
    "comments": 0,
    "shares": 0,
    "saved": 0,
    "total_interactions": 0,
-   "ig_reels_avg_watch_time": 5966,
-   "ig_reels_video_view_total_time": 602632,
+   "ig_reels_avg_watch_time": 5952,
+   "ig_reels_video_view_total_time": 613132,
    "aviso": null
   },
   {
@@ -34,7 +52,7 @@
    "enlace": "https://www.instagram.com/reel/DhTlLI5TQn9/",
    "me_gusta": 0,
    "comentarios": 0,
-   "views": 14,
+   "views": 16,
    "reach": 13,
    "likes": 0,
    "comments": 0,
