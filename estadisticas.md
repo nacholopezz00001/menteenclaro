@@ -1,14 +1,15 @@
-# Estadísticas — 2026-12-24 08:44 UTC
+# Estadísticas — 2026-12-24 09:40 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
-@menteenclaro4: 0 seguidores, 23 publicaciones
+@menteenclaro4: 0 seguidores, 24 publicaciones
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-24 09:40 | reel | ¿Dirías que una línea es más larga de lo que es solo porque  | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 |
 | 2026-12-23 21:21 | reel | Estudiar con el móvil al lado y contestando mensajes no es m | 9 | 9 | 0 | 0 | 0 | 0 | 1.9 |
-| 2026-12-23 15:24 | reel | ¿Alguna vez una canción te pareció horrible y a la tercera e | 9 | 9 | 0 | 0 | 0 | 0 | 3.6 |
-| 2026-12-23 09:38 | reel | La diferencia entre quien cumple sus propósitos y quien no m | 45 | 37 | 1 | 0 | 0 | 1 | 5.2 |
+| 2026-12-23 15:24 | reel | ¿Alguna vez una canción te pareció horrible y a la tercera e | 11 | 10 | 0 | 0 | 0 | 0 | 3.4 |
+| 2026-12-23 09:38 | reel | La diferencia entre quien cumple sus propósitos y quien no m | 45 | 38 | 1 | 0 | 0 | 1 | 5.1 |
 | 2026-12-22 19:59 | reel | Controlarlo todo calma la ansiedad… solo un rato. Después, l | 116 | 106 | 0 | 0 | 2 | 0 | 5.2 |
 | 2026-12-22 13:48 | reel | ¿Por qué recuerdas un viaje entero por lo que pasó el último | 126 | 107 | 0 | 0 | 0 | 0 | 7.0 |
 | 2026-12-22 08:42 | reel | Lo que no se dice no desaparece: se acumula 🌧️ | 117 | 117 | 3 | 0 | 0 | 2 | 5.6 |
