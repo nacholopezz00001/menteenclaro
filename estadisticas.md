@@ -1,4 +1,4 @@
-# Estadísticas — 2026-12-24 01:43 UTC
+# Estadísticas — 2026-12-24 02:38 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
@@ -6,7 +6,7 @@ Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_sh
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-23 21:21 | reel | Estudiar con el móvil al lado y contestando mensajes no es m | 6 | 5 | 0 | 0 | 0 | 0 | 1.5 |
+| 2026-12-23 21:21 | reel | Estudiar con el móvil al lado y contestando mensajes no es m | 7 | 7 | 0 | 0 | 0 | 0 | 1.5 |
 | 2026-12-23 15:24 | reel | ¿Alguna vez una canción te pareció horrible y a la tercera e | 9 | 9 | 0 | 0 | 0 | 0 | 3.6 |
 | 2026-12-23 09:38 | reel | La diferencia entre quien cumple sus propósitos y quien no m | 29 | 26 | 1 | 0 | 0 | 1 | 5.0 |
 | 2026-12-22 19:59 | reel | Controlarlo todo calma la ansiedad… solo un rato. Después, l | 116 | 106 | 0 | 0 | 2 | 0 | 5.2 |
