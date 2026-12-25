@@ -1,4 +1,4 @@
-# Estadísticas — 2026-12-24 23:27 UTC
+# Estadísticas — 2026-12-25 01:19 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
@@ -6,8 +6,8 @@ Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_sh
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-24 20:57 | reel | «Estoy mal» no ayuda. «Estoy frustrado porque…» sí. Tu cereb | 50 | 43 | 0 | 0 | 0 | 1 | 3.7 |
-| 2026-12-24 15:47 | reel | No necesitas ser gracioso ni brillante para caer bien. Neces | 52 | 48 | 0 | 0 | 0 | 0 | 4.3 |
+| 2026-12-24 20:57 | reel | «Estoy mal» no ayuda. «Estoy frustrado porque…» sí. Tu cereb | 55 | 50 | 0 | 0 | 0 | 1 | 3.8 |
+| 2026-12-24 15:47 | reel | No necesitas ser gracioso ni brillante para caer bien. Neces | 60 | 53 | 0 | 0 | 0 | 0 | 4.4 |
 | 2026-12-24 09:40 | reel | ¿Dirías que una línea es más larga de lo que es solo porque  | 113 | 104 | 0 | 0 | 0 | 0 | 6.0 |
 | 2026-12-23 21:21 | reel | Estudiar con el móvil al lado y contestando mensajes no es m | 22 | 19 | 0 | 0 | 0 | 0 | 4.8 |
 | 2026-12-23 15:24 | reel | ¿Alguna vez una canción te pareció horrible y a la tercera e | 15 | 15 | 0 | 0 | 0 | 0 | 3.8 |
