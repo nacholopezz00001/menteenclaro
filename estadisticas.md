@@ -1,12 +1,13 @@
-# Estadísticas — 2026-12-25 13:03 UTC
+# Estadísticas — 2026-12-25 14:01 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
-@menteenclaro4: 0 seguidores, 27 publicaciones
+@menteenclaro4: 0 seguidores, 28 publicaciones
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-25 08:28 | reel | «Esto me lo hago en una tarde.» Spoiler: no 😅 | 58 | 51 | 0 | 0 | 0 | 1 | 3.0 |
+| 2026-12-25 14:00 | reel | Si a los 21 días aún te cuesta, no estás haciendo nada mal.  | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 |
+| 2026-12-25 08:28 | reel | «Esto me lo hago en una tarde.» Spoiler: no 😅 | 60 | 52 | 0 | 0 | 0 | 1 | 3.0 |
 | 2026-12-24 20:57 | reel | «Estoy mal» no ayuda. «Estoy frustrado porque…» sí. Tu cereb | 116 | 97 | 1 | 0 | 0 | 1 | 5.2 |
 | 2026-12-24 15:47 | reel | No necesitas ser gracioso ni brillante para caer bien. Neces | 113 | 101 | 0 | 0 | 0 | 0 | 5.1 |
 | 2026-12-24 09:40 | reel | ¿Dirías que una línea es más larga de lo que es solo porque  | 113 | 104 | 0 | 0 | 0 | 0 | 6.0 |

@@ -1,14 +1,32 @@
 {
- "generado": "2026-12-25 13:03 UTC",
+ "generado": "2026-12-25 14:01 UTC",
  "perfil": {
   "id": "17841464974555361",
   "followers_count": 0,
-  "media_count": 27,
+  "media_count": 28,
   "username": "menteenclaro4"
  },
  "error_perfil": null,
  "error_medias": null,
  "publicaciones": [
+  {
+   "fecha": "2026-12-25T14:00:38+0000",
+   "tipo": "reel",
+   "texto": "Si a los 21 días aún te cuesta, no estás haciendo nada mal. ",
+   "enlace": "https://www.instagram.com/reel/DhX8TWIT_Dk/",
+   "me_gusta": 0,
+   "comentarios": 0,
+   "views": 0,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saved": 0,
+   "total_interactions": 0,
+   "ig_reels_avg_watch_time": 0,
+   "ig_reels_video_view_total_time": 0,
+   "aviso": null
+  },
   {
    "fecha": "2026-12-25T08:28:22+0000",
    "tipo": "reel",
@@ -16,15 +34,15 @@
    "enlace": "https://www.instagram.com/reel/DhXWR85hR18/",
    "me_gusta": 0,
    "comentarios": 0,
-   "views": 58,
-   "reach": 51,
+   "views": 60,
+   "reach": 52,
    "likes": 0,
    "comments": 0,
    "shares": 0,
    "saved": 1,
    "total_interactions": 1,
-   "ig_reels_avg_watch_time": 2966,
-   "ig_reels_video_view_total_time": 157233,
+   "ig_reels_avg_watch_time": 3048,
+   "ig_reels_video_view_total_time": 167664,
    "aviso": null
   },
   {
