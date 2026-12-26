@@ -1,4 +1,4 @@
-# Estadísticas — 2026-12-26 10:09 UTC
+# Estadísticas — 2026-12-26 11:18 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
