@@ -1,4 +1,4 @@
-# Estadísticas — 2026-12-26 21:52 UTC
+# Estadísticas — 2026-12-26 22:51 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
@@ -6,8 +6,8 @@ Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_sh
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-26 20:20 | reel | Antes de que abras la boca, ya se han hecho una idea de ti.  | 83 | 72 | 0 | 0 | 0 | 0 | 4.4 |
-| 2026-12-26 14:47 | reel | Si después de dormir mal todo te molesta, no estás exagerand | 59 | 48 | 0 | 0 | 0 | 0 | 3.1 |
+| 2026-12-26 20:20 | reel | Antes de que abras la boca, ya se han hecho una idea de ti.  | 88 | 80 | 0 | 0 | 0 | 0 | 4.5 |
+| 2026-12-26 14:47 | reel | Si después de dormir mal todo te molesta, no estás exagerand | 60 | 50 | 0 | 0 | 0 | 0 | 3.1 |
 | 2026-12-26 07:41 | reel | Esto puede servirte algún día en una emergencia real 🚨 | 125 | 105 | 1 | 0 | 0 | 0 | 7.1 |
 | 2026-12-25 19:36 | reel | Uno de los experimentos más inquietantes de la historia de l | 132 | 112 | 0 | 0 | 0 | 0 | 6.6 |
 | 2026-12-25 14:00 | reel | Si a los 21 días aún te cuesta, no estás haciendo nada mal.  | 69 | 60 | 1 | 0 | 1 | 0 | 2.9 |
