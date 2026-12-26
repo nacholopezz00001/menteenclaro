@@ -1,14 +1,32 @@
 {
- "generado": "2026-12-26 06:27 UTC",
+ "generado": "2026-12-26 07:42 UTC",
  "perfil": {
   "id": "17841464974555361",
   "followers_count": 0,
-  "media_count": 29,
+  "media_count": 30,
   "username": "menteenclaro4"
  },
  "error_perfil": null,
  "error_medias": null,
  "publicaciones": [
+  {
+   "fecha": "2026-12-26T07:41:38+0000",
+   "tipo": "reel",
+   "texto": "Esto puede servirte algún día en una emergencia real 🚨",
+   "enlace": "https://www.instagram.com/reel/DhZ1uRWiucL/",
+   "me_gusta": 0,
+   "comentarios": 0,
+   "views": 0,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saved": 0,
+   "total_interactions": 0,
+   "ig_reels_avg_watch_time": 0,
+   "ig_reels_video_view_total_time": 0,
+   "aviso": null
+  },
   {
    "fecha": "2026-12-25T19:36:25+0000",
    "tipo": "reel",
@@ -35,14 +53,14 @@
    "me_gusta": 1,
    "comentarios": 0,
    "views": 67,
-   "reach": 57,
+   "reach": 58,
    "likes": 1,
    "comments": 0,
    "shares": 1,
    "saved": 0,
    "total_interactions": 2,
-   "ig_reels_avg_watch_time": 2948,
-   "ig_reels_video_view_total_time": 176939,
+   "ig_reels_avg_watch_time": 2913,
+   "ig_reels_video_view_total_time": 177746,
    "aviso": null
   },
   {
