@@ -1,14 +1,32 @@
 {
- "generado": "2026-12-26 19:46 UTC",
+ "generado": "2026-12-26 20:51 UTC",
  "perfil": {
   "id": "17841464974555361",
   "followers_count": 0,
-  "media_count": 31,
+  "media_count": 32,
   "username": "menteenclaro4"
  },
  "error_perfil": null,
  "error_medias": null,
  "publicaciones": [
+  {
+   "fecha": "2026-12-26T20:20:32+0000",
+   "tipo": "reel",
+   "texto": "Antes de que abras la boca, ya se han hecho una idea de ti. ",
+   "enlace": "https://www.instagram.com/reel/DhbMkxUhtOX/",
+   "me_gusta": 0,
+   "comentarios": 0,
+   "views": 21,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saved": 0,
+   "total_interactions": 0,
+   "ig_reels_avg_watch_time": 0,
+   "ig_reels_video_view_total_time": 0,
+   "aviso": null
+  },
   {
    "fecha": "2026-12-26T14:47:03+0000",
    "tipo": "reel",
@@ -17,14 +35,14 @@
    "me_gusta": 0,
    "comentarios": 0,
    "views": 55,
-   "reach": 46,
+   "reach": 47,
    "likes": 0,
    "comments": 0,
    "shares": 0,
    "saved": 0,
    "total_interactions": 0,
-   "ig_reels_avg_watch_time": 3186,
-   "ig_reels_video_view_total_time": 156130,
+   "ig_reels_avg_watch_time": 3161,
+   "ig_reels_video_view_total_time": 158086,
    "aviso": null
   },
   {
