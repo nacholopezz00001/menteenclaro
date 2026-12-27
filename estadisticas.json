@@ -1,14 +1,32 @@
 {
- "generado": "2026-12-27 20:51 UTC",
+ "generado": "2026-12-27 22:06 UTC",
  "perfil": {
   "id": "17841464974555361",
   "followers_count": 0,
-  "media_count": 34,
+  "media_count": 35,
   "username": "menteenclaro4"
  },
  "error_perfil": null,
  "error_medias": null,
  "publicaciones": [
+  {
+   "fecha": "2026-12-27T21:24:22+0000",
+   "tipo": "reel",
+   "texto": "Tu cuerpo y tu mente están más conectados de lo que parece 🚶",
+   "enlace": "https://www.instagram.com/reel/Dhd4rYgCbqO/",
+   "me_gusta": 0,
+   "comentarios": 0,
+   "views": 7,
+   "reach": 2,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saved": 0,
+   "total_interactions": 0,
+   "ig_reels_avg_watch_time": 3241,
+   "ig_reels_video_view_total_time": 6482,
+   "aviso": null
+  },
   {
    "fecha": "2026-12-27T16:00:16+0000",
    "tipo": "reel",
