@@ -1,12 +1,13 @@
-# Estadísticas — 2026-12-27 14:23 UTC
+# Estadísticas — 2026-12-27 16:00 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
-@menteenclaro4: 0 seguidores, 33 publicaciones
+@menteenclaro4: 0 seguidores, 34 publicaciones
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-27 09:29 | reel | Por eso «solo quedan 2 unidades» funciona tan bien contigo 🛒 | 54 | 42 | 0 | 0 | 0 | 0 | 4.8 |
+| 2026-12-27 16:00 | reel | Te lo contaron como prueba de que el autocontrol lo es todo. | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 |
+| 2026-12-27 09:29 | reel | Por eso «solo quedan 2 unidades» funciona tan bien contigo 🛒 | 56 | 47 | 0 | 0 | 0 | 0 | 4.9 |
 | 2026-12-26 20:20 | reel | Antes de que abras la boca, ya se han hecho una idea de ti.  | 110 | 102 | 0 | 0 | 0 | 0 | 4.5 |
 | 2026-12-26 14:47 | reel | Si después de dormir mal todo te molesta, no estás exagerand | 64 | 53 | 0 | 0 | 0 | 0 | 3.0 |
 | 2026-12-26 07:41 | reel | Esto puede servirte algún día en una emergencia real 🚨 | 125 | 105 | 1 | 0 | 0 | 0 | 7.1 |
