@@ -1,4 +1,4 @@
-# Estadísticas — 2026-12-28 10:28 UTC
+# Estadísticas — 2026-12-28 11:23 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
@@ -6,7 +6,7 @@ Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_sh
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-28 08:34 | reel | Deja de intentar parecer perfecto. A la gente le gusta más a | 56 | 36 | 1 | 0 | 0 | 0 | 5.1 |
+| 2026-12-28 08:34 | reel | Deja de intentar parecer perfecto. A la gente le gusta más a | 83 | 74 | 1 | 0 | 0 | 0 | 4.8 |
 | 2026-12-27 21:24 | reel | Tu cuerpo y tu mente están más conectados de lo que parece 🚶 | 63 | 49 | 3 | 0 | 0 | 1 | 10.4 |
 | 2026-12-27 16:00 | reel | Te lo contaron como prueba de que el autocontrol lo es todo. | 57 | 51 | 0 | 0 | 0 | 1 | 5.0 |
 | 2026-12-27 09:29 | reel | Por eso «solo quedan 2 unidades» funciona tan bien contigo 🛒 | 74 | 62 | 0 | 0 | 0 | 0 | 5.2 |
