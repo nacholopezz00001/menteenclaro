@@ -1,4 +1,4 @@
-# Estadísticas — 2026-12-28 03:30 UTC
+# Estadísticas — 2026-12-28 04:41 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
@@ -6,8 +6,8 @@ Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_sh
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-27 21:24 | reel | Tu cuerpo y tu mente están más conectados de lo que parece 🚶 | 42 | 34 | 3 | 0 | 0 | 1 | 11.2 |
-| 2026-12-27 16:00 | reel | Te lo contaron como prueba de que el autocontrol lo es todo. | 47 | 42 | 0 | 0 | 0 | 1 | 4.9 |
+| 2026-12-27 21:24 | reel | Tu cuerpo y tu mente están más conectados de lo que parece 🚶 | 47 | 38 | 3 | 0 | 0 | 1 | 10.4 |
+| 2026-12-27 16:00 | reel | Te lo contaron como prueba de que el autocontrol lo es todo. | 49 | 44 | 0 | 0 | 0 | 1 | 4.7 |
 | 2026-12-27 09:29 | reel | Por eso «solo quedan 2 unidades» funciona tan bien contigo 🛒 | 68 | 56 | 0 | 0 | 0 | 0 | 5.2 |
 | 2026-12-26 20:20 | reel | Antes de que abras la boca, ya se han hecho una idea de ti.  | 110 | 102 | 0 | 0 | 0 | 0 | 4.5 |
 | 2026-12-26 14:47 | reel | Si después de dormir mal todo te molesta, no estás exagerand | 64 | 53 | 0 | 0 | 0 | 0 | 3.0 |
