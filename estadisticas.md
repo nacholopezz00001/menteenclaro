@@ -1,13 +1,14 @@
-# Estadísticas — 2026-12-28 12:24 UTC
+# Estadísticas — 2026-12-28 14:03 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
-@menteenclaro4: 1 seguidores, 36 publicaciones
+@menteenclaro4: 1 seguidores, 37 publicaciones
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-28 08:34 | reel | Deja de intentar parecer perfecto. A la gente le gusta más a | 86 | 76 | 1 | 0 | 0 | 0 | 5.0 |
-| 2026-12-27 21:24 | reel | Tu cuerpo y tu mente están más conectados de lo que parece 🚶 | 63 | 49 | 3 | 0 | 0 | 1 | 10.4 |
+| 2026-12-28 14:02 | reel | Suscripciones que no usas, ajustes que nunca cambiaste… Lo q | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 |
+| 2026-12-28 08:34 | reel | Deja de intentar parecer perfecto. A la gente le gusta más a | 87 | 78 | 1 | 0 | 0 | 0 | 4.9 |
+| 2026-12-27 21:24 | reel | Tu cuerpo y tu mente están más conectados de lo que parece 🚶 | 65 | 50 | 3 | 0 | 0 | 1 | 10.3 |
 | 2026-12-27 16:00 | reel | Te lo contaron como prueba de que el autocontrol lo es todo. | 57 | 51 | 0 | 0 | 0 | 1 | 5.0 |
 | 2026-12-27 09:29 | reel | Por eso «solo quedan 2 unidades» funciona tan bien contigo 🛒 | 74 | 62 | 0 | 0 | 0 | 0 | 5.2 |
 | 2026-12-26 20:20 | reel | Antes de que abras la boca, ya se han hecho una idea de ti.  | 110 | 102 | 0 | 0 | 0 | 0 | 4.5 |
