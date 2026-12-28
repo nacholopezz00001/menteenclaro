@@ -1,4 +1,4 @@
-# Estadísticas — 2026-12-28 15:36 UTC
+# Estadísticas — 2026-12-28 17:22 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
@@ -6,8 +6,8 @@ Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_sh
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-28 14:02 | reel | Suscripciones que no usas, ajustes que nunca cambiaste… Lo q | 14 | 12 | 0 | 0 | 0 | 0 | 2.2 |
-| 2026-12-28 08:34 | reel | Deja de intentar parecer perfecto. A la gente le gusta más a | 90 | 79 | 1 | 0 | 0 | 0 | 5.1 |
+| 2026-12-28 14:02 | reel | Suscripciones que no usas, ajustes que nunca cambiaste… Lo q | 16 | 13 | 0 | 0 | 0 | 0 | 2.4 |
+| 2026-12-28 08:34 | reel | Deja de intentar parecer perfecto. A la gente le gusta más a | 90 | 80 | 1 | 0 | 0 | 0 | 5.0 |
 | 2026-12-27 21:24 | reel | Tu cuerpo y tu mente están más conectados de lo que parece 🚶 | 66 | 52 | 3 | 0 | 0 | 1 | 10.2 |
 | 2026-12-27 16:00 | reel | Te lo contaron como prueba de que el autocontrol lo es todo. | 57 | 51 | 0 | 0 | 0 | 1 | 5.0 |
 | 2026-12-27 09:29 | reel | Por eso «solo quedan 2 unidades» funciona tan bien contigo 🛒 | 74 | 62 | 0 | 0 | 0 | 0 | 5.2 |
@@ -16,7 +16,7 @@ Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_sh
 | 2026-12-26 07:41 | reel | Esto puede servirte algún día en una emergencia real 🚨 | 125 | 105 | 1 | 0 | 0 | 0 | 7.1 |
 | 2026-12-25 19:36 | reel | Uno de los experimentos más inquietantes de la historia de l | 132 | 113 | 0 | 0 | 0 | 0 | 6.6 |
 | 2026-12-25 14:00 | reel | Si a los 21 días aún te cuesta, no estás haciendo nada mal.  | 69 | 60 | 1 | 0 | 1 | 0 | 2.9 |
-| 2026-12-25 08:28 | reel | «Esto me lo hago en una tarde.» Spoiler: no 😅 | 70 | 61 | 0 | 0 | 0 | 1 | 3.6 |
+| 2026-12-25 08:28 | reel | «Esto me lo hago en una tarde.» Spoiler: no 😅 | 71 | 61 | 0 | 0 | 0 | 1 | 3.6 |
 | 2026-12-24 20:57 | reel | «Estoy mal» no ayuda. «Estoy frustrado porque…» sí. Tu cereb | 116 | 97 | 1 | 0 | 0 | 1 | 5.2 |
 | 2026-12-24 15:47 | reel | No necesitas ser gracioso ni brillante para caer bien. Neces | 113 | 101 | 0 | 0 | 0 | 0 | 5.1 |
 | 2026-12-24 09:40 | reel | ¿Dirías que una línea es más larga de lo que es solo porque  | 113 | 104 | 0 | 0 | 0 | 0 | 6.0 |
