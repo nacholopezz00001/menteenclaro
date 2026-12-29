@@ -1,4 +1,4 @@
-# Estadísticas — 2026-12-28 23:55 UTC
+# Estadísticas — 2026-12-29 03:02 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
@@ -6,8 +6,8 @@ Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_sh
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-28 20:08 | reel | Lo has visto en libros, documentales y películas. Pero la hi | 27 | 24 | 0 | 0 | 0 | 0 | 4.2 |
-| 2026-12-28 14:02 | reel | Suscripciones que no usas, ajustes que nunca cambiaste… Lo q | 16 | 14 | 0 | 0 | 0 | 0 | 2.6 |
+| 2026-12-28 20:08 | reel | Lo has visto en libros, documentales y películas. Pero la hi | 36 | 33 | 0 | 0 | 0 | 0 | 5.0 |
+| 2026-12-28 14:02 | reel | Suscripciones que no usas, ajustes que nunca cambiaste… Lo q | 18 | 16 | 0 | 0 | 0 | 0 | 2.6 |
 | 2026-12-28 08:34 | reel | Deja de intentar parecer perfecto. A la gente le gusta más a | 96 | 85 | 1 | 0 | 0 | 0 | 5.0 |
 | 2026-12-27 21:24 | reel | Tu cuerpo y tu mente están más conectados de lo que parece 🚶 | 67 | 53 | 3 | 0 | 0 | 1 | 10.1 |
 | 2026-12-27 16:00 | reel | Te lo contaron como prueba de que el autocontrol lo es todo. | 57 | 51 | 0 | 0 | 0 | 1 | 5.0 |
