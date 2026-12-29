@@ -1,14 +1,32 @@
 {
- "generado": "2026-12-29 20:37 UTC",
+ "generado": "2026-12-29 21:38 UTC",
  "perfil": {
   "id": "17841464974555361",
   "followers_count": 1,
-  "media_count": 40,
+  "media_count": 41,
   "username": "menteenclaro4"
  },
  "error_perfil": null,
  "error_medias": null,
  "publicaciones": [
+  {
+   "fecha": "2026-12-29T21:37:37+0000",
+   "tipo": "reel",
+   "texto": "Esa estantería algo torcida es tu favorita, ¿verdad? Hay una",
+   "enlace": "https://www.instagram.com/reel/DhjDx_hJ_Kx/",
+   "me_gusta": 0,
+   "comentarios": 0,
+   "views": 0,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saved": 0,
+   "total_interactions": 0,
+   "ig_reels_avg_watch_time": 0,
+   "ig_reels_video_view_total_time": 0,
+   "aviso": null
+  },
   {
    "fecha": "2026-12-29T15:27:18+0000",
    "tipo": "reel",
@@ -16,7 +34,7 @@
    "enlace": "https://www.instagram.com/reel/DhiZaIrxjNW/",
    "me_gusta": 0,
    "comentarios": 0,
-   "views": 9,
+   "views": 10,
    "reach": 8,
    "likes": 0,
    "comments": 0,
@@ -34,15 +52,15 @@
    "enlace": "https://www.instagram.com/reel/DhhxxvxBqe3/",
    "me_gusta": 0,
    "comentarios": 0,
-   "views": 20,
-   "reach": 15,
+   "views": 23,
+   "reach": 17,
    "likes": 0,
    "comments": 0,
    "shares": 0,
    "saved": 0,
    "total_interactions": 0,
-   "ig_reels_avg_watch_time": 9031,
-   "ig_reels_video_view_total_time": 135466,
+   "ig_reels_avg_watch_time": 8233,
+   "ig_reels_video_view_total_time": 139977,
    "aviso": null
   },
   {
