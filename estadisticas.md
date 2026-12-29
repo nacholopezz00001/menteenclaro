@@ -1,4 +1,4 @@
-# Estadísticas — 2026-12-29 21:38 UTC
+# Estadísticas — 2026-12-29 23:07 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
@@ -6,9 +6,9 @@ Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_sh
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-29 21:37 | reel | Esa estantería algo torcida es tu favorita, ¿verdad? Hay una | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 |
-| 2026-12-29 15:27 | reel | Cuando a un amigo le pasa algo, lo ves clarísimo. Cuando te  | 10 | 8 | 0 | 0 | 0 | 0 | 2.6 |
-| 2026-12-29 09:41 | reel | Piensa en alguien que te ayudó y al que nunca se lo agradeci | 23 | 17 | 0 | 0 | 0 | 0 | 8.2 |
+| 2026-12-29 21:37 | reel | Esa estantería algo torcida es tu favorita, ¿verdad? Hay una | 109 | 97 | 0 | 0 | 0 | 0 | 4.6 |
+| 2026-12-29 15:27 | reel | Cuando a un amigo le pasa algo, lo ves clarísimo. Cuando te  | 12 | 11 | 0 | 0 | 0 | 0 | 2.8 |
+| 2026-12-29 09:41 | reel | Piensa en alguien que te ayudó y al que nunca se lo agradeci | 23 | 18 | 0 | 0 | 0 | 0 | 8.1 |
 | 2026-12-28 20:08 | reel | Lo has visto en libros, documentales y películas. Pero la hi | 55 | 52 | 0 | 0 | 0 | 0 | 4.4 |
 | 2026-12-28 14:02 | reel | Suscripciones que no usas, ajustes que nunca cambiaste… Lo q | 18 | 16 | 0 | 0 | 0 | 0 | 2.6 |
 | 2026-12-28 08:34 | reel | Deja de intentar parecer perfecto. A la gente le gusta más a | 97 | 86 | 1 | 0 | 0 | 0 | 5.0 |
