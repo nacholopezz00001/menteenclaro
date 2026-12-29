@@ -1,4 +1,4 @@
-# Estadísticas — 2026-12-29 19:07 UTC
+# Estadísticas — 2026-12-29 20:37 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
@@ -6,8 +6,8 @@ Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_sh
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-29 15:27 | reel | Cuando a un amigo le pasa algo, lo ves clarísimo. Cuando te  | 4 | 4 | 0 | 0 | 0 | 0 | 1.4 |
-| 2026-12-29 09:41 | reel | Piensa en alguien que te ayudó y al que nunca se lo agradeci | 15 | 12 | 0 | 0 | 0 | 0 | 6.6 |
+| 2026-12-29 15:27 | reel | Cuando a un amigo le pasa algo, lo ves clarísimo. Cuando te  | 9 | 8 | 0 | 0 | 0 | 0 | 2.6 |
+| 2026-12-29 09:41 | reel | Piensa en alguien que te ayudó y al que nunca se lo agradeci | 20 | 15 | 0 | 0 | 0 | 0 | 9.0 |
 | 2026-12-28 20:08 | reel | Lo has visto en libros, documentales y películas. Pero la hi | 55 | 52 | 0 | 0 | 0 | 0 | 4.4 |
 | 2026-12-28 14:02 | reel | Suscripciones que no usas, ajustes que nunca cambiaste… Lo q | 18 | 16 | 0 | 0 | 0 | 0 | 2.6 |
 | 2026-12-28 08:34 | reel | Deja de intentar parecer perfecto. A la gente le gusta más a | 97 | 86 | 1 | 0 | 0 | 0 | 5.0 |
