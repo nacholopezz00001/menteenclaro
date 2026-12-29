@@ -1,13 +1,14 @@
-# Estadísticas — 2026-12-29 14:23 UTC
+# Estadísticas — 2026-12-29 15:27 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
-@menteenclaro4: 1 seguidores, 39 publicaciones
+@menteenclaro4: 1 seguidores, 40 publicaciones
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-29 09:41 | reel | Piensa en alguien que te ayudó y al que nunca se lo agradeci | 11 | 9 | 0 | 0 | 0 | 0 | 6.3 |
-| 2026-12-28 20:08 | reel | Lo has visto en libros, documentales y películas. Pero la hi | 52 | 49 | 0 | 0 | 0 | 0 | 4.7 |
+| 2026-12-29 15:27 | reel | Cuando a un amigo le pasa algo, lo ves clarísimo. Cuando te  | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 |
+| 2026-12-29 09:41 | reel | Piensa en alguien que te ayudó y al que nunca se lo agradeci | 13 | 9 | 0 | 0 | 0 | 0 | 6.3 |
+| 2026-12-28 20:08 | reel | Lo has visto en libros, documentales y películas. Pero la hi | 54 | 50 | 0 | 0 | 0 | 0 | 4.6 |
 | 2026-12-28 14:02 | reel | Suscripciones que no usas, ajustes que nunca cambiaste… Lo q | 18 | 16 | 0 | 0 | 0 | 0 | 2.6 |
 | 2026-12-28 08:34 | reel | Deja de intentar parecer perfecto. A la gente le gusta más a | 97 | 86 | 1 | 0 | 0 | 0 | 5.0 |
 | 2026-12-27 21:24 | reel | Tu cuerpo y tu mente están más conectados de lo que parece 🚶 | 67 | 53 | 3 | 0 | 0 | 1 | 10.1 |
