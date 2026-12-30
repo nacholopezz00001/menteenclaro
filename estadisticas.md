@@ -1,12 +1,13 @@
-# Estadísticas — 2026-12-30 13:35 UTC
+# Estadísticas — 2026-12-30 15:25 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
-@menteenclaro4: 2 seguidores, 42 publicaciones
+@menteenclaro4: 2 seguidores, 43 publicaciones
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-30 09:39 | reel | Deja de culparte por no tener fuerza de voluntad. Cambia el  | 2 | 2 | 0 | 0 | 0 | 0 | 3.8 |
+| 2026-12-30 15:25 | reel | Un gorila delante de tus narices y no lo ves. No es broma: l | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 |
+| 2026-12-30 09:39 | reel | Deja de culparte por no tener fuerza de voluntad. Cambia el  | 4 | 4 | 0 | 0 | 0 | 0 | 3.5 |
 | 2026-12-29 21:37 | reel | Esa estantería algo torcida es tu favorita, ¿verdad? Hay una | 124 | 111 | 0 | 0 | 0 | 0 | 4.5 |
 | 2026-12-29 15:27 | reel | Cuando a un amigo le pasa algo, lo ves clarísimo. Cuando te  | 108 | 100 | 3 | 0 | 0 | 0 | 4.0 |
 | 2026-12-29 09:41 | reel | Piensa en alguien que te ayudó y al que nunca se lo agradeci | 34 | 28 | 1 | 0 | 0 | 0 | 7.1 |
