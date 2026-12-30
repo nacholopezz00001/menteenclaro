@@ -1,14 +1,32 @@
 {
- "generado": "2026-12-30 20:34 UTC",
+ "generado": "2026-12-30 21:35 UTC",
  "perfil": {
   "id": "17841464974555361",
   "followers_count": 2,
-  "media_count": 43,
+  "media_count": 44,
   "username": "menteenclaro4"
  },
  "error_perfil": null,
  "error_medias": null,
  "publicaciones": [
+  {
+   "fecha": "2026-12-30T21:35:09+0000",
+   "tipo": "reel",
+   "texto": "El caramelo de la cuenta no es casualidad 🍬",
+   "enlace": "https://www.instagram.com/reel/DhloSh0hjoK/",
+   "me_gusta": 0,
+   "comentarios": 0,
+   "views": 0,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saved": 0,
+   "total_interactions": 0,
+   "ig_reels_avg_watch_time": 0,
+   "ig_reels_video_view_total_time": 0,
+   "aviso": null
+  },
   {
    "fecha": "2026-12-30T15:25:01+0000",
    "tipo": "reel",
@@ -16,15 +34,15 @@
    "enlace": "https://www.instagram.com/reel/Dhk97y5O6Sb/",
    "me_gusta": 0,
    "comentarios": 0,
-   "views": 31,
-   "reach": 23,
+   "views": 33,
+   "reach": 25,
    "likes": 0,
    "comments": 0,
    "shares": 0,
    "saved": 0,
    "total_interactions": 0,
-   "ig_reels_avg_watch_time": 8695,
-   "ig_reels_video_view_total_time": 191307,
+   "ig_reels_avg_watch_time": 8160,
+   "ig_reels_video_view_total_time": 195845,
    "aviso": null
   },
   {

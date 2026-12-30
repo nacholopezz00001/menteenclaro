@@ -1,12 +1,13 @@
-# Estadísticas — 2026-12-30 20:34 UTC
+# Estadísticas — 2026-12-30 21:35 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
-@menteenclaro4: 2 seguidores, 43 publicaciones
+@menteenclaro4: 2 seguidores, 44 publicaciones
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-30 15:25 | reel | Un gorila delante de tus narices y no lo ves. No es broma: l | 31 | 23 | 0 | 0 | 0 | 0 | 8.7 |
+| 2026-12-30 21:35 | reel | El caramelo de la cuenta no es casualidad 🍬 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 |
+| 2026-12-30 15:25 | reel | Un gorila delante de tus narices y no lo ves. No es broma: l | 33 | 25 | 0 | 0 | 0 | 0 | 8.2 |
 | 2026-12-30 09:39 | reel | Deja de culparte por no tener fuerza de voluntad. Cambia el  | 16 | 12 | 0 | 0 | 0 | 0 | 4.3 |
 | 2026-12-29 21:37 | reel | Esa estantería algo torcida es tu favorita, ¿verdad? Hay una | 124 | 112 | 0 | 0 | 0 | 0 | 4.5 |
 | 2026-12-29 15:27 | reel | Cuando a un amigo le pasa algo, lo ves clarísimo. Cuando te  | 108 | 100 | 3 | 0 | 0 | 0 | 4.0 |
