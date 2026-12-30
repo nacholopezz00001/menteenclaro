@@ -1,4 +1,4 @@
-# Estadísticas — 2026-12-30 11:17 UTC
+# Estadísticas — 2026-12-30 12:31 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
@@ -6,7 +6,7 @@ Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_sh
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-30 09:39 | reel | Deja de culparte por no tener fuerza de voluntad. Cambia el  | 1 | 1 | 0 | 0 | 0 | 0 | 6.8 |
+| 2026-12-30 09:39 | reel | Deja de culparte por no tener fuerza de voluntad. Cambia el  | 2 | 2 | 0 | 0 | 0 | 0 | 3.8 |
 | 2026-12-29 21:37 | reel | Esa estantería algo torcida es tu favorita, ¿verdad? Hay una | 124 | 111 | 0 | 0 | 0 | 0 | 4.5 |
 | 2026-12-29 15:27 | reel | Cuando a un amigo le pasa algo, lo ves clarísimo. Cuando te  | 108 | 100 | 3 | 0 | 0 | 0 | 4.0 |
 | 2026-12-29 09:41 | reel | Piensa en alguien que te ayudó y al que nunca se lo agradeci | 34 | 28 | 1 | 0 | 0 | 0 | 7.1 |
