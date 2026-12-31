@@ -1,4 +1,4 @@
-# Estadísticas — 2026-12-30 23:11 UTC
+# Estadísticas — 2026-12-31 00:26 UTC
 
 Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_show_list, instagram_basic, instagram_manage_insights, instagram_content_publish, pages_read_engagement, public_profile.
 
@@ -6,9 +6,9 @@ Token: tipo Facebook, empieza por «EAA». Es de: publicador. Permisos: pages_sh
 
 | Fecha | Tipo | Publicación | Visitas | Alcance | Me gusta | Coment. | Compart. | Guard. | Visionado medio (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-30 21:35 | reel | El caramelo de la cuenta no es casualidad 🍬 | 121 | 106 | 0 | 0 | 0 | 0 | 7.2 |
-| 2026-12-30 15:25 | reel | Un gorila delante de tus narices y no lo ves. No es broma: l | 36 | 27 | 0 | 0 | 0 | 0 | 8.2 |
-| 2026-12-30 09:39 | reel | Deja de culparte por no tener fuerza de voluntad. Cambia el  | 25 | 18 | 0 | 0 | 0 | 0 | 5.0 |
+| 2026-12-30 21:35 | reel | El caramelo de la cuenta no es casualidad 🍬 | 121 | 107 | 0 | 0 | 0 | 0 | 7.2 |
+| 2026-12-30 15:25 | reel | Un gorila delante de tus narices y no lo ves. No es broma: l | 39 | 29 | 0 | 0 | 0 | 0 | 8.4 |
+| 2026-12-30 09:39 | reel | Deja de culparte por no tener fuerza de voluntad. Cambia el  | 26 | 22 | 0 | 0 | 0 | 0 | 5.2 |
 | 2026-12-29 21:37 | reel | Esa estantería algo torcida es tu favorita, ¿verdad? Hay una | 124 | 112 | 0 | 0 | 0 | 0 | 4.5 |
 | 2026-12-29 15:27 | reel | Cuando a un amigo le pasa algo, lo ves clarísimo. Cuando te  | 108 | 100 | 3 | 0 | 0 | 0 | 4.0 |
 | 2026-12-29 09:41 | reel | Piensa en alguien que te ayudó y al que nunca se lo agradeci | 34 | 28 | 1 | 0 | 0 | 0 | 7.1 |
